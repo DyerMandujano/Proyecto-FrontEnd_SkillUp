@@ -83,6 +83,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
 
   // Mensaje de éxito al redirigir al login
   mensajeExitoLogin: string | null = null;
+  cargandoLogin: boolean = false;
 
   // --- HU-22: Recuperación de Contraseña ---
   modalRecuperarAbierto: boolean = false;
@@ -99,6 +100,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
 
   // Fecha máxima para asegurar edad mínima (12 años)
   maxFechaNacimiento: string = '';
+  minFechaNacimiento: string = '1900-01-01';
 
   private dniErrorTimeout: any = null;
   private registroErrorTimeout: any = null;
@@ -115,8 +117,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     @Inject(PLATFORM_ID) private platformId: Object 
   ) {
     const hoy = new Date();
-    hoy.setFullYear(hoy.getFullYear() - 12);
-    this.maxFechaNacimiento = hoy.toISOString().split('T')[0];
+    const anioMax = hoy.getFullYear() - 12;
+    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+    const dia = String(hoy.getDate()).padStart(2, '0');
+    this.maxFechaNacimiento = `${anioMax}-${mes}-${dia}`;
   }
 
   ngOnDestroy(): void {
@@ -406,6 +410,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
         clearInterval(this.intervaloBloqueo);
         this.intervaloBloqueo = null;
         this.bloqueadoPorMinuto = false;
+        if (this.usuarioBloqueado) {
+          delete this.intentosPorUsuario[this.usuarioBloqueado];
+          this.usuarioBloqueado = '';
+        }
       }
     }, 1000);
   }
@@ -673,8 +681,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       return;
     }
     
+    this.cargandoLogin = true;
     this.authService.login(this.loginData).subscribe({
-      next: (response) => {
+      next: (response: any) => {
+        this.cargandoLogin = false;
         console.log('Login exitoso!', response);
         // Login exitoso: limpiar intentos del usuario
         delete this.intentosPorUsuario[usuarioIdentificador];
@@ -692,14 +702,21 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
         if (rolNormalizado === 'docente') {
           this.router.navigate(['docente', response.idRolEspecifico]);
         } else if (rolNormalizado === 'estudiante') {
-          this.router.navigate(['/visualizar-cursos', response.idRolEspecifico]);
+          const redirect = localStorage.getItem('redirectAfterLogin');
+          if (redirect) {
+            localStorage.removeItem('redirectAfterLogin');
+            this.router.navigateByUrl(redirect);
+          } else {
+            this.router.navigate(['/visualizar-cursos', response.idRolEspecifico]);
+          }
         } else if (rolNormalizado === 'admin') {
           this.router.navigate(['/admin/dashboard']);
         } else {
           this.router.navigate(['/']);
         }
       },
-      error: (error) => {
+      error: (error: any) => {
+        this.cargandoLogin = false;
         console.error('Error en el login:', error);
         let mensaje = 'Credenciales incorrectas';
         if (typeof error.error === 'string') {
@@ -707,7 +724,6 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
         } else if (error.error?.message) {
           mensaje = error.error.message;
         }
-        this.loginError = mensaje;
 
         // Registrar intento fallido para ESTE usuario específico (1 usuario = 3 intentos)
         this.intentosPorUsuario[usuarioIdentificador] = (this.intentosPorUsuario[usuarioIdentificador] || 0) + 1;
@@ -723,12 +739,18 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
           this.mostrarCaptcha = true;
           this.generarCaptcha();
           this.activarBloqueoUnMinuto();
+          this.loginError = mensaje.toLowerCase().includes('30 minutos') || mensaje.toLowerCase().includes('inactiva')
+            ? mensaje 
+            : 'Has superado el límite de 3 intentos fallidos. Campos bloqueados por 1 minuto.';
         } else {
-          // Si aún le quedan intentos disponibles (ej: "Te quedan 1 intento(s)" o "Te quedan 2 intento(s)")
-          // NO se activa el captcha ni se bloquea
+          // Si aún le quedan intentos disponibles (ej: "Te quedan 2 intentos" o "Te queda 1 intento")
           this.mostrarCaptcha = false;
           this.bloqueadoPorMinuto = false;
           this.usuarioBloqueado = '';
+          const intentosRestantes = 3 - intentosDeEsteUsuario;
+          const sufijo = intentosRestantes === 1 ? 'Te queda 1 intento.' : `Te quedan ${intentosRestantes} intentos.`;
+          const baseMensaje = mensaje.endsWith('.') ? mensaje.slice(0, -1) : mensaje;
+          this.loginError = `${baseMensaje}. ${sufijo}`;
         }
       }
     });

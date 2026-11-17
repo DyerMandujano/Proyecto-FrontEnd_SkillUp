@@ -5,13 +5,14 @@ import { Observable } from 'rxjs';
 import { LoginRequest } from '../models/login-request.model';
 import { LoginResponse } from '../models/login-response.model';
 import { RegistroRequest } from '../models/registro-request.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
 
-  private BASE_URL = '/api/auth';
+  private BASE_URL = `${environment.apiUrl}/auth`;
 
   constructor(
     private http: HttpClient,
@@ -55,6 +56,10 @@ export class AuthService {
 
     localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
+    localStorage.removeItem('idEstudiante');
+    localStorage.removeItem('idDocente');
+    localStorage.removeItem('idRolEspecifico');
+    localStorage.removeItem('redirectAfterLogin');
   }
 
   getToken(): string | null {

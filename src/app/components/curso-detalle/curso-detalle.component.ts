@@ -10,6 +10,7 @@ import { Leccion } from '../../models/leccion.model';
 import { SafeUrlPipe } from '../../pipes/safe-url.pipe';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
+import { environment } from '../../../environments/environment';
 import * as XLSX from 'xlsx';
 import { renderAsync } from 'docx-preview';
 
@@ -275,12 +276,15 @@ export class CursoDetalleComponent implements OnInit {
     const urlMinuscula = urlNormalizada.toLowerCase();
 
     let urlCompleta = '';
+    const backendBaseUrl = environment.apiUrl.replace(/\/api\/?$/, '');
     if (urlNormalizada.startsWith('http')) {
       urlCompleta = urlNormalizada;
-    } else if (urlNormalizada.startsWith('/')) {
-      urlCompleta = urlNormalizada;
+    } else if (urlNormalizada.startsWith('uploads/')) {
+      urlCompleta = backendBaseUrl + '/' + urlNormalizada;
+    } else if (urlNormalizada.startsWith('/uploads/')) {
+      urlCompleta = backendBaseUrl + urlNormalizada;
     } else {
-      urlCompleta = `/${urlNormalizada}`;
+      urlCompleta = backendBaseUrl + '/' + urlNormalizada;
     }
 
     this.materialSeleccionadoRawUrl = urlCompleta;

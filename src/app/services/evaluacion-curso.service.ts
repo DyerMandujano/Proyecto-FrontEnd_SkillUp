@@ -3,14 +3,15 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { EvaluacionCurso, EvaluacionEstado, EvaluacionResultado } from '../models/evaluacionCurso';
 import { Evaluacion } from '../models/evaluacion';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class EvaluacionCursoService {
 
-  private apiUrl = '/api/evaluacion';
-  private apiUrl2 = '/api/evaluaciones';
+  private apiUrl = `${environment.apiUrl}/evaluacion`;
+  private apiUrl2 = `${environment.apiUrl}/evaluaciones`;
 
   constructor(private http: HttpClient) { }
 

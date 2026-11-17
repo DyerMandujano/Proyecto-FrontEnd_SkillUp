@@ -4,21 +4,20 @@ import { Observable } from 'rxjs';
 import { Curso } from '../models/curso.model';
 import { DocenteC } from '../models/docenteC.model';
 import { CursoNoMatricula } from '../models/CursoNoMatricula';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CursoService {
-  private apiUrl = '/api/docentes';
-  
-  private apiUrl2 = '/api/cursos/docente';
-
-  private apiUrl3 = '/api/cursos';
-  private apiUrl4 = '/api/cursos/no-matricula';
+  private apiUrl = `${environment.apiUrl}/docentes`;
+  private apiUrl2 = `${environment.apiUrl}/cursos/docente`;
+  private apiUrl3 = `${environment.apiUrl}/cursos`;
+  private apiUrl4 = `${environment.apiUrl}/cursos/no-matricula`;
 
   constructor(private http: HttpClient) {}
  
-    listarCursos(): Observable<Curso[]> {
+  listarCursos(): Observable<Curso[]> {
     return this.http.get<Curso[]>(this.apiUrl3);
   }
 
@@ -31,7 +30,7 @@ export class CursoService {
   }
 
   listarCursosPorDocente(idDocente: number): Observable<Curso[]> {
-  return this.http.get<Curso[]>(`${this.apiUrl2}/${idDocente}`);
+    return this.http.get<Curso[]>(`${this.apiUrl2}/${idDocente}`);
   }
 
   obtenerCursoPorId(id: number): Observable<Curso> {
@@ -64,14 +63,11 @@ export class CursoService {
     if (img.startsWith('http://') || img.startsWith('https://')) {
       return img;
     }
-    if (img.startsWith('/uploads/') || img.startsWith('/img/')) {
+    if (img.startsWith('/img/')) {
       return img;
     }
-    if (img.startsWith('uploads/')) {
-      return `/${img}`;
-    }
     if (img.startsWith('img/')) {
-      return `/${img}`;
+      return '/' + img;
     }
 
     const imagenesEstaticas = [
@@ -84,10 +80,18 @@ export class CursoService {
     ];
 
     if (imagenesEstaticas.includes(img.toLowerCase())) {
-      return `/img/curso/${img}`;
+      return '/img/curso/' + img;
     }
 
-    return `/uploads/${img}`;
+    const backendBaseUrl = environment.apiUrl.replace(/\/api\/?$/, '');
+    if (img.startsWith('/uploads/')) {
+      return backendBaseUrl + img;
+    }
+    if (img.startsWith('uploads/')) {
+      return backendBaseUrl + '/' + img;
+    }
+
+    return backendBaseUrl + '/uploads/' + img;
   }
 
   manejarErrorImagen(event: Event): void {
@@ -96,7 +100,7 @@ export class CursoService {
 
     if (imgElement.src.includes('/uploads/')) {
       const filename = imgElement.src.substring(imgElement.src.lastIndexOf('/') + 1);
-      imgElement.src = `/img/curso/${filename}`;
+      imgElement.src = '/img/curso/' + filename;
     } else if (!imgElement.src.includes('/img/curso/curso.png')) {
       imgElement.src = '/img/curso/curso.png';
     }
