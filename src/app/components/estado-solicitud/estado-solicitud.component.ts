@@ -3,7 +3,7 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 
 import { AuthService } from '../../services/auth.service';
-import { SolicitudPagoService } from '../../services/solicitud-pago.service';
+import { SolicitudPagoService, obtenerUrlComprobante } from '../../services/solicitud-pago.service';
 import { SolicitudPagoResponse } from '../../models/admin.models';
 import { LoginResponse } from '../../models/login-response.model';
 
@@ -85,10 +85,7 @@ export class EstadoSolicitudComponent implements OnInit {
   }
 
   obtenerUrlComprobante(ruta: string | undefined): string {
-    if (!ruta) return '';
-    if (ruta.startsWith('http')) return ruta;
-    // Si viene como 'uploads/archivo.jpg'
-    return ruta.startsWith('/') ? ruta : `/${ruta}`;
+    return obtenerUrlComprobante(ruta);
   }
 
   volver(): void {

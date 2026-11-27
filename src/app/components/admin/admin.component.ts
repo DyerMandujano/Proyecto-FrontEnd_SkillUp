@@ -6,6 +6,7 @@ import { Router } from '@angular/router';
 import { AdminService } from '../../services/admin.service';
 import { AuthService } from '../../services/auth.service';
 import { ExportExcelService } from '../../services/export-excel.service';
+import { obtenerUrlComprobante } from '../../services/solicitud-pago.service';
 import { SolicitudPagoResponse, UsuarioAdmin, MatriculaSeguimiento } from '../../models/admin.models';
 
 @Component({
@@ -227,9 +228,7 @@ export class AdminComponent implements OnInit {
   }
 
   obtenerUrlComprobante(ruta: string | undefined): string {
-    if (!ruta) return '';
-    if (ruta.startsWith('http')) return ruta;
-    return ruta.startsWith('/') ? ruta : `/${ruta}`;
+    return obtenerUrlComprobante(ruta);
   }
 
   esPdf(ruta: string | undefined): boolean {
