@@ -1,10 +1,11 @@
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { isPlatformBrowser } from '@angular/common';
-import { Observable } from 'rxjs';
+import { Observable, forkJoin, switchMap } from 'rxjs';
 import { LoginRequest } from '../models/login-request.model';
 import { LoginResponse } from '../models/login-response.model';
 import { RegistroRequest } from '../models/registro-request.model';
+import { CryptoService } from './crypto.service';
 import { environment } from '../../environments/environment';
 
 @Injectable({
@@ -16,15 +17,34 @@ export class AuthService {
 
   constructor(
     private http: HttpClient,
+    private cryptoService: CryptoService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 
   login(credentials: LoginRequest): Observable<LoginResponse> {
-    return this.http.post<LoginResponse>(`${this.BASE_URL}/login`, credentials);
+    return this.cryptoService.encryptPassword(credentials.contrasenia).pipe(
+      switchMap((encryptedPassword) =>
+        this.http.post<LoginResponse>(`${this.BASE_URL}/login`, {
+          username: credentials.username,
+          contrasenia: encryptedPassword
+        })
+      )
+    );
   }
 
   register(userData: RegistroRequest): Observable<any> {
-    return this.http.post(`${this.BASE_URL}/registrar`, userData, { responseType: 'text' });
+    return this.cryptoService.encryptPassword(userData.usuario.contrasenia).pipe(
+      switchMap((encryptedPassword) => {
+        const encryptedPayload: RegistroRequest = {
+          ...userData,
+          usuario: {
+            ...userData.usuario,
+            contrasenia: encryptedPassword
+          }
+        };
+        return this.http.post(`${this.BASE_URL}/registrar`, encryptedPayload, { responseType: 'text' });
+      })
+    );
   }
 
   saveSession(response: LoginResponse): void {
@@ -84,9 +104,20 @@ export class AuthService {
   }
 
   restablecerPassword(datos: { identificador: string; nuevaContrasenia: string; confirmarContrasenia: string }): Observable<{ mensaje: string }> {
-    return this.http.post<{ mensaje: string }>(
-      `${this.BASE_URL}/recuperar-password/cambiar`,
-      datos
+    return forkJoin([
+      this.cryptoService.encryptPassword(datos.nuevaContrasenia),
+      this.cryptoService.encryptPassword(datos.confirmarContrasenia)
+    ]).pipe(
+      switchMap(([encryptedNueva, encryptedConfirmar]) =>
+        this.http.post<{ mensaje: string }>(
+          `${this.BASE_URL}/recuperar-password/cambiar`,
+          {
+            identificador: datos.identificador,
+            nuevaContrasenia: encryptedNueva,
+            confirmarContrasenia: encryptedConfirmar
+          }
+        )
+      )
     );
   }
 }
