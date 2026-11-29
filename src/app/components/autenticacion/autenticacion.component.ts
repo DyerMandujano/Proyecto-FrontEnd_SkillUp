@@ -729,19 +729,27 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
         this.intentosPorUsuario[usuarioIdentificador] = (this.intentosPorUsuario[usuarioIdentificador] || 0) + 1;
         const intentosDeEsteUsuario = this.intentosPorUsuario[usuarioIdentificador];
 
-        // Verificar si la BD ya inactivó la cuenta por 30 min (3 intentos) o si este usuario llegó a 3 intentos
-        const cuentaInactivaEnBD = mensaje.toLowerCase().includes('inactiva') || 
-                                   mensaje.toLowerCase().includes('bloqueada') ||
-                                   mensaje.toLowerCase().includes('3 intentos fallidos');
+        // Verificar si el backend devolvió HTTP 429 Too Many Requests o si el mensaje indica bloqueo por 30 min
+        const mensajeLower = mensaje.toLowerCase();
+        const esTooManyRequests = error.status === 429;
+        const esMensajeBloqueo = mensajeLower.includes('30 min') ||
+                                 mensajeLower.includes('inactiva') ||
+                                 mensajeLower.includes('bloqueada') ||
+                                 mensajeLower.includes('3 intentos fallidos');
+        const cuentaInactivaEnBD = esTooManyRequests || esMensajeBloqueo;
 
         if (cuentaInactivaEnBD || intentosDeEsteUsuario >= 3) {
           this.usuarioBloqueado = usuarioIdentificador;
           this.mostrarCaptcha = true;
           this.generarCaptcha();
           this.activarBloqueoUnMinuto();
-          this.loginError = mensaje.toLowerCase().includes('30 minutos') || mensaje.toLowerCase().includes('inactiva')
-            ? mensaje 
-            : 'Has superado el límite de 3 intentos fallidos. Campos bloqueados por 1 minuto.';
+          if (esMensajeBloqueo || mensajeLower.includes('deshabilitada')) {
+            this.loginError = mensaje;
+          } else if (esTooManyRequests) {
+            this.loginError = 'Cuenta bloqueada por varios intentos, inténtelo nuevamente en 30 min.';
+          } else {
+            this.loginError = 'Has superado el límite de 3 intentos fallidos. Campos bloqueados por 1 minuto.';
+          }
         } else {
           // Si aún le quedan intentos disponibles (ej: "Te quedan 2 intentos" o "Te queda 1 intento")
           this.mostrarCaptcha = false;
