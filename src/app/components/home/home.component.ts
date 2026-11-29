@@ -106,6 +106,7 @@ export class HomeComponent implements OnInit {
           // Adaptar los cursos del backend a la vista destacada
           this.cursosDestacados = data.slice(0, 4).map((c, index) => {
             const fallback = this.cursosDefault[index % this.cursosDefault.length];
+            const rawImg = c.imagenCurso1 || c.imagenCurso2;
             return {
               idCurso: c.idCurso,
               nombreCurso: c.nombreCurso || fallback.nombreCurso,
@@ -115,7 +116,7 @@ export class HomeComponent implements OnInit {
               duracionMin: c.duracionMin || fallback.duracionMin,
               estudiantes: fallback.estudiantes,
               rating: fallback.rating,
-              imagen: c.imagenCurso1 || fallback.imagen
+              imagen: rawImg ? this.cursoService.obtenerUrlImagen(rawImg) : fallback.imagen
             };
           });
         } else {
@@ -143,7 +144,7 @@ export class HomeComponent implements OnInit {
 
   onImageError(event: Event, fallbackSrc: string): void {
     const target = event.target as HTMLImageElement;
-    if (target) {
+    if (target && target.src !== fallbackSrc) {
       target.src = fallbackSrc;
     }
   }
