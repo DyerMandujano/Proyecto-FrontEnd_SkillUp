@@ -10,11 +10,12 @@ import { Persona } from '../../models/persona.model';
 import { ExportExcelService } from '../../services/export-excel.service';
 import { obtenerUrlComprobante } from '../../services/solicitud-pago.service';
 import { SolicitudPagoResponse, UsuarioAdmin, MatriculaSeguimiento } from '../../models/admin.models';
+import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
 @Component({
   selector: 'app-admin',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, BrandLogoComponent],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css']
 })

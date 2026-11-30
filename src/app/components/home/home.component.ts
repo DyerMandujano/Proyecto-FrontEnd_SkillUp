@@ -4,6 +4,7 @@ import { RouterLink, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CursoService } from '../../services/curso.service';
 import { Curso } from '../../models/curso.model';
+import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
 interface CursoDestacado {
   idCurso: number;
@@ -20,7 +21,7 @@ interface CursoDestacado {
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule, RouterLink, FormsModule],
+  imports: [CommonModule, RouterLink, FormsModule, BrandLogoComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css'
 })

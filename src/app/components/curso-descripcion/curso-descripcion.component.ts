@@ -12,12 +12,13 @@ import { EstudianteService } from '../../services/estudiante.service';
 import { MatriculaService } from '../../services/matricula.service';
 import { ReseniaService, ReseniaCurso } from '../../services/resenia.service';
 import { AuthService } from '../../services/auth.service';
+import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
 @Component({
   selector: 'app-curso-descripcion',
   templateUrl: './curso-descripcion.component.html',
   styleUrls: ['./curso-descripcion.component.css'],
-  imports: [CommonModule, RouterLink, FormsModule]
+  imports: [CommonModule, RouterLink, FormsModule, BrandLogoComponent]
 })
 export class CursoDescripcionComponent implements OnInit {
   curso: Curso | null = null;

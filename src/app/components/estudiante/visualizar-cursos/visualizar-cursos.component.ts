@@ -15,6 +15,7 @@ import { AdminService } from '../../../services/admin.service';
 import { UsuarioService } from '../../../services/usuario.service';
 import { CursoService } from '../../../services/curso.service';
 import { SolicitudPagoService } from '../../../services/solicitud-pago.service';
+import { BrandLogoComponent } from '../../brand-logo/brand-logo.component';
 import Swal from 'sweetalert2';
 
 declare var bootstrap: any;
@@ -22,7 +23,7 @@ declare var bootstrap: any;
 @Component({
   selector: 'app-visualizar-cursos',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink], 
+  imports: [CommonModule, FormsModule, RouterLink, BrandLogoComponent], 
   templateUrl: './visualizar-cursos.component.html',
   styleUrl: './visualizar-cursos.component.css'
 })

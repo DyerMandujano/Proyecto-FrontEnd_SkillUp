@@ -7,11 +7,12 @@ import Swal from 'sweetalert2';
 import { AuthService } from '../../services/auth.service';
 import { SolicitudPagoService } from '../../services/solicitud-pago.service';
 import { LoginResponse } from '../../models/login-response.model';
+import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
 @Component({
   selector: 'app-solicitud-activacion',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule, BrandLogoComponent],
   templateUrl: './solicitud-activacion.component.html',
   styleUrl: './solicitud-activacion.component.css'
 })

@@ -913,3 +913,34 @@ button, a, input, select, textarea {
     font-size: 0.88rem;
   }
 }
+
+/* ==========================================================================
+   15. LOGO DE MARCA EN NAVBAR SEGÚN TEMA (Oscuro / Claro / Sistema / Daltónico)
+   ========================================================================== */
+.sk-brand-logo-dark {
+  display: block;
+}
+
+.sk-brand-logo-light {
+  display: none;
+}
+
+[data-resolved-theme="light"] .sk-brand-logo-dark,
+[data-theme="light"] .sk-brand-logo-dark {
+  display: none !important;
+}
+
+[data-resolved-theme="light"] .sk-brand-logo-light,
+[data-theme="light"] .sk-brand-logo-light {
+  display: block !important;
+}
+
+@media (prefers-color-scheme: light) {
+  [data-theme="system"]:not([data-resolved-theme="dark"]):not([data-resolved-theme="colorblind"]) .sk-brand-logo-dark {
+    display: none !important;
+  }
+
+  [data-theme="system"]:not([data-resolved-theme="dark"]):not([data-resolved-theme="colorblind"]) .sk-brand-logo-light {
+    display: block !important;
+  }
+}

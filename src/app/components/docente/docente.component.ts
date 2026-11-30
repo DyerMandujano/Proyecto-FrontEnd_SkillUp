@@ -22,6 +22,7 @@ import { CertificadoCursoService } from '../../services/certificado-curso.servic
 import { CertificadoDocente } from '../../models/certificadoDocente';
 import { DocenteSessionService } from '../../services/docente-session.service';
 import { DocenteDashboardService } from '../../services/docente-dashboard.service';
+import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 import Chart from 'chart.js/auto';
 
 const COLORES_GRAFICOS = [
@@ -32,7 +33,7 @@ const COLORES_GRAFICOS = [
 @Component({
   selector: 'app-docente',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, BrandLogoComponent],
   templateUrl: './docente.component.html',
   styleUrls: ['./docente.component.css'],
   host: { ngSkipHydration: 'true' }

@@ -6,11 +6,12 @@ import { AuthService } from '../../services/auth.service';
 import { SolicitudPagoService, obtenerUrlComprobante } from '../../services/solicitud-pago.service';
 import { SolicitudPagoResponse } from '../../models/admin.models';
 import { LoginResponse } from '../../models/login-response.model';
+import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
 @Component({
   selector: 'app-estado-solicitud',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, BrandLogoComponent],
   templateUrl: './estado-solicitud.component.html',
   styleUrl: './estado-solicitud.component.css'
 })

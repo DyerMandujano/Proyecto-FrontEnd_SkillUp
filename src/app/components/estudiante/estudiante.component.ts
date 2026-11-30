@@ -9,13 +9,14 @@ import { LoginResponse } from '../../models/login-response.model';
 import { AuthService } from '../../services/auth.service';
 import { AdminService } from '../../services/admin.service';
 import { UsuarioService } from '../../services/usuario.service';
+import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
 declare var bootstrap: any; 
 
 @Component({
   selector: 'app-estudiante',
   standalone: true,
-  imports: [CommonModule, FormsModule], 
+  imports: [CommonModule, FormsModule, BrandLogoComponent], 
   templateUrl: './estudiante.component.html',
   styleUrls: ['./estudiante.component.css']
 })
