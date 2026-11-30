@@ -204,8 +204,7 @@ export class EstudianteComponent implements OnInit {
     this.passwordError = null;
     this.passwordSuccess = null;
 
-    this.authService.restablecerPassword({
-      identificador: this.currentUser.username,
+    this.authService.cambiarPasswordAutenticado({
       nuevaContrasenia: this.nuevaPassword,
       confirmarContrasenia: this.confirmarNuevaPassword
     }).subscribe({
@@ -217,7 +216,7 @@ export class EstudianteComponent implements OnInit {
       },
       error: (err) => {
         this.guardandoPassword = false;
-        this.passwordError = err.error?.mensaje || 'Error al actualizar la contraseña.';
+        this.passwordError = err.error?.mensaje || err.error?.message || 'Error al actualizar la contraseña.';
       }
     });
   }
@@ -272,7 +271,8 @@ export class EstudianteComponent implements OnInit {
       nombres: this.profileData.nombres.trim(),
       apellidos: this.profileData.apellidos.trim(),
       fechaDeNacimiento: this.profileData.fechaDeNacimiento,
-      fecha_nacimiento: this.profileData.fechaDeNacimiento
+      fecha_nacimiento: this.profileData.fechaDeNacimiento,
+      correo_recuperacion: (this.profileData.correo_recuperacion || '').trim()
     };
 
     this.usuarioService.actualizarPerfil(this.profileData.idPersona, datosActualizados).subscribe({
@@ -291,7 +291,7 @@ export class EstudianteComponent implements OnInit {
       },
       error: (err: any) => { 
         this.guardandoPerfil = false;
-        this.errorMessage = err.error?.message || (typeof err.error === 'string' ? err.error : 'Error al actualizar el perfil.');
+        this.errorMessage = err.error?.mensaje || err.error?.message || (typeof err.error === 'string' ? err.error : 'Error al actualizar el perfil.');
         this.successMessage = null;
       }
     });

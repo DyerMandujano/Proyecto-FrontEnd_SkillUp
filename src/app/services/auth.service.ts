@@ -95,7 +95,14 @@ export class AuthService {
            !!localStorage.getItem('currentUser');
   }
 
-  // HU-22: Recuperación de contraseña
+  // HU-22: Recuperación de contraseña con OTP real por correo electrónico
+  solicitarCodigoRecuperacion(identificador: string): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(
+      `${this.BASE_URL}/recuperar-password/solicitar`,
+      { identificador }
+    );
+  }
+
   verificarIdentificador(identificador: string): Observable<{ mensaje: string; username?: string }> {
     return this.http.post<{ mensaje: string; username?: string }>(
       `${this.BASE_URL}/recuperar-password/verificar`,
@@ -103,7 +110,12 @@ export class AuthService {
     );
   }
 
-  restablecerPassword(datos: { identificador: string; nuevaContrasenia: string; confirmarContrasenia: string }): Observable<{ mensaje: string }> {
+  restablecerPassword(datos: {
+    identificador: string;
+    codigoOtp: string;
+    nuevaContrasenia: string;
+    confirmarContrasenia: string;
+  }): Observable<{ mensaje: string }> {
     return forkJoin([
       this.cryptoService.encryptPassword(datos.nuevaContrasenia),
       this.cryptoService.encryptPassword(datos.confirmarContrasenia)
@@ -113,6 +125,27 @@ export class AuthService {
           `${this.BASE_URL}/recuperar-password/cambiar`,
           {
             identificador: datos.identificador,
+            codigoOtp: datos.codigoOtp,
+            nuevaContrasenia: encryptedNueva,
+            confirmarContrasenia: encryptedConfirmar
+          }
+        )
+      )
+    );
+  }
+
+  cambiarPasswordAutenticado(datos: {
+    nuevaContrasenia: string;
+    confirmarContrasenia: string;
+  }): Observable<{ mensaje: string }> {
+    return forkJoin([
+      this.cryptoService.encryptPassword(datos.nuevaContrasenia),
+      this.cryptoService.encryptPassword(datos.confirmarContrasenia)
+    ]).pipe(
+      switchMap(([encryptedNueva, encryptedConfirmar]) =>
+        this.http.post<{ mensaje: string }>(
+          `${this.BASE_URL}/cambiar-password`,
+          {
             nuevaContrasenia: encryptedNueva,
             confirmarContrasenia: encryptedConfirmar
           }

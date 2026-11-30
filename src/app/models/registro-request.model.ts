@@ -5,6 +5,7 @@ export interface Persona {
   fecha_nacimiento: string;
   genero: string;
   celular?: string | null;
+  correo_recuperacion?: string | null;
 }
 
 export interface Usuario {

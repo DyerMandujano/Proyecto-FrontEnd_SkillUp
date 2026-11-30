@@ -8,4 +8,5 @@ export interface Persona {
   genero: string;
   estado: number;
   celular?: string | null;
+  correo_recuperacion?: string | null;
 }

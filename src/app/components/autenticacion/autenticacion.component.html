@@ -89,12 +89,31 @@
                        (input)="onCelularInput()"
                        (blur)="onCelularInput()"
                        [class.input-error]="celularTouched && celularError" />
-                <span *ngIf="!celularTouched || !celularError" class="indicacion-campo">* Opcional: 9 dígitos (Perú). Se usará para recuperar tu contraseña.</span>
+                <span *ngIf="!celularTouched || !celularError" class="indicacion-campo">* Opcional: 9 dígitos (Perú).</span>
                 <div *ngIf="celularTouched && celularError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
                     </svg>
                     <span>{{ celularError }}</span>
+                </div>
+            </div>
+
+            <!-- Correo personal (Opcional - para recuperación por OTP) -->
+            <div class="campo-formulario">
+                <div class="campo-cabecera">
+                    <label class="campo-etiqueta" for="reg-correo-recuperacion">Correo personal <span class="opcional-tag">(Opcional)</span></label>
+                </div>
+                <input id="reg-correo-recuperacion" class="input-formulario" type="email" placeholder="Ej: tu.nombre@gmail.com"
+                       [(ngModel)]="registerData.correo_recuperacion" name="correo_recuperacion" maxlength="254"
+                       (input)="onCorreoRecuperacionInput()"
+                       (blur)="onCorreoRecuperacionInput()"
+                       [class.input-error]="correoRecuperacionTouched && correoRecuperacionError" />
+                <span *ngIf="!correoRecuperacionTouched || !correoRecuperacionError" class="indicacion-campo">* Opcional: aquí recibirás el código si olvidas tu contraseña.</span>
+                <div *ngIf="correoRecuperacionTouched && correoRecuperacionError" class="mensaje-error-campo">
+                    <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    <span>{{ correoRecuperacionError }}</span>
                 </div>
             </div>
             
@@ -477,16 +496,16 @@
             <h2>Recuperación de Contraseña</h2>
         </div>
 
-        <!-- PASO 1: Identificación por Usuario o DNI -->
+        <!-- PASO 1: Identificación por Usuario, DNI o Correo personal -->
         <div *ngIf="pasoRecuperar === 1" class="modal-recuperar-body">
             <p class="instruccion-modal">
-                Ingresa tu usuario asociado a tu cuenta para verificar tu identidad.
+                Ingresa tu usuario, DNI o correo personal de recuperación. Si existe una cuenta con correo registrado, te enviaremos un código de 6 dígitos.
             </p>
 
             <div class="campo-recuperar">
-                <label for="idRecuperar">Usuario</label>
+                <label for="idRecuperar">Usuario, DNI o correo personal</label>
                 <input id="idRecuperar" type="text" class="input-formulario" 
-                       placeholder="Ej: usuario@skillup.pe o 76543210" 
+                       placeholder="Ej: 76543210@skillup.pe, 76543210 o tu.correo@gmail.com" 
                        [(ngModel)]="identificadorRecuperar" 
                        (keyup.enter)="verificarIdentificadorRecuperar()"
                        [disabled]="cargandoRecuperar" />
@@ -499,15 +518,32 @@
             <div class="modal-recuperar-actions">
                 <button type="button" class="btn btn-secundario" (click)="cerrarModalRecuperar()" [disabled]="cargandoRecuperar">Cancelar</button>
                 <button type="button" class="btn" (click)="verificarIdentificadorRecuperar()" [disabled]="cargandoRecuperar || !identificadorRecuperar.trim()">
-                    {{ cargandoRecuperar ? 'Verificando...' : 'Continuar' }}
+                    {{ cargandoRecuperar ? 'Enviando código...' : 'Enviar código al correo' }}
                 </button>
             </div>
         </div>
 
-        <!-- PASO 2: Nueva Contraseña con confirmación y Ojito Custom -->
+        <!-- PASO 2: Código OTP de 6 dígitos + Nueva Contraseña -->
         <div *ngIf="pasoRecuperar === 2" class="modal-recuperar-body">
-            <div class="alerta-usuario-encontrado">
-                Cuenta localizada: <strong>&#64;{{ usuarioEncontrado }}</strong>
+            <div *ngIf="mensajeInfoRecuperar" class="alerta-usuario-encontrado">
+                {{ mensajeInfoRecuperar }}
+            </div>
+
+            <div class="campo-recuperar">
+                <div class="campo-cabecera" style="display:flex;justify-content:space-between;align-items:center;">
+                    <label for="otpRecuperar">Código de verificación (6 dígitos)</label>
+                    <button type="button" class="btn-secundario" style="padding:4px 10px;font-size:0.75rem;border-radius:6px;cursor:pointer;"
+                            (click)="reenviarCodigoRecuperar()"
+                            [disabled]="cargandoRecuperar || segundosReenvio > 0">
+                        {{ segundosReenvio > 0 ? 'Reenviar en ' + segundosReenvio + 's' : 'Reenviar código' }}
+                    </button>
+                </div>
+                <input id="otpRecuperar" type="text" class="input-formulario"
+                       maxlength="6" inputmode="numeric" autocomplete="one-time-code"
+                       placeholder="Ej: 123456"
+                       [(ngModel)]="codigoOtpRecuperar"
+                       (keypress)="soloNumeros($event)"
+                       (input)="onCodigoOtpInput()" />
             </div>
 
             <p class="instruccion-modal">
@@ -560,7 +596,7 @@
             <div class="modal-recuperar-actions">
                 <button type="button" class="btn btn-secundario" (click)="pasoRecuperar = 1" [disabled]="cargandoRecuperar">Atrás</button>
                 <button type="button" class="btn" (click)="confirmarCambioContrasenia()" 
-                        [disabled]="cargandoRecuperar || !nuevaContraseniaRecuperar || !confirmarContraseniaRecuperar">
+                        [disabled]="cargandoRecuperar || !codigoOtpRecuperar || codigoOtpRecuperar.trim().length !== 6 || !nuevaContraseniaRecuperar || !confirmarContraseniaRecuperar">
                     {{ cargandoRecuperar ? 'Guardando...' : 'Restablecer Clave' }}
                 </button>
             </div>

@@ -242,6 +242,17 @@
                     <option value="Otro">Otro</option>
                   </select>
                 </div>
+
+                <div class="col-12">
+                  <label for="correoRecuperacion" class="form-label text-secondary small">Correo personal de recuperación</label>
+                  <input type="email" class="form-control form-control-dark" id="correoRecuperacion" name="correoRecuperacion"
+                         [(ngModel)]="profileData.correo_recuperacion"
+                         maxlength="254"
+                         placeholder="tu.correo@gmail.com">
+                  <div class="text-secondary small mt-1">
+                    Se usará para enviarte el código de recuperación si olvidas tu contraseña.
+                  </div>
+                </div>
               </div>
             </div>
 

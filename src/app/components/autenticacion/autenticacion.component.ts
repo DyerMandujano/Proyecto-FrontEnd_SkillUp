@@ -34,6 +34,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     genero: '',
     rol: '',
     celular: '',
+    correo_recuperacion: '',
     nivel_educativo: '',
     especialidad: '',
     grado_academico: ''
@@ -47,6 +48,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
   apellidoError: string | null = null;
   usernameError: string | null = null;
   celularError: string | null = null;
+  correoRecuperacionError: string | null = null;
   fechaNacimientoError: string | null = null;
   passwordMismatchError: string | null = null;
   generoError: string | null = null;
@@ -57,6 +59,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
   dniTouched: boolean = false;
   usernameTouched: boolean = false;
   celularTouched: boolean = false;
+  correoRecuperacionTouched: boolean = false;
   passwordTouched: boolean = false;
   confirmarPasswordTouched: boolean = false;
   fechaNacimientoTouched: boolean = false;
@@ -89,6 +92,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
   modalRecuperarAbierto: boolean = false;
   pasoRecuperar: number = 1;
   identificadorRecuperar: string = '';
+  codigoOtpRecuperar: string = '';
+  mensajeInfoRecuperar: string | null = null;
+  segundosReenvio: number = 0;
+  private intervaloReenvio: any = null;
   usuarioEncontrado: string = '';
   nuevaContraseniaRecuperar: string = '';
   confirmarContraseniaRecuperar: string = '';
@@ -128,6 +135,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     if (this.registroErrorTimeout) clearTimeout(this.registroErrorTimeout);
     if (this.registroExitosoTimeout) clearTimeout(this.registroExitosoTimeout);
     if (this.intervaloBloqueo) clearInterval(this.intervaloBloqueo);
+    if (this.intervaloReenvio) clearInterval(this.intervaloReenvio);
   }
 
   setDniError(mensaje: string): void {
@@ -261,6 +269,22 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       this.celularError = `El número celular debe tener exactamente 9 dígitos (has escrito ${cel.length} de 9).`;
     } else {
       this.celularError = null;
+    }
+  }
+
+  onCorreoRecuperacionInput(): void {
+    this.correoRecuperacionTouched = true;
+    this.validarCorreoRecuperacion();
+  }
+
+  validarCorreoRecuperacion(): void {
+    const correo = this.registerData.correo_recuperacion ? this.registerData.correo_recuperacion.trim() : '';
+    if (!correo) {
+      this.correoRecuperacionError = null;
+    } else if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(correo) || correo.includes('..')) {
+      this.correoRecuperacionError = 'Ingresa un correo electrónico válido (ej: tu.nombre@gmail.com).';
+    } else {
+      this.correoRecuperacionError = null;
     }
   }
 /*
@@ -458,6 +482,13 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.modalRecuperarAbierto = true;
     this.pasoRecuperar = 1;
     this.identificadorRecuperar = '';
+    this.codigoOtpRecuperar = '';
+    this.mensajeInfoRecuperar = null;
+    this.segundosReenvio = 0;
+    if (this.intervaloReenvio) {
+      clearInterval(this.intervaloReenvio);
+      this.intervaloReenvio = null;
+    }
     this.usuarioEncontrado = '';
     this.nuevaContraseniaRecuperar = '';
     this.confirmarContraseniaRecuperar = '';
@@ -471,6 +502,13 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
   cerrarModalRecuperar(): void {
     this.modalRecuperarAbierto = false;
     this.pasoRecuperar = 1;
+    this.codigoOtpRecuperar = '';
+    this.mensajeInfoRecuperar = null;
+    this.segundosReenvio = 0;
+    if (this.intervaloReenvio) {
+      clearInterval(this.intervaloReenvio);
+      this.intervaloReenvio = null;
+    }
     this.errorRecuperar = null;
     this.exitoRecuperar = null;
   }
@@ -483,26 +521,60 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.mostrarConfirmarClave = !this.mostrarConfirmarClave;
   }
 
+  onCodigoOtpInput(): void {
+    if (this.codigoOtpRecuperar) {
+      this.codigoOtpRecuperar = this.codigoOtpRecuperar.replace(/\D/g, '').slice(0, 6);
+    }
+  }
+
   verificarIdentificadorRecuperar(): void {
     if (!this.identificadorRecuperar || !this.identificadorRecuperar.trim()) {
-      this.errorRecuperar = 'Por favor ingresa tu nombre de usuario o DNI.';
+      this.errorRecuperar = 'Por favor ingresa tu usuario, DNI o correo personal.';
       return;
     }
 
     this.cargandoRecuperar = true;
     this.errorRecuperar = null;
 
-    this.authService.verificarIdentificador(this.identificadorRecuperar.trim()).subscribe({
+    this.authService.solicitarCodigoRecuperacion(this.identificadorRecuperar.trim()).subscribe({
       next: (resp) => {
         this.cargandoRecuperar = false;
-        this.usuarioEncontrado = resp.username || this.identificadorRecuperar.trim();
+        this.codigoOtpRecuperar = '';
+        this.mensajeInfoRecuperar =
+          resp.mensaje ||
+          'Si existe una cuenta con un correo de recuperación registrado, enviaremos un código de verificación de 6 dígitos.';
+        this.iniciarContadorReenvio();
         this.pasoRecuperar = 2;
       },
       error: (err) => {
         this.cargandoRecuperar = false;
-        this.errorRecuperar = this.extraerMensajeError(err, 'No se encontró ninguna cuenta asociada.');
+        this.errorRecuperar = this.extraerMensajeError(
+          err,
+          'No se pudo procesar la solicitud de recuperación en este momento.'
+        );
       }
     });
+  }
+
+  reenviarCodigoRecuperar(): void {
+    if (this.segundosReenvio > 0 || this.cargandoRecuperar) {
+      return;
+    }
+    this.verificarIdentificadorRecuperar();
+  }
+
+  private iniciarContadorReenvio(): void {
+    if (this.intervaloReenvio) {
+      clearInterval(this.intervaloReenvio);
+    }
+    this.segundosReenvio = 60;
+    this.intervaloReenvio = setInterval(() => {
+      this.segundosReenvio--;
+      if (this.segundosReenvio <= 0) {
+        clearInterval(this.intervaloReenvio);
+        this.intervaloReenvio = null;
+      }
+    }, 1000);
   }
 
   private extraerMensajeError(err: any, fallback: string): string {
@@ -520,6 +592,12 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
 
   confirmarCambioContrasenia(): void {
     this.errorRecuperar = null;
+
+    const codigo = (this.codigoOtpRecuperar || '').trim();
+    if (!/^\d{6}$/.test(codigo)) {
+      this.errorRecuperar = 'Ingresa el código de verificación de 6 dígitos enviado a tu correo.';
+      return;
+    }
 
     if (!this.nuevaContraseniaRecuperar || this.nuevaContraseniaRecuperar.length < 8) {
       this.errorRecuperar = 'La contraseña debe tener como mínimo 8 caracteres.';
@@ -552,6 +630,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
 
     this.authService.restablecerPassword({
       identificador: this.identificadorRecuperar.trim(),
+      codigoOtp: codigo,
       nuevaContrasenia: this.nuevaContraseniaRecuperar,
       confirmarContrasenia: this.confirmarContraseniaRecuperar
     }).subscribe({
@@ -562,7 +641,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       },
       error: (err) => {
         this.cargandoRecuperar = false;
-        this.errorRecuperar = this.extraerMensajeError(err, 'Error al actualizar la contraseña.');
+        this.errorRecuperar = this.extraerMensajeError(err, 'Código inválido o expirado.');
       }
     });
   }
@@ -610,6 +689,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       genero: '',
       rol: '',
       celular: '',
+      correo_recuperacion: '',
       nivel_educativo: '',
       especialidad: '',
       grado_academico: ''
@@ -619,6 +699,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.dniTouched = false;
     this.usernameTouched = false;
     this.celularTouched = false;
+    this.correoRecuperacionTouched = false;
     this.passwordTouched = false;
     this.confirmarPasswordTouched = false;
     this.fechaNacimientoTouched = false;
@@ -630,6 +711,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.apellidoError = null;
     this.usernameError = null;
     this.celularError = null;
+    this.correoRecuperacionError = null;
     this.fechaNacimientoError = null;
     this.passwordMismatchError = null;
     this.generoError = null;
@@ -754,7 +836,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
           const intentosRestantes = 3 - intentosDeEsteUsuario;
           const sufijo = intentosRestantes === 1 ? 'Te queda 1 intento.' : `Te quedan ${intentosRestantes} intentos.`;
           const baseMensaje = mensaje.endsWith('.') ? mensaje.slice(0, -1) : mensaje;
-          this.loginError = `${baseMensaje}. ${sufijo}`;
+          this.loginError = mensajeLower.includes('intento') ? mensaje : `${baseMensaje}. ${sufijo}`;
         }
       }
     });
@@ -765,6 +847,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.apellidoTouched = true;
     this.dniTouched = true;
     this.celularTouched = true;
+    this.correoRecuperacionTouched = true;
     this.usernameTouched = true;
     this.passwordTouched = true;
     this.confirmarPasswordTouched = true;
@@ -776,6 +859,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.validarApellido();
     this.validarDni();
     this.validarCelular();
+    this.validarCorreoRecuperacion();
     //this.validarUsername();
     this.validarFechaNacimiento();
     this.validarConfirmarPassword();
@@ -807,6 +891,11 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
 
     if (this.celularError) {
       this.setRegistroError(this.celularError);
+      return;
+    }
+
+    if (this.correoRecuperacionError) {
+      this.setRegistroError(this.correoRecuperacionError);
       return;
     }
 
@@ -860,7 +949,8 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
         dni: this.registerData.dni.trim(),
         fecha_nacimiento: this.registerData.fecha_nacimiento,
         genero: this.registerData.genero,
-        celular: this.registerData.celular ? this.registerData.celular.trim() : null
+        celular: this.registerData.celular ? this.registerData.celular.trim() : null,
+        correo_recuperacion: this.registerData.correo_recuperacion ? this.registerData.correo_recuperacion.trim() : null
       },
       usuario: {
         username: this.registerData.username.trim(),
