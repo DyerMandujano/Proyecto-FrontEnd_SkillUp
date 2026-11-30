@@ -914,37 +914,6 @@ button, a, input, select, textarea {
   }
 }
 
-/* ==========================================================================
-   15. LOGO DE MARCA EN NAVBAR SEGÚN TEMA (Oscuro / Claro / Sistema / Daltónico)
-   ========================================================================== */
-.sk-brand-logo-dark {
-  display: block;
-}
-
-.sk-brand-logo-light {
-  display: none;
-}
-
-[data-resolved-theme="light"] .sk-brand-logo-dark,
-[data-theme="light"] .sk-brand-logo-dark {
-  display: none !important;
-}
-
-[data-resolved-theme="light"] .sk-brand-logo-light,
-[data-theme="light"] .sk-brand-logo-light {
-  display: block !important;
-}
-
-@media (prefers-color-scheme: light) {
-  [data-theme="system"]:not([data-resolved-theme="dark"]):not([data-resolved-theme="colorblind"]) .sk-brand-logo-dark {
-    display: none !important;
-  }
-
-  [data-theme="system"]:not([data-resolved-theme="dark"]):not([data-resolved-theme="colorblind"]) .sk-brand-logo-light {
-    display: block !important;
-  }
-}
-
 /* Estilos que antes eran atributos style="..." (la CSP no permite estilos en linea) */
 .csp-s1:not(#_):not(#__) { display: none; width: 100%; }
 .csp-s2:not(#_):not(#__) { margin-top: 8px; }
