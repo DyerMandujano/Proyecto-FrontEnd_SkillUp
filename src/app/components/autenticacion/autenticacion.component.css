@@ -169,6 +169,27 @@ select.input-formulario:focus {
   box-shadow: none !important;
 }
 
+input[type="date"].input-formulario {
+  color-scheme: dark;
+  padding-right: 12px;
+}
+
+:host-context([data-theme="light"]) input[type="date"].input-formulario {
+  color-scheme: light;
+}
+
+input[type="date"].input-formulario::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.95;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+input[type="date"].input-formulario::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+  background-color: rgba(56, 189, 248, 0.15);
+}
+
 .input-separado {
   margin-bottom: 8px !important;
 }

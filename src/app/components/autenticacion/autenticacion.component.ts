@@ -124,9 +124,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     @Inject(PLATFORM_ID) private platformId: Object 
   ) {
     const hoy = new Date();
-    const anioMax = hoy.getFullYear() - 12;
-    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
-    const dia = String(hoy.getDate()).padStart(2, '0');
+    const fechaMax = new Date(hoy.getFullYear() - 12, hoy.getMonth(), hoy.getDate());
+    const anioMax = fechaMax.getFullYear();
+    const mes = String(fechaMax.getMonth() + 1).padStart(2, '0');
+    const dia = String(fechaMax.getDate()).padStart(2, '0');
     this.maxFechaNacimiento = `${anioMax}-${mes}-${dia}`;
   }
 
@@ -311,7 +312,11 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     const anio = parseInt(partes[0], 10);
     const mes = parseInt(partes[1], 10) - 1;
     const dia = parseInt(partes[2], 10);
+    if (isNaN(anio) || isNaN(mes) || isNaN(dia) || anio < 1900) return false;
     const cumple = new Date(anio, mes, dia);
+    if (cumple.getFullYear() !== anio || cumple.getMonth() !== mes || cumple.getDate() !== dia) {
+      return false;
+    }
     const hoy = new Date();
     let edad = hoy.getFullYear() - cumple.getFullYear();
     const m = hoy.getMonth() - cumple.getMonth();
