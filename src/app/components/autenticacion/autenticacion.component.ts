@@ -99,6 +99,8 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
   usuarioEncontrado: string = '';
   nuevaContraseniaRecuperar: string = '';
   confirmarContraseniaRecuperar: string = '';
+  recuperarPasswordTouched: boolean = false;
+  recuperarConfirmarTouched: boolean = false;
   mostrarNuevaClave: boolean = false;
   mostrarConfirmarClave: boolean = false;
   cargandoRecuperar: boolean = false;
@@ -422,6 +424,22 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     };
   }
 
+  get recuperarPasswordValidations() {
+    const pwd = this.nuevaContraseniaRecuperar || '';
+    return {
+      minLength: pwd.length >= 8,
+      hasUpper: /[A-Z]/.test(pwd),
+      hasLower: /[a-z]/.test(pwd),
+      hasNumber: /[0-9]/.test(pwd),
+      hasSpecial: /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/.test(pwd)
+    };
+  }
+
+  get isRecuperarPasswordValid(): boolean {
+    const v = this.recuperarPasswordValidations;
+    return v.minLength && v.hasUpper && v.hasLower && v.hasNumber && v.hasSpecial;
+  }
+
   get isPasswordValid(): boolean {
     const v = this.passwordValidations;
     return v.minLength && v.hasUpper && v.hasLower && v.hasNumber && v.hasSpecial;
@@ -497,6 +515,8 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.usuarioEncontrado = '';
     this.nuevaContraseniaRecuperar = '';
     this.confirmarContraseniaRecuperar = '';
+    this.recuperarPasswordTouched = false;
+    this.recuperarConfirmarTouched = false;
     this.mostrarNuevaClave = false;
     this.mostrarConfirmarClave = false;
     this.cargandoRecuperar = false;
@@ -582,6 +602,8 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
         this.cargandoRecuperar = false;
         this.nuevaContraseniaRecuperar = '';
         this.confirmarContraseniaRecuperar = '';
+        this.recuperarPasswordTouched = false;
+        this.recuperarConfirmarTouched = false;
         this.pasoRecuperar = 3;
       },
       error: (err) => {
@@ -669,7 +691,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       },
       error: (err) => {
         this.cargandoRecuperar = false;
-        this.errorRecuperar = this.extraerMensajeError(err, 'Código inválido o expirado.');
+        this.errorRecuperar = this.extraerMensajeError(
+          err,
+          'No se pudo restablecer la contraseña. Intenta nuevamente en unos segundos.'
+        );
       }
     });
   }

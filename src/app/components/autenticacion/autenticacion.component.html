@@ -573,11 +573,14 @@
 
             <!-- Nueva Contraseña -->
             <div class="campo-recuperar">
-                <label>Nueva Contraseña</label>
+                <label>Nueva Contraseña <span class="campo-requerido">*</span></label>
                 <div class="campo-contrasenia-modal">
                     <input class="input-formulario" [type]="mostrarNuevaClave ? 'text' : 'password'" 
-                           placeholder="Nueva contraseña (mín 8 caracteres)" 
-                           [(ngModel)]="nuevaContraseniaRecuperar" />
+                           placeholder="Crea tu contraseña segura" 
+                           [(ngModel)]="nuevaContraseniaRecuperar"
+                           (input)="recuperarPasswordTouched = true; errorRecuperar = null"
+                           (blur)="recuperarPasswordTouched = true"
+                           [class.input-error]="recuperarPasswordTouched && nuevaContraseniaRecuperar && !isRecuperarPasswordValid" />
                     <button type="button" class="btn-toggle-ojito" (click)="toggleMostrarNuevaClave()" [attr.aria-label]="mostrarNuevaClave ? 'Ocultar contraseña' : 'Ver contraseña'">
                         <svg *ngIf="!mostrarNuevaClave" class="icono-ojo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -588,15 +591,43 @@
                         </svg>
                     </button>
                 </div>
+                <div *ngIf="recuperarPasswordTouched && nuevaContraseniaRecuperar && !isRecuperarPasswordValid" class="mensaje-error-campo">
+                    <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Tu clave debe cumplir todos los requisitos indicados abajo:</span>
+                </div>
+
+                <!-- Requisitos de seguridad en tiempo real -->
+                <div *ngIf="nuevaContraseniaRecuperar" class="requisitos-contrasenia">
+                    <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.minLength">
+                        <span class="icono-check">{{ recuperarPasswordValidations.minLength ? '✓' : '•' }}</span> Mínimo 8 caracteres
+                    </div>
+                    <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.hasUpper">
+                        <span class="icono-check">{{ recuperarPasswordValidations.hasUpper ? '✓' : '•' }}</span> Al menos una mayúscula (A-Z)
+                    </div>
+                    <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.hasLower">
+                        <span class="icono-check">{{ recuperarPasswordValidations.hasLower ? '✓' : '•' }}</span> Al menos una minúscula (a-z)
+                    </div>
+                    <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.hasNumber">
+                        <span class="icono-check">{{ recuperarPasswordValidations.hasNumber ? '✓' : '•' }}</span> Al menos un número (0-9)
+                    </div>
+                    <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.hasSpecial">
+                        <span class="icono-check">{{ recuperarPasswordValidations.hasSpecial ? '✓' : '•' }}</span> Al menos un carácter especial (&#64;, #, $, %, etc.)
+                    </div>
+                </div>
             </div>
 
             <!-- Confirmar Contraseña -->
             <div class="campo-recuperar">
-                <label>Confirmar Contraseña</label>
+                <label>Confirmar Contraseña <span class="campo-requerido">*</span></label>
                 <div class="campo-contrasenia-modal">
                     <input class="input-formulario" [type]="mostrarConfirmarClave ? 'text' : 'password'" 
                            placeholder="Repita la nueva contraseña" 
-                           [(ngModel)]="confirmarContraseniaRecuperar" 
+                           [(ngModel)]="confirmarContraseniaRecuperar"
+                           (input)="recuperarConfirmarTouched = true; errorRecuperar = null"
+                           (blur)="recuperarConfirmarTouched = true"
+                           [class.input-error]="recuperarConfirmarTouched && confirmarContraseniaRecuperar && nuevaContraseniaRecuperar !== confirmarContraseniaRecuperar"
                            (keyup.enter)="confirmarCambioContrasenia()" />
                     <button type="button" class="btn-toggle-ojito" (click)="toggleMostrarConfirmarClave()" [attr.aria-label]="mostrarConfirmarClave ? 'Ocultar contraseña' : 'Ver contraseña'">
                         <svg *ngIf="!mostrarConfirmarClave" class="icono-ojo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -608,6 +639,15 @@
                         </svg>
                     </button>
                 </div>
+                <div *ngIf="recuperarConfirmarTouched && confirmarContraseniaRecuperar && nuevaContraseniaRecuperar !== confirmarContraseniaRecuperar" class="mensaje-error-campo">
+                    <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Las contraseñas no coinciden. Asegúrate de que sean idénticas.</span>
+                </div>
+                <div *ngIf="confirmarContraseniaRecuperar && nuevaContraseniaRecuperar === confirmarContraseniaRecuperar" class="mensaje-exito-campo">
+                    ✓ Las contraseñas coinciden perfectamente
+                </div>
             </div>
 
             <div *ngIf="errorRecuperar" class="mensaje-error">
@@ -617,7 +657,7 @@
             <div class="modal-recuperar-actions">
                 <button type="button" class="btn btn-secundario" (click)="pasoRecuperar = 2; errorRecuperar = null" [disabled]="cargandoRecuperar">Atrás</button>
                 <button type="button" class="btn" (click)="confirmarCambioContrasenia()" 
-                        [disabled]="cargandoRecuperar || !nuevaContraseniaRecuperar || !confirmarContraseniaRecuperar">
+                        [disabled]="cargandoRecuperar || !isRecuperarPasswordValid || nuevaContraseniaRecuperar !== confirmarContraseniaRecuperar">
                     {{ cargandoRecuperar ? 'Guardando...' : 'Restablecer Clave' }}
                 </button>
             </div>
