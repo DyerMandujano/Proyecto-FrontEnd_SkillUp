@@ -523,7 +523,7 @@
             </div>
         </div>
 
-        <!-- PASO 2: Código OTP de 6 dígitos + Nueva Contraseña -->
+        <!-- PASO 2: Validación del Código OTP de 6 dígitos -->
         <div *ngIf="pasoRecuperar === 2" class="modal-recuperar-body">
             <div *ngIf="mensajeInfoRecuperar" class="alerta-usuario-encontrado">
                 {{ mensajeInfoRecuperar }}
@@ -543,7 +543,28 @@
                        placeholder="Ej: 123456"
                        [(ngModel)]="codigoOtpRecuperar"
                        (keypress)="soloNumeros($event)"
-                       (input)="onCodigoOtpInput()" />
+                       (input)="onCodigoOtpInput()"
+                       (keyup.enter)="validarCodigoRecuperar()"
+                       [disabled]="cargandoRecuperar" />
+            </div>
+
+            <div *ngIf="errorRecuperar" class="mensaje-error">
+                {{ errorRecuperar }}
+            </div>
+
+            <div class="modal-recuperar-actions">
+                <button type="button" class="btn btn-secundario" (click)="pasoRecuperar = 1; errorRecuperar = null" [disabled]="cargandoRecuperar">Atrás</button>
+                <button type="button" class="btn" (click)="validarCodigoRecuperar()"
+                        [disabled]="cargandoRecuperar || !codigoOtpRecuperar || codigoOtpRecuperar.trim().length !== 6">
+                    {{ cargandoRecuperar ? 'Verificando...' : 'Verificar código' }}
+                </button>
+            </div>
+        </div>
+
+        <!-- PASO 3: Nueva Contraseña (solo tras verificar el código) -->
+        <div *ngIf="pasoRecuperar === 3" class="modal-recuperar-body">
+            <div class="alerta-usuario-encontrado">
+                ✓ Código verificado correctamente. Ahora define tu nueva contraseña.
             </div>
 
             <p class="instruccion-modal">
@@ -594,16 +615,16 @@
             </div>
 
             <div class="modal-recuperar-actions">
-                <button type="button" class="btn btn-secundario" (click)="pasoRecuperar = 1" [disabled]="cargandoRecuperar">Atrás</button>
+                <button type="button" class="btn btn-secundario" (click)="pasoRecuperar = 2; errorRecuperar = null" [disabled]="cargandoRecuperar">Atrás</button>
                 <button type="button" class="btn" (click)="confirmarCambioContrasenia()" 
-                        [disabled]="cargandoRecuperar || !codigoOtpRecuperar || codigoOtpRecuperar.trim().length !== 6 || !nuevaContraseniaRecuperar || !confirmarContraseniaRecuperar">
+                        [disabled]="cargandoRecuperar || !nuevaContraseniaRecuperar || !confirmarContraseniaRecuperar">
                     {{ cargandoRecuperar ? 'Guardando...' : 'Restablecer Clave' }}
                 </button>
             </div>
         </div>
 
-        <!-- PASO 3: Éxito -->
-        <div *ngIf="pasoRecuperar === 3" class="modal-recuperar-body exito-view">
+        <!-- PASO 4: Éxito -->
+        <div *ngIf="pasoRecuperar === 4" class="modal-recuperar-body exito-view">
             <div class="icono-exito">
                 <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>

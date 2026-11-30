@@ -103,6 +103,13 @@ export class AuthService {
     );
   }
 
+  validarCodigoRecuperacion(identificador: string, codigoOtp: string): Observable<{ mensaje: string }> {
+    return this.http.post<{ mensaje: string }>(
+      `${this.BASE_URL}/recuperar-password/validar-codigo`,
+      { identificador, codigoOtp }
+    );
+  }
+
   verificarIdentificador(identificador: string): Observable<{ mensaje: string; username?: string }> {
     return this.http.post<{ mensaje: string; username?: string }>(
       `${this.BASE_URL}/recuperar-password/verificar`,

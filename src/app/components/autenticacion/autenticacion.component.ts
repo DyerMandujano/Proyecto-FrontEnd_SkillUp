@@ -568,6 +568,29 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.verificarIdentificadorRecuperar();
   }
 
+  validarCodigoRecuperar(): void {
+    this.errorRecuperar = null;
+    const codigo = (this.codigoOtpRecuperar || '').trim();
+    if (!/^\d{6}$/.test(codigo)) {
+      this.errorRecuperar = 'Ingresa el código de verificación de 6 dígitos enviado a tu correo.';
+      return;
+    }
+
+    this.cargandoRecuperar = true;
+    this.authService.validarCodigoRecuperacion(this.identificadorRecuperar.trim(), codigo).subscribe({
+      next: () => {
+        this.cargandoRecuperar = false;
+        this.nuevaContraseniaRecuperar = '';
+        this.confirmarContraseniaRecuperar = '';
+        this.pasoRecuperar = 3;
+      },
+      error: (err) => {
+        this.cargandoRecuperar = false;
+        this.errorRecuperar = this.extraerMensajeError(err, 'Código de verificación inválido o expirado.');
+      }
+    });
+  }
+
   private iniciarContadorReenvio(): void {
     if (this.intervaloReenvio) {
       clearInterval(this.intervaloReenvio);
@@ -642,7 +665,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       next: (resp) => {
         this.cargandoRecuperar = false;
         this.exitoRecuperar = resp.mensaje || '¡Tu contraseña ha sido restablecida con éxito!';
-        this.pasoRecuperar = 3;
+        this.pasoRecuperar = 4;
       },
       error: (err) => {
         this.cargandoRecuperar = false;
