@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/curso-descripcion/curso-descripcion.component.ts
+ * Implementa la lógica y tipado del módulo curso descripcion component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, RouterLink, Router } from '@angular/router'; 
 import { CursoService } from '../../services/curso.service';
@@ -14,6 +19,10 @@ import { ReseniaService, ReseniaCurso } from '../../services/resenia.service';
 import { AuthService } from '../../services/auth.service';
 import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Curso Descripcion Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-curso-descripcion',
   templateUrl: './curso-descripcion.component.html',
@@ -21,29 +30,47 @@ import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
   imports: [CommonModule, RouterLink, FormsModule, BrandLogoComponent]
 })
 export class CursoDescripcionComponent implements OnInit {
+  /** Estado interno o propiedad para curso. */
   curso: Curso | null = null;
+  /** Estado interno o propiedad para secciones. */
   secciones: Seccion[] = [];
+  /** Estado interno o propiedad para lecciones por seccion. */
   leccionesPorSeccion: { [key: number]: Leccion[] } = {};
   cursoId!: number;
+  /** Estado interno o propiedad para cargando. */
   cargando: boolean = true;
+  /** Estado interno o propiedad para error. */
   error: string = '';
   
   // Estado de Autenticación y Matrícula
   estaAutenticado: boolean = false;
+  /** Estado interno o propiedad para usuario actual. */
   usuarioActual: any = null;
+  /** Estado interno o propiedad para id estudiante. */
   idEstudiante: number | null = null;
+  /** Estado interno o propiedad para esta matriculado. */
   estaMatriculado: boolean = false;
 
   // Estado HU-20: Reseñas
   listaResenias: ReseniaCurso[] = [];
+  /** Estado interno o propiedad para calificacion seleccionada. */
   calificacionSeleccionada: number = 0;
+  /** Estado interno o propiedad para comentario resenia. */
   comentarioResenia: string = '';
+  /** Estado interno o propiedad para enviando resenia. */
   enviandoResenia: boolean = false;
+  /** Estado interno o propiedad para mensaje exito resenia. */
   mensajeExitoResenia: string | null = null;
+  /** Estado interno o propiedad para mensaje error resenia. */
   mensajeErrorResenia: string | null = null;
+  /** Estado interno o propiedad para promedio calificacion. */
   promedioCalificacion: number = 5.0;
+  /** Estado interno o propiedad para total resenias. */
   totalResenias: number = 0;
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private route: ActivatedRoute,
     private router: Router, 
@@ -56,6 +83,9 @@ export class CursoDescripcionComponent implements OnInit {
     private authService: AuthService
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit() {
     this.cursoId = +this.route.snapshot.paramMap.get('id')!;
     localStorage.setItem('cursoId', this.cursoId.toString());
@@ -86,6 +116,9 @@ export class CursoDescripcionComponent implements OnInit {
     this.cargarResenias();
   }
 
+  /**
+   * Verifica matricula actual.
+   */
   verificarMatriculaActual() {
     if (this.estaAutenticado && this.idEstudiante && this.cursoId) {
       this.matriculaService.verificarMatricula(this.idEstudiante, this.cursoId).subscribe({
@@ -101,6 +134,9 @@ export class CursoDescripcionComponent implements OnInit {
     }
   }
 
+  /**
+   * Registra matricula.
+   */
   registrarMatricula(): void {
     // Si todavía no se ha logueado, redirigir directamente al login
     if (!this.estaAutenticado || !this.idEstudiante) {
@@ -122,6 +158,10 @@ export class CursoDescripcionComponent implements OnInit {
       });
   }
 
+  /**
+   * Obtiene ruta panel.
+   * @returns resultado de tipo {@code string}.
+   */
   obtenerRutaPanel(): string {
     if (!this.usuarioActual) return '/login';
     const rol = (this.usuarioActual.rol || '').toLowerCase().trim();
@@ -134,6 +174,9 @@ export class CursoDescripcionComponent implements OnInit {
     }
   }
 
+  /**
+   * Carga resenias.
+   */
   cargarResenias() {
     this.reseniaService.listarResenias(this.cursoId).subscribe({
       next: (resenias) => {
@@ -152,11 +195,18 @@ export class CursoDescripcionComponent implements OnInit {
     });
   }
 
+  /**
+   * Selecciona estrellas.
+   * @param puntos parámetro de entrada (puntos).
+   */
   seleccionarEstrellas(puntos: number) {
     this.calificacionSeleccionada = puntos;
     this.mensajeErrorResenia = null;
   }
 
+  /**
+   * Publicar resenia.
+   */
   publicarResenia() {
     this.mensajeErrorResenia = null;
     this.mensajeExitoResenia = null;
@@ -201,6 +251,9 @@ export class CursoDescripcionComponent implements OnInit {
     });
   }
 
+  /**
+   * Carga curso.
+   */
   cargarCurso() {
     this.cargando = true;
     this.cursoService.obtenerCursoPorId(this.cursoId).subscribe({
@@ -215,6 +268,9 @@ export class CursoDescripcionComponent implements OnInit {
     });
   }
 
+  /**
+   * Carga secciones.
+   */
   cargarSecciones() {
     this.seccionService.listarSeccionesPorCurso(this.cursoId).subscribe({
       next: (secciones) => {
@@ -227,6 +283,9 @@ export class CursoDescripcionComponent implements OnInit {
     });
   }
 
+  /**
+   * Carga lecciones por seccion.
+   */
   cargarLeccionesPorSeccion() {
     let seccionesCargadas = 0;
     
@@ -255,20 +314,39 @@ export class CursoDescripcionComponent implements OnInit {
     });
   }
 
+  /**
+   * Obtiene lecciones by seccion.
+   * @param seccionId parámetro de entrada (seccion id).
+   * @returns resultado de tipo {@code Leccion[]}.
+   */
   getLeccionesBySeccion(seccionId: number): Leccion[] {
     return this.leccionesPorSeccion[seccionId] || [];
   }
 
+  /** Estado interno o propiedad para imagen seleccionada. */
   imagenSeleccionada: string | null = null;
 
+  /**
+   * Selecciona imagen.
+   * @param img parámetro de entrada (img).
+   */
   seleccionarImagen(img: string): void {
     this.imagenSeleccionada = img;
   }
 
+  /**
+   * Obtiene url imagen.
+   * @param imagen parámetro de entrada (imagen).
+   * @returns resultado de tipo {@code string}.
+   */
   obtenerUrlImagen(imagen: string | null | undefined): string {
     return this.cursoService.obtenerUrlImagen(imagen);
   }
 
+  /**
+   * Manejar error imagen.
+   * @param event parámetro de entrada (event).
+   */
   manejarErrorImagen(event: Event): void {
     this.cursoService.manejarErrorImagen(event);
   }

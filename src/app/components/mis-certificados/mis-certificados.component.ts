@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/mis-certificados/mis-certificados.component.ts
+ * Implementa la lógica y tipado del módulo mis certificados component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,6 +12,10 @@ import { jsPDF } from 'jspdf';
 import { CertificadoCursoService } from '../../services/certificado-curso.service';
 import { AuthService } from '../../services/auth.service';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Mis Certificados Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-mis-certificados',
   standalone: true,
@@ -16,16 +25,25 @@ import { AuthService } from '../../services/auth.service';
 })
 export class MisCertificadosComponent implements OnInit {
 
+  /** Estado interno o propiedad para certificados. */
   certificados: any[] = [];
+  /** Estado interno o propiedad para loading. */
   loading: boolean = true; 
+  /** Estado interno o propiedad para id estudiante. */
   idEstudiante: number = 0;
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private certificadoService: CertificadoCursoService,
     private authService: AuthService,
     private router: Router
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
 
     const currentUser = this.authService.getCurrentUser();
@@ -54,6 +72,10 @@ export class MisCertificadosComponent implements OnInit {
     }
   }
 
+  /**
+   * Descarga certificado.
+   * @param cert parámetro de entrada (cert).
+   */
   descargarCertificado(cert: any) {
     const doc = new jsPDF('l', 'mm', 'a4');
     const width = doc.internal.pageSize.getWidth();
@@ -99,6 +121,9 @@ export class MisCertificadosComponent implements OnInit {
     doc.save(`Certificado_${nombreCurso}.pdf`);
   }
 
+  /**
+   * Volver acursos.
+   */
   volverACursos(): void {
     if (this.idEstudiante) {
         this.router.navigate(['/visualizar-cursos', this.idEstudiante]);

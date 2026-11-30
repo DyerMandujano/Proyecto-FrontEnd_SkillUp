@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/solicitud-activacion/solicitud-activacion.component.ts
+ * Implementa la lógica y tipado del módulo solicitud activacion component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -10,6 +15,10 @@ import { SolicitudPagoService } from '../../services/solicitud-pago.service';
 import { LoginResponse } from '../../models/login-response.model';
 import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Solicitud Activacion Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-solicitud-activacion',
   standalone: true,
@@ -19,20 +28,32 @@ import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 })
 export class SolicitudActivacionComponent implements OnInit {
 
+  /** Estado interno o propiedad para current user. */
   currentUser: LoginResponse | null = null;
+  /** Estado interno o propiedad para id estudiante. */
   idEstudiante: number = 0;
 
   // Formulario
   metodoPago: 'Yape' | 'Transferencia' = 'Yape';
+  /** Estado interno o propiedad para monto predeterminado. */
   montoPredeterminado: number = 50.00;
+  /** Estado interno o propiedad para num operacion. */
   numOperacion: string = '';
+  /** Estado interno o propiedad para observacion. */
   observacion: string = '';
+  /** Estado interno o propiedad para archivo comprobante. */
   archivoComprobante: File | null = null;
+  /** Estado interno o propiedad para nombre archivo. */
   nombreArchivo: string = '';
+  /** Estado interno o propiedad para preview url. */
   previewUrl: string | null = null;
 
+  /** Estado interno o propiedad para enviando. */
   enviando: boolean = false;
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private authService: AuthService,
     private solicitudPagoService: SolicitudPagoService,
@@ -40,6 +61,9 @@ export class SolicitudActivacionComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.currentUser = this.authService.getCurrentUser();
     if (!this.currentUser) {
@@ -59,10 +83,18 @@ export class SolicitudActivacionComponent implements OnInit {
     }
   }
 
+  /**
+   * Selecciona metodo.
+   * @param metodo parámetro de entrada (metodo).
+   */
   seleccionarMetodo(metodo: 'Yape' | 'Transferencia'): void {
     this.metodoPago = metodo;
   }
 
+  /**
+   * Maneja el evento file selected.
+   * @param event parámetro de entrada (event).
+   */
   onFileSelected(event: any): void {
     const file = event.target.files && event.target.files[0];
     if (file) {
@@ -104,12 +136,18 @@ export class SolicitudActivacionComponent implements OnInit {
     }
   }
 
+  /**
+   * Remover archivo.
+   */
   removerArchivo(): void {
     this.archivoComprobante = null;
     this.nombreArchivo = '';
     this.previewUrl = null;
   }
 
+  /**
+   * Envía solicitud.
+   */
   enviarSolicitud(): void {
     if (!this.idEstudiante) {
       Swal.fire({
@@ -180,6 +218,9 @@ export class SolicitudActivacionComponent implements OnInit {
     });
   }
 
+  /**
+   * Volver.
+   */
   volver(): void {
     if (this.idEstudiante) {
       this.router.navigate(['/visualizar-cursos', this.idEstudiante]);

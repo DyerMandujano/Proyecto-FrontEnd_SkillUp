@@ -9,18 +9,25 @@
 
   <!-- NAVBAR SUPERIOR DEL DOCENTE -->
   <header class="docente-nav sticky-top">
+
+    <!-- Contenedor visual: container fluid -->
     <div class="container-fluid d-flex justify-content-between align-items-center py-2 px-3 px-md-4">
       
       <!-- Brand -->
       <a class="d-flex align-items-center text-decoration-none" routerLink="/" aria-label="SkillUp Inicio">
+        <!-- Componente hijo incrustado: brand logo -->
         <app-brand-logo [height]="34"></app-brand-logo>
       </a>
 
       <!-- Instructor Info Center -->
       <div class="d-none d-md-flex align-items-center gap-3">
+
+        <!-- Contenedor visual: docente avatar icon -->
         <div class="docente-avatar-icon">
           <i class="bi bi-mortarboard-fill"></i>
         </div>
+
+        <!-- Contenedor visual: text start -->
         <div class="text-start">
           <span class="text-secondary small d-block fw-semibold tracking-wider csp-s23">Panel del Docente</span>
           <span class="text-white fw-bold">{{ nombreDelDocente || 'Docente Titular' }}</span>
@@ -29,16 +36,19 @@
 
       <!-- Actions Right -->
       <div class="d-flex align-items-center gap-2">
+        <!-- Acción interactiva: exportar Excel -->
         <button type="button" class="btn btn-export-excel btn-sm" (click)="exportarExcel()">
           <i class="bi bi-file-earmark-excel me-1"></i>
           <span class="d-none d-sm-inline">Exportar Certificados</span>
         </button>
 
+        <!-- Botón de control: btn -->
         <button type="button" class="btn btn-config-dark btn-sm" data-bs-toggle="modal" data-bs-target="#configModal">
           <i class="bi bi-gear-fill me-1"></i>
           <span class="d-none d-sm-inline">Configuración</span>
         </button>
 
+        <!-- Acción interactiva: on Logout -->
         <button (click)="onLogout()" class="btn btn-logout-dark btn-sm">
           <i class="bi bi-box-arrow-right me-1"></i>
           <span class="d-none d-sm-inline">Salir</span>
@@ -50,20 +60,29 @@
 
   <!-- CONTENIDO: SIDEBAR + VISTA PRINCIPAL -->
   <div class="container-fluid py-3 px-2 px-md-4">
+
+    <!-- Contenedor visual: row -->
     <div class="row g-3 g-lg-4">
       
       <!-- SIDEBAR LATERAL -->
       <nav class="col-md-3 col-lg-2 sidebar-panel p-3">
+
+        <!-- Contenedor visual: sidebar heading -->
         <div class="sidebar-heading text-secondary small fw-bold tracking-wider mb-3">
           Gestión Docente
         </div>
+
+        <!-- Contenedor visual: nav -->
         <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist">
+          <!-- Botón de control: sidebar tab btn -->
           <button class="sidebar-tab-btn active" id="v-pills-cursos-tab" data-bs-toggle="pill" data-bs-target="#v-pills-cursos" type="button" role="tab">
             <i class="bi bi-collection-play me-2"></i> Cursos Dictados
           </button>
+          <!-- Botón de control: sidebar tab btn -->
           <button class="sidebar-tab-btn" id="v-pills-comunicacion-tab" data-bs-toggle="pill" data-bs-target="#v-pills-comunicacion" type="button" role="tab">
             <i class="bi bi-chat-left-text me-2"></i> Comunicación
           </button>
+          <!-- Botón de control: sidebar tab btn -->
           <button class="sidebar-tab-btn" id="v-pills-rendimiento-tab" data-bs-toggle="pill" data-bs-target="#v-pills-rendimiento" type="button" role="tab">
             <i class="bi bi-bar-chart-line me-2"></i> Rendimiento
           </button>
@@ -76,9 +95,11 @@
         <!-- Alertas de éxito -->
         <div *ngIf="successMessage" class="alert alert-success d-flex justify-content-between align-items-center mb-3">
           <span><i class="bi bi-check-circle-fill me-2"></i> {{ successMessage }}</span>
+          <!-- Acción interactiva: success Message = null -->
           <button type="button" class="btn-close btn-close-white" (click)="successMessage = null"></button>
         </div>
 
+        <!-- Contenedor visual: tab content -->
         <div class="tab-content" id="v-pills-tabContent">
           
           <!-- ========================================== -->
@@ -86,11 +107,14 @@
           <!-- ========================================== -->
           <div class="tab-pane fade show active" id="v-pills-cursos" role="tabpanel">
             
+            <!-- Contenedor visual: d flex -->
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
               <div>
+                <!-- Encabezado jerárquico (H3) de la sección -->
                 <h3 class="text-white fw-bold mb-1">Cursos Dictados</h3>
                 <p class="text-secondary small mb-0">Gestiona los módulos, temarios y contenidos de tus cursos asignados.</p>
               </div>
+              <!-- Acción interactiva: navegar Registrar Curso -->
               <button class="btn btn-primary btn-sm px-3 fw-semibold" (click)="navegarRegistrarCurso()">
                 <i class="bi bi-plus-lg me-1"></i> Ingresar nuevo curso
               </button>
@@ -98,9 +122,15 @@
 
             <!-- Tabla de Cursos en Dark Panel -->
             <div class="card dark-panel">
+
+              <!-- Contenedor visual: card body -->
               <div class="card-body p-0">
+
+                <!-- Contenedor visual: table responsive -->
                 <div class="table-responsive">
+                  <!-- Tabla estructurada de registros -->
                   <table class="table custom-dark-table align-middle mb-0">
+                    <!-- Encabezado de columnas de la tabla -->
                     <thead>
                       <tr>
                         <th class="ps-4">ID Curso</th>
@@ -111,6 +141,7 @@
                         <th class="text-end pe-4">Acciones</th>
                       </tr>
                     </thead>
+                    <!-- Cuerpo de filas de datos de la tabla -->
                     <tbody>
                       <tr *ngIf="cursos.length === 0">
                         <td colspan="6" class="text-center py-5 text-secondary">
@@ -131,13 +162,18 @@
                           </span>
                         </td>
                         <td class="text-end pe-4">
+
+                          <!-- Contenedor visual: d inline flex -->
                           <div class="d-inline-flex gap-2">
+                            <!-- Acción interactiva: navegar Actualizar Curso -->
                             <button class="btn btn-action-edit btn-sm" (click)="navegarActualizarCurso(curso.idCurso)" title="Actualizar Curso">
                               <i class="bi bi-pencil-square me-1"></i> Actualizar
                             </button>
+                            <!-- Acción interactiva: eliminar Curso -->
                             <button class="btn btn-action-delete btn-sm" (click)="eliminarCurso(curso.idCurso)" title="Eliminar Curso">
                               <i class="bi bi-trash me-1"></i> Eliminar
                             </button>
+                            <!-- Acción interactiva: navegar Seccion -->
                             <button class="btn btn-action-sections btn-sm" (click)="navegarSeccion(curso.idCurso)" title="Gestionar Secciones">
                               <i class="bi bi-folder2-open me-1"></i> Secciones
                             </button>
@@ -156,53 +192,91 @@
           <!-- PESTAÑA 2: COMUNICACIÓN                     -->
           <!-- ========================================== -->
           <div class="tab-pane fade" id="v-pills-comunicacion" role="tabpanel">
+
+            <!-- Contenedor visual: mb 4 -->
             <div class="mb-4">
+              <!-- Encabezado jerárquico (H3) de la sección -->
               <h3 class="text-white fw-bold mb-1">Centro de Comunicación</h3>
               <p class="text-secondary small mb-0">Responde dudas y consultas académicas formuladas por tus estudiantes.</p>
             </div>
 
+            <!-- Contenedor visual: d flex -->
             <div class="d-flex flex-column gap-3">
+
+              <!-- Contenedor visual: query card -->
               <div class="query-card p-3 rounded-3">
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex justify-content-between align-items-center mb-2">
+
+                  <!-- Contenedor visual: d flex -->
                   <div class="d-flex align-items-center gap-2">
+
+                    <!-- Contenedor visual: avatar student icon -->
                     <div class="avatar-student-icon"><i class="bi bi-person-fill"></i></div>
                     <span class="text-white fw-semibold">Juan Pérez</span>
                   </div>
                   <span class="badge badge-tag">Carpintería Básica</span>
                 </div>
                 <p class="text-secondary small mb-3">¿Cómo se utiliza la herramienta en la práctica de carpintería y qué precauciones debo considerar?</p>
+                <!-- Control de entrada de formulario (Escribe tu respuesta pedagógica...) -->
                 <textarea class="form-control form-control-dark mb-2" rows="2" placeholder="Escribe tu respuesta pedagógica..."></textarea>
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex justify-content-end">
+                  <!-- Botón de control: btn -->
                   <button class="btn btn-primary btn-sm"><i class="bi bi-send-fill me-1"></i> Responder</button>
                 </div>
               </div>
 
+              <!-- Contenedor visual: query card -->
               <div class="query-card p-3 rounded-3">
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex justify-content-between align-items-center mb-2">
+
+                  <!-- Contenedor visual: d flex -->
                   <div class="d-flex align-items-center gap-2">
+
+                    <!-- Contenedor visual: avatar student icon -->
                     <div class="avatar-student-icon"><i class="bi bi-person-fill"></i></div>
                     <span class="text-white fw-semibold">María López</span>
                   </div>
                   <span class="badge badge-tag">Electricidad Residencial</span>
                 </div>
                 <p class="text-secondary small mb-3">¿Cuál es el tiempo estimado de duración del curso de electricidad para rendir el examen final?</p>
+                <!-- Control de entrada de formulario (Escribe tu respuesta pedagógica...) -->
                 <textarea class="form-control form-control-dark mb-2" rows="2" placeholder="Escribe tu respuesta pedagógica..."></textarea>
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex justify-content-end">
+                  <!-- Botón de control: btn -->
                   <button class="btn btn-primary btn-sm"><i class="bi bi-send-fill me-1"></i> Responder</button>
                 </div>
               </div>
 
+              <!-- Contenedor visual: query card -->
               <div class="query-card p-3 rounded-3">
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex justify-content-between align-items-center mb-2">
+
+                  <!-- Contenedor visual: d flex -->
                   <div class="d-flex align-items-center gap-2">
+
+                    <!-- Contenedor visual: avatar student icon -->
                     <div class="avatar-student-icon"><i class="bi bi-person-fill"></i></div>
                     <span class="text-white fw-semibold">Pedro López</span>
                   </div>
                   <span class="badge badge-tag">Seguridad Electrónica</span>
                 </div>
                 <p class="text-secondary small mb-3">¿Qué software se recomienda utilizar para la configuración de cámaras IP de circuito cerrado?</p>
+                <!-- Control de entrada de formulario (Escribe tu respuesta pedagógica...) -->
                 <textarea class="form-control form-control-dark mb-2" rows="2" placeholder="Escribe tu respuesta pedagógica..."></textarea>
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex justify-content-end">
+                  <!-- Botón de control: btn -->
                   <button class="btn btn-primary btn-sm"><i class="bi bi-send-fill me-1"></i> Responder</button>
                 </div>
               </div>
@@ -213,8 +287,11 @@
           <!-- PESTAÑA 3: RENDIMIENTO                     -->
           <!-- ========================================== -->
           <div class="tab-pane fade" id="v-pills-rendimiento" role="tabpanel">
+
+            <!-- Contenedor visual: d flex -->
             <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
               <div>
+                <!-- Encabezado jerárquico (H3) de la sección -->
                 <h3 class="text-white fw-bold mb-1">Rendimiento Académico</h3>
                 <p class="text-secondary small mb-0">Monitorea estadísticas analíticas de matrículas, certificaciones y aprobación.</p>
               </div>
@@ -223,9 +300,14 @@
 
             <!-- Filtros de Rendimiento -->
             <div class="card dark-panel p-3 mb-4">
+
+              <!-- Contenedor visual: row -->
               <div class="row g-3 align-items-end">
+
+                <!-- Contenedor visual: col md 4 -->
                 <div class="col-md-4">
                   <label class="form-label text-secondary small fw-semibold">Filtrar por Año</label>
+                  <!-- Control de entrada de formulario (select) -->
                   <select class="form-select form-control-dark" [(ngModel)]="filtroAnio" [disabled]="filtroAnioDeshabilitado">
                     <option value="todos">Todos los años</option>
                     <option value="2024">2024</option>
@@ -233,18 +315,27 @@
                     <option value="2026">2026</option>
                   </select>
                 </div>
+
+                <!-- Contenedor visual: col md 4 -->
                 <div class="col-md-4">
                   <label class="form-label text-secondary small fw-semibold">Filtrar por Curso</label>
+                  <!-- Control de entrada de formulario (select) -->
                   <select class="form-select form-control-dark" [(ngModel)]="filtroCurso" [disabled]="filtroCursoDeshabilitado">
                     <option value="todos">Todos los cursos</option>
                     <option *ngFor="let curso of cursosNombre" [value]="curso">{{ curso }}</option>
                   </select>
                 </div>
+
+                <!-- Contenedor visual: col md 4 -->
                 <div class="col-md-4">
+
+                  <!-- Contenedor visual: d flex -->
                   <div class="d-flex gap-2">
+                    <!-- Acción interactiva: aplicar Filtros -->
                     <button class="btn btn-primary btn-sm flex-grow-1" (click)="aplicarFiltros()">
                       <i class="bi bi-funnel-fill me-1"></i> Aplicar filtros
                     </button>
+                    <!-- Acción interactiva: resetear Filtros -->
                     <button class="btn btn-outline-secondary btn-sm" (click)="resetearFiltros()">
                       <i class="bi bi-arrow-counterclockwise"></i>
                     </button>
@@ -265,8 +356,14 @@
 
             <!-- Tarjeta de Gráfica -->
             <div class="card dark-panel mb-4">
+
+              <!-- Contenedor visual: card body -->
               <div class="card-body p-4">
+
+                <!-- Contenedor visual: text center -->
                 <div *ngIf="cargandoDatos" class="text-center py-5">
+
+                  <!-- Contenedor visual: spinner border -->
                   <div class="spinner-border text-primary" role="status"></div>
                   <p class="text-secondary mt-2 small">Cargando datos analíticos...</p>
                 </div>
@@ -276,26 +373,44 @@
 
             <!-- Detalle Integral (Dashboard 5) -->
             <div *ngIf="dashboardActivo === 5 && !cargandoDatos && hayDatosReales" class="mt-4">
+
+              <!-- Contenedor visual: row -->
               <div class="row g-3 mb-4">
+
+                <!-- Contenedor visual: col md 3 -->
                 <div class="col-md-3">
+
+                  <!-- Contenedor visual: kpi metric card -->
                   <div class="kpi-metric-card p-3 text-center">
                     <span class="kpi-val text-white">{{ resumenDetalle.totalEstudiantesUnicos || 0 }}</span>
                     <span class="kpi-lbl text-secondary">Estudiantes Únicos</span>
                   </div>
                 </div>
+
+                <!-- Contenedor visual: col md 3 -->
                 <div class="col-md-3">
+
+                  <!-- Contenedor visual: kpi metric card -->
                   <div class="kpi-metric-card p-3 text-center">
                     <span class="kpi-val text-white">{{ resumenDetalle.totalMatriculas || 0 }}</span>
                     <span class="kpi-lbl text-secondary">Matrículas Totales</span>
                   </div>
                 </div>
+
+                <!-- Contenedor visual: col md 3 -->
                 <div class="col-md-3">
+
+                  <!-- Contenedor visual: kpi metric card -->
                   <div class="kpi-metric-card p-3 text-center">
                     <span class="kpi-val text-success">{{ resumenDetalle.tasaAprobacion || 0 }}%</span>
                     <span class="kpi-lbl text-secondary">Tasa de Aprobación</span>
                   </div>
                 </div>
+
+                <!-- Contenedor visual: col md 3 -->
                 <div class="col-md-3">
+
+                  <!-- Contenedor visual: kpi metric card -->
                   <div class="kpi-metric-card p-3 text-center">
                     <span class="kpi-val text-warning">{{ resumenDetalle.promedioCalificacion || 0 }} ★</span>
                     <span class="kpi-lbl text-secondary">Calificación Promedio</span>
@@ -305,18 +420,26 @@
 
               <!-- Tabla de Estudiantes por Curso -->
               <div class="card dark-panel mb-4">
+
+                <!-- Contenedor visual: card header -->
                 <div class="card-header border-bottom border-dark-subtle p-3 d-flex justify-content-between align-items-center">
                   <h5 class="fw-bold text-white mb-0">
                     <i class="bi bi-table text-primary-accent me-2"></i>Detalle de Estudiantes por Curso
                   </h5>
                   <span class="badge badge-tag">{{ datosTablaAgrupados.length }} cursos</span>
                 </div>
+
+                <!-- Contenedor visual: card body -->
                 <div class="card-body p-0">
+
+                  <!-- Contenedor visual: text center -->
                   <div *ngIf="datosTablaAgrupados.length === 0" class="text-center py-4 text-secondary">
                     No hay estudiantes matriculados para los filtros seleccionados.
                   </div>
                   <div *ngIf="datosTablaAgrupados.length > 0" class="table-responsive">
+                    <!-- Tabla estructurada de registros -->
                     <table class="table custom-dark-table align-middle mb-0">
+                      <!-- Encabezado de columnas de la tabla -->
                       <thead>
                         <tr>
                           <th class="ps-4">Curso</th>
@@ -326,6 +449,7 @@
                           <th class="pe-4">Calificación</th>
                         </tr>
                       </thead>
+                      <!-- Cuerpo de filas de datos de la tabla -->
                       <tbody>
                         <tr *ngFor="let item of datosTablaAgrupados">
                           <td class="ps-4 fw-semibold text-white">
@@ -336,8 +460,14 @@
                             <span class="badge badge-level">{{ item.totalEstudiantes }}</span>
                           </td>
                           <td>
+
+                            <!-- Contenedor visual: d flex -->
                             <div class="d-flex align-items-center gap-2 csp-s25">
+
+                              <!-- Contenedor visual: progress -->
                               <div class="progress flex-grow-1 csp-s26">
+
+                                <!-- Contenedor visual: progress bar -->
                                 <div class="progress-bar bg-primary" [style.width.%]="item.porcentaje"></div>
                               </div>
                               <small class="text-secondary">{{ item.porcentaje }}%</small>
@@ -362,25 +492,41 @@
 
               <!-- Gráficas Secundarias -->
               <div class="row g-3">
+
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
+
+                  <!-- Contenedor visual: card -->
                   <div class="card dark-panel">
+
+                    <!-- Contenedor visual: card header -->
                     <div class="card-header border-bottom border-dark-subtle p-3">
                       <h6 class="fw-bold text-white mb-0">
                         <i class="bi bi-graph-up text-primary-accent me-2"></i>Evolución de Estudiantes por Año
                       </h6>
                     </div>
+
+                    <!-- Contenedor visual: card body -->
                     <div class="card-body p-3">
                       <canvas class="csp-s27" id="graficoEvolucionAnual"></canvas>
                     </div>
                   </div>
                 </div>
+
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
+
+                  <!-- Contenedor visual: card -->
                   <div class="card dark-panel">
+
+                    <!-- Contenedor visual: card header -->
                     <div class="card-header border-bottom border-dark-subtle p-3">
                       <h6 class="fw-bold text-white mb-0">
                         <i class="bi bi-pie-chart text-primary-accent me-2"></i>Distribución por Curso
                       </h6>
                     </div>
+
+                    <!-- Contenedor visual: card body -->
                     <div class="card-body p-3">
                       <canvas class="csp-s27" id="graficoDistribucion"></canvas>
                     </div>
@@ -391,6 +537,8 @@
 
             <!-- Estado Vacío -->
             <div *ngIf="dashboardActivo === 5 && !cargandoDatos && !hayDatosReales" class="text-center py-5 mt-4">
+
+              <!-- Contenedor visual: card -->
               <div class="card dark-panel p-5">
                 <i class="bi bi-database-x fs-1 text-secondary mb-2"></i>
                 <h5 class="text-white mt-2">No hay datos disponibles</h5>
@@ -409,45 +557,69 @@
 
 <!-- MODAL CONFIGURACIÓN -->
 <div class="modal fade" id="configModal" tabindex="-1" aria-labelledby="configModalLabel" aria-hidden="true" data-bs-backdrop="static">
+
+  <!-- Contenedor visual: modal dialog -->
   <div class="modal-dialog modal-lg">
+
+    <!-- Contenedor visual: modal content -->
     <div class="modal-content bg-modal-dark">
+
+      <!-- Contenedor visual: modal header -->
       <div class="modal-header border-bottom border-dark-subtle">
         <h5 class="modal-title text-white fw-bold">Configuración de la Cuenta</h5>
+        <!-- Botón de control: btn close -->
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
+      <!-- Formulario interactivo de captura de datos -->
       <form *ngIf="profileData" (ngSubmit)="onUpdateProfile()">
+
+        <!-- Contenedor visual: modal body -->
         <div class="modal-body p-4">
+
+          <!-- Lista estructurada de elementos de interfaz -->
           <ul class="nav nav-tabs border-bottom border-dark-subtle mb-3">
             <li class="nav-item">
+              <!-- Botón de control: nav link -->
               <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#perfil" type="button">
                 <i class="bi bi-person-vcard me-1"></i> Editar Perfil
               </button>
             </li>
             <li class="nav-item">
+              <!-- Botón de control: nav link -->
               <button class="nav-link" data-bs-toggle="tab" data-bs-target="#password" type="button">
                 <i class="bi bi-key me-1"></i> Cambiar Contraseña
               </button>
             </li>
             <li class="nav-item">
+              <!-- Botón de control: nav link -->
               <button class="nav-link text-danger" data-bs-toggle="tab" data-bs-target="#danger" type="button">
                 <i class="bi bi-exclamation-triangle me-1"></i> Zona de Peligro
               </button>
             </li>
           </ul>
 
+          <!-- Contenedor visual: tab content -->
           <div class="tab-content pt-2">
             <!-- TAB 1: EDITAR PERFIL -->
             <div class="tab-pane fade show active" id="perfil">
+
+              <!-- Contenedor visual: alert -->
               <div *ngIf="errorMessage" class="alert alert-danger py-2 px-3 small mb-3">
                 <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ errorMessage }}
               </div>
+
+              <!-- Contenedor visual: alert -->
               <div *ngIf="successMessage" class="alert alert-success py-2 px-3 small mb-3">
                 <i class="bi bi-check-circle-fill me-1"></i> {{ successMessage }}
               </div>
 
+              <!-- Contenedor visual: row -->
               <div class="row g-3">
+
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                   <label class="form-label text-secondary small">Nombres <span class="text-danger">*</span></label>
+                  <!-- Control de entrada de formulario (input) -->
                   <input type="text" class="form-control form-control-dark" 
                          [(ngModel)]="profileData.nombres" 
                          name="nombres"
@@ -455,13 +627,17 @@
                          [class.is-invalid]="nombresError"
                          placeholder="Ingresa tus nombres"
                          required>
+
+                  <!-- Contenedor visual: text danger -->
                   <div *ngIf="nombresError" class="text-danger small mt-1">
                     {{ nombresError }}
                   </div>
                 </div>
 
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                   <label class="form-label text-secondary small">Apellidos <span class="text-danger">*</span></label>
+                  <!-- Control de entrada de formulario (input) -->
                   <input type="text" class="form-control form-control-dark" 
                          [(ngModel)]="profileData.apellidos" 
                          name="apellidos"
@@ -469,13 +645,17 @@
                          [class.is-invalid]="apellidosError"
                          placeholder="Ingresa tus apellidos"
                          required>
+
+                  <!-- Contenedor visual: text danger -->
                   <div *ngIf="apellidosError" class="text-danger small mt-1">
                     {{ apellidosError }}
                   </div>
                 </div>
 
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                   <label class="form-label text-secondary small">Fecha de Nacimiento <span class="text-danger">*</span></label>
+                  <!-- Control de entrada de formulario (input) -->
                   <input type="date" class="form-control form-control-dark" 
                          [(ngModel)]="profileData.fechaDeNacimiento" 
                          name="fechaNacimiento"
@@ -486,17 +666,23 @@
                          (blur)="onFechaNacimientoChange()"
                          [class.is-invalid]="fechaNacimientoError"
                          required>
+
+                  <!-- Contenedor visual: text danger -->
                   <div *ngIf="fechaNacimientoError" class="text-danger small mt-1 d-flex align-items-center gap-1">
                     <i class="bi bi-exclamation-circle-fill"></i>
                     <span>{{ fechaNacimientoError }}</span>
                   </div>
+
+                  <!-- Contenedor visual: text secondary -->
                   <div *ngIf="!fechaNacimientoError" class="text-secondary small mt-1">
                     * Debes tener al menos 12 años de edad
                   </div>
                 </div>
 
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                   <label class="form-label text-secondary small">Género <span class="text-danger">*</span></label>
+                  <!-- Control de entrada de formulario (genero) -->
                   <select class="form-select form-control-dark" [(ngModel)]="profileData.genero" name="genero" required>
                     <option value="Masculino">Masculino</option>
                     <option value="Femenino">Femenino</option>
@@ -504,13 +690,17 @@
                   </select>
                 </div>
 
+                <!-- Contenedor visual: col 12 -->
                 <div class="col-12">
                   <label class="form-label text-secondary small">Correo personal de recuperación</label>
+                  <!-- Control de entrada de formulario (input) -->
                   <input type="email" class="form-control form-control-dark"
                          [(ngModel)]="profileData.correo_recuperacion"
                          name="correoRecuperacion"
                          maxlength="254"
                          placeholder="tu.correo@gmail.com">
+
+                  <!-- Contenedor visual: text secondary -->
                   <div class="text-secondary small mt-1">
                     Se usará para enviarte el código de recuperación si olvidas tu contraseña.
                   </div>
@@ -521,16 +711,24 @@
             <!-- TAB 2: CAMBIAR CONTRASEÑA -->
             <div class="tab-pane fade" id="password">
               <h6 class="mb-3 text-white fw-semibold">Actualizar Contraseña de Acceso</h6>
+
+              <!-- Contenedor visual: alert -->
               <div *ngIf="passwordSuccess" class="alert alert-success py-2 px-3 small mb-3">
                 <i class="bi bi-check-circle-fill me-1"></i> {{ passwordSuccess }}
               </div>
+
+              <!-- Contenedor visual: alert -->
               <div *ngIf="passwordError" class="alert alert-danger py-2 px-3 small mb-3">
                 <i class="bi bi-exclamation-triangle-fill me-1"></i> {{ passwordError }}
               </div>
 
+              <!-- Contenedor visual: mb 3 -->
               <div class="mb-3">
                 <label class="form-label text-secondary small">Nueva Contraseña <span class="text-danger">*</span></label>
+
+                <!-- Contenedor visual: input group -->
                 <div class="input-group">
+                  <!-- Control de entrada de formulario (input) -->
                   <input [type]="mostrarNuevaPassword ? 'text' : 'password'" 
                          class="form-control form-control-dark" 
                          [(ngModel)]="nuevaPassword" 
@@ -538,15 +736,20 @@
                          (input)="validarPasswordCambio()" 
                          placeholder="Ingresa tu nueva contraseña" 
                          autocomplete="new-password">
+                  <!-- Acción interactiva: mostrar Nueva Password = !mostrar Nueva Password -->
                   <button type="button" class="btn btn-outline-secondary" (click)="mostrarNuevaPassword = !mostrarNuevaPassword">
                     <i class="bi" [ngClass]="mostrarNuevaPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
                   </button>
                 </div>
               </div>
 
+              <!-- Contenedor visual: mb 3 -->
               <div class="mb-3">
                 <label class="form-label text-secondary small">Confirmar Nueva Contraseña <span class="text-danger">*</span></label>
+
+                <!-- Contenedor visual: input group -->
                 <div class="input-group">
+                  <!-- Control de entrada de formulario (input) -->
                   <input [type]="mostrarConfirmarPassword ? 'text' : 'password'" 
                          class="form-control form-control-dark" 
                          [(ngModel)]="confirmarNuevaPassword" 
@@ -554,14 +757,18 @@
                          (input)="validarPasswordCambio()" 
                          placeholder="Repite tu nueva contraseña" 
                          autocomplete="new-password">
+                  <!-- Acción interactiva: mostrar Confirmar Password = !mostrar Confirmar Password -->
                   <button type="button" class="btn btn-outline-secondary" (click)="mostrarConfirmarPassword = !mostrarConfirmarPassword">
                     <i class="bi" [ngClass]="mostrarConfirmarPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
                   </button>
                 </div>
               </div>
 
+              <!-- Contenedor visual: password reqs -->
               <div class="password-reqs mb-3 p-3 rounded bg-dark border border-secondary border-opacity-25 small">
                 <p class="text-white-50 fw-semibold mb-2">Requisitos de seguridad:</p>
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex flex-column gap-1">
                   <span [class.text-success]="passValidations.minLength" [class.text-white-50]="!passValidations.minLength">
                     <i class="bi me-1" [ngClass]="passValidations.minLength ? 'bi-check-circle-fill text-success' : 'bi-circle'"></i> Mínimo 8 caracteres
@@ -584,6 +791,7 @@
                 </div>
               </div>
 
+              <!-- Acción interactiva: on Cambiar Password -->
               <button type="button" class="btn btn-primary btn-sm" (click)="onCambiarPassword()" [disabled]="!isPasswordCambioValida || guardandoPassword">
                 <span *ngIf="guardandoPassword" class="spinner-border spinner-border-sm me-1"></span>
                 Actualizar Contraseña
@@ -592,9 +800,12 @@
 
             <!-- TAB 3: ZONA DE PELIGRO -->
             <div class="tab-pane fade" id="danger">
+
+              <!-- Contenedor visual: p 3 -->
               <div class="p-3 danger-box rounded-2">
                 <h6 class="text-danger fw-bold mb-2">Dar de baja la cuenta</h6>
                 <p class="text-secondary small mb-3">Si solicitas la baja de tu cuenta docente, se deshabilitará el acceso a la plataforma, tus cursos y tus credenciales.</p>
+                <!-- Botón de control: btn -->
                 <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteConfirmModal">
                   Solicitar baja de mi cuenta
                 </button>
@@ -603,8 +814,11 @@
           </div>
         </div>
 
+        <!-- Contenedor visual: modal footer -->
         <div class="modal-footer border-top border-dark-subtle">
+          <!-- Botón de control: btn -->
           <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cerrar</button>
+          <!-- Botón de control: btn -->
           <button type="submit" class="btn btn-primary btn-sm" 
                   [disabled]="guardandoPerfil || !profileData || !profileData.nombres.trim() || !profileData.apellidos.trim() || !profileData.fechaDeNacimiento || fechaNacimientoError || !esMayorDeEdad(profileData.fechaDeNacimiento)">
             <span *ngIf="guardandoPerfil" class="spinner-border spinner-border-sm me-1"></span>
@@ -618,20 +832,35 @@
 
 <!-- MODAL CONFIRMACIÓN BAJA -->
 <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+
+  <!-- Contenedor visual: modal dialog -->
   <div class="modal-dialog modal-dialog-centered">
+
+    <!-- Contenedor visual: modal content -->
     <div class="modal-content bg-modal-dark border border-danger-subtle">
+
+      <!-- Contenedor visual: modal header -->
       <div class="modal-header bg-danger text-white">
         <h5 class="modal-title fw-bold">¿Estás absolutamente seguro?</h5>
+        <!-- Botón de control: btn close -->
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
       </div>
+      <!-- Formulario interactivo de captura de datos -->
       <form (ngSubmit)="onDeleteAccount()">
+
+        <!-- Contenedor visual: modal body -->
         <div class="modal-body p-4">
           <p class="text-white">Esta acción <strong class="text-danger">deshabilitará tu cuenta de acceso</strong>.</p>
           <p class="text-secondary small">Escribe tu nombre de usuario (<strong class="text-white">{{ currentUser?.username }}</strong>) abajo para confirmar:</p>
+          <!-- Control de entrada de formulario (confirmUsername) -->
           <input type="text" class="form-control form-control-dark mt-3" [(ngModel)]="confirmUsername" name="confirmUsername" placeholder="Escribe tu nombre de usuario">
         </div>
+
+        <!-- Contenedor visual: modal footer -->
         <div class="modal-footer border-top border-dark-subtle">
+          <!-- Botón de control: btn -->
           <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+          <!-- Botón de control: btn -->
           <button type="submit" class="btn btn-danger btn-sm" [disabled]="eliminandoCuenta || confirmUsername !== currentUser?.username">
             <span *ngIf="eliminandoCuenta" class="spinner-border spinner-border-sm me-1"></span>
             Entiendo, dar de baja mi cuenta

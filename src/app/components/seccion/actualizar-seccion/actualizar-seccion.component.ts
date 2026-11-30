@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/seccion/actualizar-seccion/actualizar-seccion.component.ts
+ * Implementa la lógica y tipado del módulo actualizar seccion component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit } from '@angular/core';
 import { Seccion } from '../../../models/seccion.model';
 import { SeccionService } from '../../../services/seccion.service';
@@ -6,6 +11,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DocenteHeaderComponent } from '../../docente-header/docente-header.component';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Actualizar Seccion Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-actualizar-seccion',
   imports: [CommonModule, FormsModule, DocenteHeaderComponent],
@@ -23,12 +32,18 @@ export class ActualizarSeccionComponent implements OnInit {
     estado: 1
   };
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private seccionService: SeccionService
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.idSeccion = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -42,6 +57,9 @@ export class ActualizarSeccionComponent implements OnInit {
     });
   }
 
+  /**
+   * Actualiza seccion.
+   */
   actualizarSeccion(): void {
     this.seccionService.actualizarSeccion(this.idSeccion, this.seccion).subscribe({
       next: (mensaje) => {
@@ -54,6 +72,9 @@ export class ActualizarSeccionComponent implements OnInit {
     });
   }
 
+  /**
+   * Cancela.
+   */
   cancelar(): void {
     this.router.navigate(['/seccion/curso', this.seccion.idCurso]);
   }

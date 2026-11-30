@@ -11,10 +11,12 @@
   font-family: 'Inter', -apple-system, sans-serif;
 }
 
+/* Estilos visuales para row container */
 .row-container {
   display: flex;
 }
 
+/* Estilos visuales para sidebar */
 .sidebar {
   width: 250px;
   background-color: var(--sk-bg-card);
@@ -23,6 +25,7 @@
   flex-shrink: 0;
 }
 
+/* Estilos visuales para sidebar title */
 .sidebar-title {
   color: #ffffff;
   font-weight: 800;
@@ -31,12 +34,14 @@
   letter-spacing: -0.02em;
 }
 
+/* Estilos visuales para nav menu */
 .nav-menu {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
+/* Estilos visuales para nav item */
 .nav-item {
   background: none;
   border: none;
@@ -49,23 +54,27 @@
   transition: all 0.15s;
 }
 
+/* Estilos visuales para nav item hover */
 .nav-item:hover {
   background-color: var(--sk-bg-card-secondary);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para nav item active */
 .nav-item.active {
   background-color: var(--sk-primary-active);
   color: var(--sk-accent);
   border-left: 3px solid var(--sk-primary);
 }
 
+/* Estilos visuales para content */
 .content {
   flex-grow: 1;
   padding: 24px 32px;
   background-color: var(--sk-bg-body);
 }
 
+/* Estilos visuales para section title */
 .section-title {
   color: #ffffff;
   font-weight: 800;
@@ -74,6 +83,7 @@
   letter-spacing: -0.02em;
 }
 
+/* Estilos visuales para actions */
 .actions {
   display: flex;
   gap: 10px;
@@ -81,6 +91,7 @@
   flex-wrap: wrap;
 }
 
+/* Estilos visuales para btn */
 .btn {
   padding: 9px 16px;
   border: none;
@@ -90,36 +101,43 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn primary */
 .btn-primary {
   background-color: var(--sk-primary);
   color: #ffffff;
 }
 
+/* Estilos visuales para btn primary hover */
 .btn-primary:hover {
   background-color: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para btn secondary */
 .btn-secondary {
   background-color: var(--sk-bg-card-secondary);
   color: var(--sk-text-secondary);
   border: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para btn secondary hover */
 .btn-secondary:hover {
   background-color: var(--sk-primary-active);
   color: #ffffff;
 }
 
+/* Estilos visuales para btn warning */
 .btn-warning {
   background-color: #f59e0b;
   color: var(--sk-bg-body);
 }
 
+/* Estilos visuales para btn danger */
 .btn-danger {
   background-color: #ef4444;
   color: #ffffff;
 }
 
+/* Estilos visuales para alert info */
 .alert-info {
   background-color: var(--sk-bg-card);
   color: var(--sk-text-muted);
@@ -129,6 +147,7 @@
   border-radius: 10px;
 }
 
+/* Estilos visuales para custom table */
 .custom-table {
   width: 100%;
   border-collapse: collapse;
@@ -137,6 +156,7 @@
   border-radius: 10px;
 }
 
+/* Estilos visuales para custom table th */
 .custom-table th, .custom-table td {
   padding: 12px 14px;
   text-align: left;
@@ -144,6 +164,7 @@
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para custom table th */
 .custom-table th {
   background-color: var(--sk-bg-card);
   color: var(--sk-text-muted);
@@ -152,6 +173,7 @@
   font-size: 0.8rem;
 }
 
+/* Estilos visuales para badge */
 .badge {
   padding: 4px 10px;
   color: #ffffff;
@@ -160,28 +182,35 @@
   border-radius: 6px;
 }
 
+/* Estilos visuales para badge success */
 .badge-success {
   background-color: #10b981;
 }
 
+/* Estilos visuales para badge danger */
 .badge-danger {
   background-color: #ef4444;
 }
 
+/* Estilos visuales para action buttons */
 .action-buttons {
   display: flex;
   gap: 6px;
 }
 
+/* Reglas responsivas para condición de viewport (max-width: 768px) */
 @media (max-width: 768px) {
+  /* Ajuste responsivo para row container */
   .row-container {
     flex-direction: column;
   }
+  /* Ajuste responsivo para sidebar */
   .sidebar {
     width: 100%;
     border-right: none;
     border-bottom: 1px solid var(--sk-border);
   }
+  /* Ajuste responsivo para content */
   .content {
     padding: 16px;
   }

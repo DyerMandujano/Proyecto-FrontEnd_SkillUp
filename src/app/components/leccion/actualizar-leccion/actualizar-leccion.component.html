@@ -1,42 +1,65 @@
+<!-- Componente hijo incrustado: docente header -->
 <app-docente-header></app-docente-header>
 
+<!-- Contenedor visual: form container main -->
 <div class="form-container-main">
+
+  <!-- Contenedor visual: form card -->
   <div class="form-card">
+
+    <!-- Contenedor visual: form header -->
     <div class="form-header">
+
+      <!-- Encabezado jerárquico (H2) de la sección -->
       <h2>Actualizar Leccion</h2>
     </div>
+
+    <!-- Contenedor visual: form body -->
     <div class="form-body">
+      <!-- Formulario interactivo de captura de datos -->
       <form class="form-grid" (ngSubmit)="actualizarSeccion()" *ngIf="leccion.idLeccion > 0">
 
+        <!-- Contenedor visual: form group -->
         <div class="form-group">
           <label class="form-label">Nombre Leccion</label>
+          <!-- Control de entrada de formulario (nombreLeccion) -->
           <input type="text" class="form-control" name="nombreLeccion" [(ngModel)]="leccion.nombreLeccion" required>
         </div>
         
+        <!-- Contenedor visual: form group -->
         <div class="form-group">
             <label class="form-label">Duracion (minutos)</label>
+            <!-- Control de entrada de formulario (duracion) -->
             <input type="number" class="form-control" name="duracion" [(ngModel)]="leccion.duracion" required>
         </div>
 
+        <!-- Contenedor visual: form group -->
         <div class="form-group">
             <label class="form-label">Orden Leccion</label>
+            <!-- Control de entrada de formulario (ordenLeccion) -->
             <input type="number" class="form-control" name="ordenLeccion" [(ngModel)]="leccion.ordenLeccion" required>
         </div>
 
+        <!-- Contenedor visual: form group full -->
         <div class="form-group-full material-section">
+
+          <!-- Contenedor visual: d flex -->
           <div class="d-flex justify-content-between align-items-center mb-2">
             <label class="form-label text-primary mb-0">Recursos y Materiales de la Lección</label>
             <span class="badge-contador" *ngIf="leccion.materiales">{{ leccion.materiales.length }} adjunto(s)</span>
           </div>
           
+          <!-- Contenedor visual: text muted -->
           <div *ngIf="!leccion.materiales || leccion.materiales.length === 0" class="text-muted small my-2 p-2 border rounded bg-light text-center">
             Esta lección no tiene materiales adjuntos actualmente.
           </div>
 
+          <!-- Contenedor visual: material row -->
           <div *ngFor="let material of leccion.materiales; let i = index" class="material-row">
             <!-- Columna 1: Nombre visible -->
             <div class="material-col-nombre">
               <label class="small text-muted mb-1" *ngIf="i === 0">Título visible</label>
+              <!-- Control de entrada de formulario (Nombre descriptivo (ej: Guía de práctica) -->
               <input type="text" class="form-control" placeholder="Nombre descriptivo (ej: Guía de práctica)" 
                      [(ngModel)]="leccion.materiales[i].nombreArchivo" name="nombreArchivo{{i}}" required>
             </div>
@@ -48,16 +71,21 @@
               <!-- Caso 1: Archivo ya guardado previamente en el servidor y sin intención de cambiarlo -->
               <div *ngIf="material.urlMaterial && !material.archivoFisico && !material._cambiando" class="archivo-guardado-card">
                 <i [class]="obtenerIcono(material.urlMaterial)" class="me-2 fs-5"></i>
+
+                <!-- Contenedor visual: archivo info -->
                 <div class="archivo-info">
                   <span class="archivo-nombre text-truncate" [title]="obtenerNombreVisual(material.urlMaterial)">
                     {{ obtenerNombreVisual(material.urlMaterial) }}
                   </span>
                   <span class="badge-guardado">Guardado en servidor</span>
                 </div>
+
+                <!-- Contenedor visual: archivo acciones -->
                 <div class="archivo-acciones">
                   <a [href]="obtenerUrlCompleta(material.urlMaterial)" target="_blank" class="btn-link-ver" title="Abrir recurso">
                     Ver
                   </a>
+                  <!-- Acción interactiva: cambiar Archivo -->
                   <button type="button" class="btn-cambiar-archivo" (click)="cambiarArchivo(i)" title="Subir otro archivo para reemplazar este">
                     Cambiar
                   </button>
@@ -67,13 +95,18 @@
               <!-- Caso 2: Nuevo archivo físico seleccionado (listo para actualizar) -->
               <div *ngIf="material.archivoFisico" class="archivo-nuevo-card">
                 <i class="bi bi-file-earmark-check-fill text-success me-2 fs-5"></i>
+
+                <!-- Contenedor visual: archivo info -->
                 <div class="archivo-info">
                   <span class="archivo-nombre text-truncate" [title]="material.archivoFisico.name">
                     {{ material.archivoFisico.name }}
                   </span>
                   <span class="badge-nuevo">Nuevo para guardar</span>
                 </div>
+
+                <!-- Contenedor visual: archivo acciones -->
                 <div class="archivo-acciones">
+                  <!-- Acción interactiva: cancelar Cambio -->
                   <button type="button" class="btn-cancelar-cambio" (click)="cancelarCambio(i)" title="Cancelar y mantener el archivo anterior">
                     Deshacer
                   </button>
@@ -82,6 +115,7 @@
 
               <!-- Caso 3: Modo selección de archivo (nuevo material o cambió archivo) -->
               <div *ngIf="(!material.urlMaterial && !material.archivoFisico) || material._cambiando" class="archivo-input-wrapper">
+                <!-- Control de entrada de formulario (input) -->
                 <input type="file" class="form-control" (change)="seleccionarArchivo($event, i)" 
                        accept=".pdf,.doc,.docx,.xlsx,.xls,.png,.jpg,.jpeg">
                 <button *ngIf="material._cambiando && material._urlOriginal" type="button" 
@@ -95,33 +129,43 @@
             <!-- Columna 3: Acción Eliminar -->
             <div class="material-col-small">
               <label class="small text-muted mb-1 d-block" *ngIf="i === 0">&nbsp;</label>
+              <!-- Acción interactiva: quitar Material -->
               <button type="button" class="btn btn-danger btn-eliminar-mat" (click)="quitarMaterial(i)" title="Eliminar material">
                 Eliminar
               </button>
             </div>
           </div>
 
+          <!-- Acción interactiva: agregar Material -->
           <button type="button" class="btn btn-secondary mt-2" (click)="agregarMaterial()">
             + Añadir Material
           </button>
         </div>
 
+        <!-- Contenedor visual: form group -->
         <div class="form-group">
           <label class="form-label">Estado</label>
+          <!-- Control de entrada de formulario (estado) -->
           <select class="form-control" name="estado" [(ngModel)]="leccion.estado" required>
             <option [value]="1">Activo</option>
             <option [value]="0">Inactivo</option>
           </select>
         </div>
 
+        <!-- Contenedor visual: form group full -->
         <div class="form-group-full">
           <label class="form-label">Link del Video (YouTube)</label>
+          <!-- Control de entrada de formulario (urlVideo) -->
           <input type="text" name="urlVideo" [(ngModel)]="leccion.urlVideo" class="form-control">
         </div>
 
+        <!-- Contenedor visual: form group full -->
         <div class="form-group-full preview-section" *ngIf="leccion.urlVideo">
           <label class="form-label text-primary">Vista previa del video</label>
+
+          <!-- Contenedor visual: video container -->
           <div class="video-container">
+            <!-- Reproductor multimedia embebido de lección -->
             <iframe [src]="leccion.urlVideo | safeUrl" title="Vista previa" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
         </div>
@@ -129,6 +173,8 @@
         
         <!-- Inclusión y Accesibilidad: Transcripción y Subtítulos (WCAG 1.2.8) -->
         <div class="form-group-full accessibility-section p-3 rounded border border-primary-subtle bg-dark-subtle mt-3 mb-3">
+
+          <!-- Contenedor visual: d flex -->
           <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
             <label class="form-label text-primary fw-bold mb-0 d-flex align-items-center gap-2">
               <i class="bi bi-file-text-fill"></i> Transcripción Textual Sincronizada (Accesibilidad Auditiva)
@@ -144,6 +190,7 @@
           <p class="text-secondary small mb-2">
             Introduce las marcas de tiempo en formato [MM:SS] o genera automáticamente la estructura sincronizada según la duración y el tema de la lección.
           </p>
+          <!-- Control de entrada de formulario (textarea) -->
           <textarea
             class="form-control mb-2 font-monospace"
             rows="6"
@@ -152,6 +199,7 @@
             placeholder="[00:00] Bienvenida e introducción&#10;[00:45] Explicación de conceptos clave&#10;[02:30] Demostración práctica"></textarea>
 
           <label class="form-label text-secondary small">Subir archivo opcional de subtítulos (.vtt, .srt, .txt):</label>
+          <!-- Control de entrada de formulario (input) -->
           <input
             type="file"
             class="form-control form-control-sm"
@@ -159,8 +207,11 @@
             accept=".vtt,.srt,.txt">
         </div>
 
+        <!-- Contenedor visual: form actions -->
         <div class="form-actions">
+          <!-- Acción interactiva: cancelar -->
           <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+          <!-- Botón de control: btn -->
           <button type="submit" class="btn btn-primary">Actualizar Leccion</button>
         </div>
 

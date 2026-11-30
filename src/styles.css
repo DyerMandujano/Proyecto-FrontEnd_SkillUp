@@ -11,6 +11,7 @@
 
 /* DARK THEME (Tema oscuro predeterminado) */
 :root,
+/* Estilos visuales para data theme="dark" */
 [data-theme="dark"] {
   /* Escala tipográfica */
   --sk-font-scale: 1;
@@ -205,6 +206,7 @@
 
 /* SYSTEM THEME (Media query reactiva cuando data-theme="system") */
 @media (prefers-color-scheme: light) {
+  /* Ajuste responsivo para data theme="system" */
   [data-theme="system"] {
     --sk-bg-body: #f8fafc;
     --sk-bg-surface: #ffffff;
@@ -254,6 +256,7 @@
    ========================================================================== */
 *,
 *::before,
+/* Estilos visuales para after */
 *::after {
   box-shadow: none !important;
   text-shadow: none !important;
@@ -272,6 +275,7 @@ html {
   box-sizing: inherit;
 }
 
+/* Estilos visuales para body */
 body {
   background-color: var(--sk-bg-body) !important;
   color: var(--sk-text-primary) !important;
@@ -289,6 +293,7 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Estilos visuales para h1 */
 h1, h2, h3, h4, h5, h6 {
   color: var(--sk-text-primary);
   font-weight: 700;
@@ -296,17 +301,20 @@ h1, h2, h3, h4, h5, h6 {
   overflow-wrap: break-word;
 }
 
+/* Estilos visuales para p */
 p {
   color: var(--sk-text-secondary);
   line-height: 1.6;
 }
 
+/* Estilos visuales para a */
 a {
   color: var(--sk-accent);
   text-decoration: none;
   transition: color 0.15s ease-in-out;
 }
 
+/* Estilos visuales para a hover */
 a:hover {
   color: var(--sk-accent-cyan);
 }
@@ -316,22 +324,27 @@ a:hover {
   color: var(--sk-text-primary) !important;
 }
 
+/* Estilos visuales para text secondary */
 .text-secondary {
   color: var(--sk-text-secondary) !important;
 }
 
+/* Estilos visuales para text muted */
 .text-muted {
   color: var(--sk-text-muted) !important;
 }
 
+/* Estilos visuales para text dim */
 .text-dim {
   color: var(--sk-text-dim) !important;
 }
 
+/* Estilos visuales para text primary accent */
 .text-primary-accent {
   color: var(--sk-accent) !important;
 }
 
+/* Estilos visuales para text success accent */
 .text-success-accent {
   color: var(--sk-success) !important;
 }
@@ -345,21 +358,25 @@ a:hover {
 .student-dashboard,
 .home-header,
 .card,
+/* Estilos visuales para modal content */
 .modal-content {
   max-width: 100%;
   overflow-wrap: break-word;
 }
 
+/* Estilos visuales para bg skillup estudiante */
 .bg-skillup-estudiante {
   background-color: var(--sk-bg-body) !important;
 }
 
+/* Estilos visuales para bg skillup tarjeta */
 .bg-skillup-tarjeta {
   background-color: var(--sk-bg-surface) !important;
   border: 1px solid var(--sk-border) !important;
   border-radius: var(--sk-radius-md);
 }
 
+/* Estilos visuales para card */
 .card {
   background-color: var(--sk-bg-surface) !important;
   border: 1px solid var(--sk-border) !important;
@@ -367,6 +384,7 @@ a:hover {
   color: var(--sk-text-primary) !important;
 }
 
+/* Estilos visuales para card header */
 .card-header {
   background-color: var(--sk-bg-card-secondary) !important;
   border-bottom: 1px solid var(--sk-border) !important;
@@ -374,6 +392,7 @@ a:hover {
   font-weight: 600;
 }
 
+/* Estilos visuales para card footer */
 .card-footer {
   background-color: var(--sk-bg-card-secondary) !important;
   border-top: 1px solid var(--sk-border) !important;
@@ -394,84 +413,99 @@ a:hover {
   gap: 0.5rem;
 }
 
+/* Estilos visuales para btn primary */
 .btn-primary {
   background-color: var(--sk-primary) !important;
   border: 1px solid var(--sk-primary) !important;
   color: var(--sk-primary-contrast) !important;
 }
 
+/* Estilos visuales para btn primary hover */
 .btn-primary:hover, .btn-primary:focus {
   background-color: var(--sk-primary-hover) !important;
   border-color: var(--sk-primary-hover) !important;
   color: var(--sk-primary-contrast) !important;
 }
 
+/* Estilos visuales para btn secondary */
 .btn-secondary {
   background-color: var(--sk-bg-card-secondary) !important;
   border: 1px solid var(--sk-border) !important;
   color: var(--sk-text-secondary) !important;
 }
 
+/* Estilos visuales para btn secondary hover */
 .btn-secondary:hover, .btn-secondary:focus {
   background-color: var(--sk-bg-surface-hover) !important;
   border-color: var(--sk-border-light) !important;
   color: var(--sk-text-primary) !important;
 }
 
+/* Estilos visuales para btn outline primary */
 .btn-outline-primary {
   background-color: transparent !important;
   border: 1.5px solid var(--sk-primary) !important;
   color: var(--sk-accent) !important;
 }
 
+/* Estilos visuales para btn outline primary hover */
 .btn-outline-primary:hover {
   background-color: var(--sk-primary) !important;
   color: var(--sk-primary-contrast) !important;
 }
 
+/* Estilos visuales para btn outline light */
 .btn-outline-light {
   background-color: transparent !important;
   border: 1.5px solid var(--sk-border) !important;
   color: var(--sk-text-secondary) !important;
 }
 
+/* Estilos visuales para btn outline light hover */
 .btn-outline-light:hover {
   background-color: var(--sk-bg-card-secondary) !important;
   border-color: var(--sk-border-light) !important;
   color: var(--sk-text-primary) !important;
 }
 
+/* Estilos visuales para btn light */
 .btn-light {
   background-color: var(--sk-primary) !important;
   border: 1px solid var(--sk-primary) !important;
   color: var(--sk-primary-contrast) !important;
 }
 
+/* Estilos visuales para btn light hover */
 .btn-light:hover {
   background-color: var(--sk-primary-hover) !important;
   border-color: var(--sk-primary-hover) !important;
 }
 
+/* Estilos visuales para btn success */
 .btn-success {
   background-color: var(--sk-success) !important;
   border: 1px solid var(--sk-success) !important;
   color: #ffffff !important;
 }
 
+/* Estilos visuales para btn success hover */
 .btn-success:hover {
   filter: brightness(0.9);
 }
 
+/* Estilos visuales para btn danger */
 .btn-danger {
   background-color: var(--sk-danger) !important;
   border: 1px solid var(--sk-danger) !important;
   color: #ffffff !important;
 }
 
+/* Estilos visuales para btn danger hover */
 .btn-danger:hover {
   filter: brightness(0.9);
 }
 
+/* Estilos visuales para btn warning */
 .btn-warning {
   background-color: var(--sk-warning) !important;
   border: 1px solid var(--sk-warning) !important;
@@ -479,6 +513,7 @@ a:hover {
   font-weight: 700;
 }
 
+/* Estilos visuales para btn warning hover */
 .btn-warning:hover {
   filter: brightness(0.9);
 }
@@ -494,6 +529,7 @@ input[type="email"],
 input[type="number"],
 input[type="date"],
 textarea,
+/* Estilos visuales para select */
 select {
   background-color: var(--sk-bg-card) !important;
   border: 1px solid var(--sk-border) !important;
@@ -504,20 +540,25 @@ select {
   transition: border-color 0.15s ease-in-out;
 }
 
+/* Estilos visuales para input type="date" */
 input[type="date"] {
   color-scheme: dark;
 }
 
+/* Estilos visuales para data theme="light" input type="date" */
 [data-theme="light"] input[type="date"] {
   color-scheme: light;
 }
 
+/* Reglas responsivas para condición de viewport (prefers-color-scheme: light) */
 @media (prefers-color-scheme: light) {
+  /* Ajuste responsivo para data theme="system" input type="date" */
   [data-theme="system"] input[type="date"] {
     color-scheme: light;
   }
 }
 
+/* Estilos visuales para input type="date" webkit calendar picker indicator */
 input[type="date"]::-webkit-calendar-picker-indicator {
   cursor: pointer;
   opacity: 0.9;
@@ -525,12 +566,14 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   border-radius: 4px;
 }
 
+/* Estilos visuales para input type="date" webkit calendar picker indicator hover */
 input[type="date"]::-webkit-calendar-picker-indicator:hover {
   opacity: 1;
 }
 
 .form-control::placeholder,
 textarea::placeholder,
+/* Estilos visuales para input placeholder */
 input::placeholder {
   color: var(--sk-text-dim) !important;
 }
@@ -539,6 +582,7 @@ input::placeholder {
 .form-select:focus,
 input:focus,
 textarea:focus,
+/* Estilos visuales para select focus */
 select:focus {
   background-color: var(--sk-bg-card) !important;
   border-color: var(--sk-border-focus) !important;
@@ -546,6 +590,7 @@ select:focus {
   outline: none !important;
 }
 
+/* Estilos visuales para form label */
 .form-label {
   font-size: 0.88rem;
   font-weight: 600;
@@ -553,6 +598,7 @@ select:focus {
   margin-bottom: 0.4rem;
 }
 
+/* Estilos visuales para form text */
 .form-text {
   color: var(--sk-text-dim);
   font-size: 0.8rem;
@@ -567,6 +613,7 @@ select:focus {
   background-color: transparent !important;
 }
 
+/* Estilos visuales para table thead th */
 .table thead th {
   background-color: var(--sk-bg-card-secondary) !important;
   color: var(--sk-text-muted) !important;
@@ -578,16 +625,19 @@ select:focus {
   padding: 0.75rem 1rem;
 }
 
+/* Estilos visuales para table tbody tr */
 .table tbody tr {
   background-color: var(--sk-bg-surface) !important;
   border-bottom: 1px solid var(--sk-border) !important;
   transition: background-color 0.15s ease;
 }
 
+/* Estilos visuales para table tbody tr hover */
 .table tbody tr:hover {
   background-color: var(--sk-bg-surface-hover) !important;
 }
 
+/* Estilos visuales para table tbody td */
 .table tbody td {
   padding: 0.875rem 1rem;
   border-color: var(--sk-border) !important;
@@ -595,6 +645,7 @@ select:focus {
   vertical-align: middle;
 }
 
+/* Estilos visuales para table responsive */
 .table-responsive {
   border: 1px solid var(--sk-border);
   border-radius: var(--sk-radius-md);
@@ -606,12 +657,14 @@ select:focus {
    8. SIDEBAR Y NAVEGACIÓN
    ========================================================================== */
 .sidebar,
+/* Estilos visuales para admin sidebar */
 .admin-sidebar {
   background-color: var(--sk-bg-card) !important;
   border-right: 1px solid var(--sk-border) !important;
   min-height: 100vh;
 }
 
+/* Estilos visuales para sidebar nav link */
 .sidebar .nav-link {
   color: var(--sk-text-secondary) !important;
   font-weight: 500;
@@ -621,11 +674,13 @@ select:focus {
   transition: all 0.15s ease;
 }
 
+/* Estilos visuales para sidebar nav link hover */
 .sidebar .nav-link:hover {
   background-color: var(--sk-bg-surface-hover) !important;
   color: var(--sk-text-primary) !important;
 }
 
+/* Estilos visuales para sidebar nav link active */
 .sidebar .nav-link.active {
   background-color: var(--sk-primary) !important;
   color: var(--sk-primary-contrast) !important;
@@ -635,6 +690,7 @@ select:focus {
    9. MODALES Y DROPDOWNS
    ========================================================================== */
 .modal-content,
+/* Estilos visuales para bg modal dark */
 .bg-modal-dark {
   background-color: var(--sk-bg-surface) !important;
   border: 1px solid var(--sk-border) !important;
@@ -642,28 +698,34 @@ select:focus {
   color: var(--sk-text-primary) !important;
 }
 
+/* Estilos visuales para modal header */
 .modal-header {
   border-bottom: 1px solid var(--sk-border) !important;
   background-color: var(--sk-bg-card) !important;
 }
 
+/* Estilos visuales para modal footer */
 .modal-footer {
   border-top: 1px solid var(--sk-border) !important;
   background-color: var(--sk-bg-card) !important;
 }
 
+/* Estilos visuales para btn close white */
 .btn-close-white {
   filter: invert(1) grayscale(100%) brightness(200%);
 }
 
+/* Estilos visuales para data theme="light" btn close white */
 [data-theme="light"] .btn-close-white {
   filter: none !important;
 }
 
+/* Estilos visuales para data theme="colorblind" btn close white */
 [data-theme="colorblind"] .btn-close-white {
   filter: invert(1) !important;
 }
 
+/* Estilos visuales para dropdown menu */
 .dropdown-menu {
   background-color: var(--sk-bg-surface) !important;
   border: 1px solid var(--sk-border) !important;
@@ -671,6 +733,7 @@ select:focus {
   padding: 0.375rem;
 }
 
+/* Estilos visuales para dropdown item */
 .dropdown-item {
   color: var(--sk-text-secondary) !important;
   border-radius: var(--sk-radius-sm);
@@ -678,11 +741,13 @@ select:focus {
   font-size: 0.9rem;
 }
 
+/* Estilos visuales para dropdown item hover */
 .dropdown-item:hover, .dropdown-item:focus {
   background-color: var(--sk-bg-surface-hover) !important;
   color: var(--sk-text-primary) !important;
 }
 
+/* Estilos visuales para dropdown divider */
 .dropdown-divider {
   border-top: 1px solid var(--sk-border) !important;
 }
@@ -696,30 +761,35 @@ select:focus {
   font-size: 0.92rem;
 }
 
+/* Estilos visuales para alert success */
 .alert-success {
   background-color: var(--sk-success-bg) !important;
   border: 1px solid var(--sk-success-border) !important;
   color: var(--sk-success-text) !important;
 }
 
+/* Estilos visuales para alert danger */
 .alert-danger {
   background-color: var(--sk-danger-bg) !important;
   border: 1px solid var(--sk-danger-border) !important;
   color: var(--sk-danger-text) !important;
 }
 
+/* Estilos visuales para alert warning */
 .alert-warning {
   background-color: var(--sk-warning-bg) !important;
   border: 1px solid var(--sk-warning-border) !important;
   color: var(--sk-warning-text) !important;
 }
 
+/* Estilos visuales para alert info */
 .alert-info {
   background-color: var(--sk-info-bg) !important;
   border: 1px solid var(--sk-info-border) !important;
   color: var(--sk-info-text) !important;
 }
 
+/* Estilos visuales para badge */
 .badge {
   font-weight: 600;
   padding: 0.3rem 0.625rem;
@@ -728,6 +798,7 @@ select:focus {
   letter-spacing: 0.02em;
 }
 
+/* Estilos visuales para badge role */
 .badge-role {
   background-color: var(--sk-pill-bg) !important;
   border: 1px solid var(--sk-pill-border) !important;
@@ -744,50 +815,59 @@ select:focus {
   font-weight: 700;
 }
 
+/* Estilos visuales para data theme="colorblind" alert */
 [data-theme="colorblind"] .alert {
   border-width: 2px !important;
 }
 
+/* Estilos visuales para data theme="colorblind" alert success */
 [data-theme="colorblind"] .alert-success {
   border-style: solid !important;
   border-color: var(--sk-success) !important;
 }
 
+/* Estilos visuales para data theme="colorblind" alert success before */
 [data-theme="colorblind"] .alert-success::before {
   content: "✓ [ÉXITO] ";
   font-weight: 800;
   color: var(--sk-success-text);
 }
 
+/* Estilos visuales para data theme="colorblind" alert danger */
 [data-theme="colorblind"] .alert-danger {
   border-style: dashed !important;
   border-width: 2px !important;
   border-color: var(--sk-danger) !important;
 }
 
+/* Estilos visuales para data theme="colorblind" alert danger before */
 [data-theme="colorblind"] .alert-danger::before {
   content: "✕ [ERROR] ";
   font-weight: 800;
   color: var(--sk-danger-text);
 }
 
+/* Estilos visuales para data theme="colorblind" alert warning */
 [data-theme="colorblind"] .alert-warning {
   border-style: double !important;
   border-width: 4px !important;
   border-color: var(--sk-warning) !important;
 }
 
+/* Estilos visuales para data theme="colorblind" alert warning before */
 [data-theme="colorblind"] .alert-warning::before {
   content: "⚠ [ALERTA] ";
   font-weight: 800;
   color: var(--sk-warning-text);
 }
 
+/* Estilos visuales para data theme="colorblind" alert info */
 [data-theme="colorblind"] .alert-info {
   border-style: solid !important;
   border-color: var(--sk-info) !important;
 }
 
+/* Estilos visuales para data theme="colorblind" alert info before */
 [data-theme="colorblind"] .alert-info::before {
   content: "ℹ [INFO] ";
   font-weight: 800;
@@ -795,6 +875,7 @@ select:focus {
 }
 
 [data-theme="colorblind"] .card,
+/* Estilos visuales para data theme="colorblind" modal content */
 [data-theme="colorblind"] .modal-content {
   border-width: 2px !important;
 }
@@ -823,6 +904,7 @@ select:focus {
   transition: top 0.15s ease-in-out;
 }
 
+/* Estilos visuales para skip link focus */
 .skip-link:focus {
   top: 16px;
   outline: 3px solid #00E5FF !important;
@@ -857,6 +939,7 @@ select:focus {
 [data-font-family="lexend"] button,
 [data-font-family="lexend"] input,
 [data-font-family="lexend"] select,
+/* Estilos visuales para data font family="lexend" textarea */
 [data-font-family="lexend"] textarea {
   font-family: 'Lexend', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
 }
@@ -864,6 +947,7 @@ select:focus {
 /* Silenciar animaciones y transiciones (TDAH / Vestibular) */
 [data-reduced-motion="true"] *,
 [data-reduced-motion="true"] *::before,
+/* Estilos visuales para data reduced motion="true" after */
 [data-reduced-motion="true"] *::after {
   animation-duration: 0.001s !important;
   animation-iteration-count: 1 !important;
@@ -876,10 +960,12 @@ select:focus {
 [data-focus-mode="true"] .admin-sidebar,
 [data-focus-mode="true"] .header-links,
 [data-focus-mode="true"] .nav-links,
+/* Estilos visuales para data focus mode="true" distractor panel */
 [data-focus-mode="true"] .distractor-panel {
   display: none !important;
 }
 
+/* Estilos visuales para data focus mode="true" admin main */
 [data-focus-mode="true"] .admin-main {
   grid-template-columns: 1fr !important;
 }
@@ -898,6 +984,7 @@ select:focus {
   border-radius: 4px;
 }
 
+/* Estilos visuales para data theme="light" cue */
 [data-theme="light"] ::cue {
   background-color: rgba(0, 0, 0, 0.88);
   color: #ffffff;
@@ -916,15 +1003,18 @@ button, a, input, select, textarea {
   height: 8px;
 }
 
+/* Estilos visuales para webkit scrollbar track */
 ::-webkit-scrollbar-track {
   background: var(--sk-bg-body);
 }
 
+/* Estilos visuales para webkit scrollbar thumb */
 ::-webkit-scrollbar-thumb {
   background: var(--sk-border);
   border-radius: 4px;
 }
 
+/* Estilos visuales para webkit scrollbar thumb hover */
 ::-webkit-scrollbar-thumb:hover {
   background: var(--sk-border-light);
 }
@@ -933,6 +1023,7 @@ button, a, input, select, textarea {
    14. AJUSTES RESPONSIVOS MÓVIL Y TABLET
    ========================================================================== */
 @media (max-width: 768px) {
+  /* Ajuste responsivo para btn */
   .btn {
     padding: 0.44rem 0.875rem;
     font-size: 0.88rem;

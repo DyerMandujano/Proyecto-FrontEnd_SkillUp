@@ -1,18 +1,36 @@
+/**
+ * Archivo fuente TypeScript: app/guards/role.guard.ts
+ * Implementa la lógica y tipado del módulo role guard en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CanActivate, Router, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from '../services/auth.service';
 
+/**
+ * Guardia de rutas Angular para controlar el acceso en Role Guard.
+ * @module SkillUpFrontend
+ */
 @Injectable({
   providedIn: 'root'
 })
 export class RoleGuard implements CanActivate {
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private router: Router,
     private authService: AuthService
   ) {}
 
+  /**
+   * Can activate.
+   * @param route parámetro de entrada (route).
+   * @param state parámetro de entrada (state).
+   * @returns resultado de tipo {@code boolean}.
+   */
   canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot): boolean {
     if (!isPlatformBrowser(this.platformId)) {
       return false;
@@ -69,6 +87,11 @@ export class RoleGuard implements CanActivate {
     return true;
   }
 
+  /**
+   * Redirigir segun rol.
+   * @param rol parámetro de entrada (rol).
+   * @param idRolEspecifico parámetro de entrada (id rol especifico).
+   */
   private redirigirSegunRol(rol: string, idRolEspecifico?: number | null): void {
     if (rol === 'docente' && idRolEspecifico) {
       this.router.navigate(['/docente', idRolEspecifico]);

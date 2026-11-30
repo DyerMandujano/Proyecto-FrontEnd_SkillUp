@@ -9,8 +9,11 @@
   
   <!-- NAVBAR SUPERIOR COHERENTE CON EL SISTEMA -->
   <header class="curso-nav">
+
+    <!-- Contenedor visual: container xl -->
     <div class="container-xl d-flex align-items-center justify-content-between py-3">
       <a routerLink="/" class="d-flex align-items-center text-decoration-none" aria-label="SkillUp Inicio">
+        <!-- Componente hijo incrustado: brand logo -->
         <app-brand-logo [height]="34"></app-brand-logo>
       </a>
 
@@ -36,11 +39,16 @@
     </div>
   </header>
 
+  <!-- Contenido principal de la vista -->
   <main class="container-xl py-4 py-lg-5">
     
     <!-- SPINNER DE CARGA -->
     @if (cargando) {
+
+      <!-- Contenedor visual: text center -->
       <div class="text-center py-5">
+
+        <!-- Contenedor visual: spinner border -->
         <div class="spinner-border text-primary" role="status">
           <span class="visually-hidden">Cargando curso...</span>
         </div>
@@ -50,6 +58,8 @@
 
     <!-- ALERTA DE ERROR -->
     @if (error && !cargando) {
+
+      <!-- Contenedor visual: alert -->
       <div class="alert alert-danger text-center">
         <i class="bi bi-exclamation-octagon me-2"></i> {{ error }}
       </div>
@@ -60,10 +70,14 @@
       
       <!-- HERO CARD DEL CURSO -->
       <section class="curso-hero-card mb-4">
+
+        <!-- Contenedor visual: row -->
         <div class="row g-4 align-items-center">
           
           <!-- Columna Información Principal -->
           <div class="col-lg-7">
+
+            <!-- Contenedor visual: d flex -->
             <div class="d-flex align-items-center gap-2 mb-3 flex-wrap">
               <span class="pill-badge pill-badge-blue">
                 <i class="bi bi-bar-chart me-1"></i> Nivel {{ curso.nivel || 'Profesional' }}
@@ -76,10 +90,14 @@
               </span>
             </div>
 
+            <!-- Encabezado jerárquico (H1) de la sección -->
             <h1 class="curso-hero-title mb-3">{{ curso.nombreCurso }}</h1>
             <p class="curso-hero-summary mb-4">{{ curso.resumen || curso.descripcion }}</p>
             
+            <!-- Contenedor visual: d flex -->
             <div class="d-flex align-items-center gap-3 mb-2 flex-wrap">
+
+              <!-- Contenedor visual: d flex -->
               <div class="d-flex align-items-center text-warning fs-5">
                 <i class="bi bi-star-fill me-1"></i>
                 <span class="fw-bold text-white me-2">{{ promedioCalificacion }}</span>
@@ -92,6 +110,8 @@
 
           <!-- Columna Multimedia / Matrícula -->
           <div class="col-lg-5">
+
+            <!-- Contenedor visual: curso media box -->
             <div class="curso-media-box">
               
               <!-- Imagen Principal -->
@@ -106,6 +126,8 @@
 
               <!-- Miniaturas si existen ambas imágenes -->
               @if (curso.imagenCurso1 && curso.imagenCurso2) {
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex justify-content-center gap-2 mb-3">
                   <img 
                     [src]="obtenerUrlImagen(curso.imagenCurso1)" 
@@ -133,6 +155,7 @@
                     <i class="bi bi-play-circle-fill me-2"></i> Continuar Curso
                   </a>
                 } @else {
+                  <!-- Acción interactiva: registrar Matricula -->
                   <button (click)="registrarMatricula()" class="btn btn-primary btn-lg w-100 fw-bold">
                     <i class="bi bi-box-arrow-in-right me-2"></i> Matricularse al Curso
                   </button>
@@ -156,6 +179,7 @@
           
           <!-- Bloque: Breve Resumen del Curso -->
           <div class="curso-content-card mb-4">
+            <!-- Encabezado jerárquico (H3) de la sección -->
             <h3 class="card-section-title mb-3">
               <i class="bi bi-file-text text-primary-accent me-2"></i>
               Resumen del Programa
@@ -167,7 +191,10 @@
 
           <!-- Bloque: Contenido del Curso / Secciones y Lecciones -->
           <div class="curso-content-card mb-4">
+
+            <!-- Contenedor visual: d flex -->
             <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+              <!-- Encabezado jerárquico (H3) de la sección -->
               <h3 class="card-section-title m-0">
                 <i class="bi bi-journal-bookmark text-primary-accent me-2"></i>
                 Temario del Curso
@@ -180,8 +207,14 @@
             <!-- Listado de Secciones / Módulos -->
             <div class="modules-accordion">
               @for (seccion of secciones; track seccion.idSeccion) {
+
+                <!-- Contenedor visual: module item -->
                 <div class="module-item mb-3">
+
+                  <!-- Contenedor visual: module header -->
                   <div class="module-header d-flex align-items-center justify-content-between p-3">
+
+                    <!-- Contenedor visual: d flex -->
                     <div class="d-flex align-items-center gap-2">
                       <i class="bi bi-folder2-open text-primary-accent"></i>
                       <span class="fw-bold text-white">{{ seccion.nombreSeccion }}</span>
@@ -193,9 +226,13 @@
 
                   <!-- Lecciones del módulo -->
                   @if (getLeccionesBySeccion(seccion.idSeccion).length > 0) {
+
+                    <!-- Lista estructurada de elementos de interfaz -->
                     <ul class="lesson-sublist m-0 p-0">
                       @for (leccion of getLeccionesBySeccion(seccion.idSeccion); track leccion.idLeccion) {
                         <li class="lesson-subitem d-flex align-items-center justify-content-between px-3 py-2">
+
+                          <!-- Contenedor visual: d flex -->
                           <div class="d-flex align-items-center gap-2">
                             <i class="bi" [ngClass]="estaMatriculado ? 'bi-play-circle text-primary-accent' : 'bi-lock text-secondary'"></i>
                             <span class="text-secondary small">{{ leccion.nombreLeccion }}</span>
@@ -211,6 +248,8 @@
               }
 
               @if (secciones.length === 0) {
+
+                <!-- Contenedor visual: empty syllabus -->
                 <div class="empty-syllabus p-4 text-center">
                   <i class="bi bi-layers text-secondary fs-3 d-block mb-2"></i>
                   <span class="text-secondary">Las secciones temáticas se están sincronizando con el servidor.</span>
@@ -219,6 +258,8 @@
 
               <!-- Aviso de contenido protegido si no está matriculado -->
               @if (!estaMatriculado) {
+
+                <!-- Contenedor visual: syllabus locked banner -->
                 <div class="syllabus-locked-banner p-3 rounded-2 text-center mt-2">
                   <i class="bi bi-shield-lock-fill text-primary-accent me-1"></i>
                   <span class="text-secondary small">
@@ -231,11 +272,16 @@
 
           <!-- Bloque: Instructor -->
           <div class="curso-content-card mb-4">
+            <!-- Encabezado jerárquico (H3) de la sección -->
             <h3 class="card-section-title mb-3">
               <i class="bi bi-person-workspace text-primary-accent me-2"></i>
               Instructor del Programa
             </h3>
+
+            <!-- Contenedor visual: d flex -->
             <div class="d-flex align-items-center gap-3">
+
+              <!-- Contenedor visual: instructor avatar wrap -->
               <div class="instructor-avatar-wrap">
                 <i class="bi bi-person-fill"></i>
               </div>
@@ -252,9 +298,13 @@
 
         <!-- Columna Derecha: Reseñas y Valoraciones -->
         <div class="col-lg-4">
+
+          <!-- Contenedor visual: curso content card -->
           <div class="curso-content-card sticky-sidebar">
             
+            <!-- Contenedor visual: d flex -->
             <div class="d-flex justify-content-between align-items-center mb-3">
+              <!-- Encabezado jerárquico (H4) de la sección -->
               <h4 class="card-section-title m-0">Reseñas del Curso</h4>
               <span class="pill-badge pill-badge-blue">
                 <i class="bi bi-star-fill text-warning me-1"></i> {{ promedioCalificacion }}
@@ -263,11 +313,16 @@
 
             <!-- Formulario para estudiantes matriculados -->
             @if (estaAutenticado && estaMatriculado) {
+
+              <!-- Contenedor visual: review form box -->
               <div class="review-form-box p-3 mb-3">
                 <h6 class="fw-bold text-white mb-2">Comparte tu valoración</h6>
                 
+                <!-- Contenedor visual: mb 2 -->
                 <div class="mb-2">
                   <label class="small text-secondary d-block mb-1">Calificación:</label>
+
+                  <!-- Contenedor visual: d flex -->
                   <div class="d-flex gap-2 fs-5 csp-s7">
                     <span *ngFor="let s of [1, 2, 3, 4, 5]" 
                           (click)="seleccionarEstrellas(s)" 
@@ -280,7 +335,9 @@
                   </div>
                 </div>
 
+                <!-- Contenedor visual: mb 2 -->
                 <div class="mb-2">
+                  <!-- Control de entrada de formulario (textarea) -->
                   <textarea 
                     class="form-control" 
                     rows="3" 
@@ -289,9 +346,12 @@
                   </textarea>
                 </div>
 
+                <!-- Contenedor visual: alert -->
                 <div *ngIf="mensajeErrorResenia" class="alert alert-danger p-2 small mb-2">
                   {{ mensajeErrorResenia }}
                 </div>
+
+                <!-- Contenedor visual: alert -->
                 <div *ngIf="mensajeExitoResenia" class="alert alert-success p-2 small mb-2">
                   {{ mensajeExitoResenia }}
                 </div>
@@ -308,6 +368,7 @@
               <div class="review-notice-box p-3 mb-3 text-center rounded-2">
                 <i class="bi bi-info-circle text-primary-accent fs-3 d-block mb-2"></i>
                 <p class="small text-secondary mb-3">Debes estar matriculado en este curso para calificarlo y dejar tu reseña.</p>
+                <!-- Acción interactiva: registrar Matricula -->
                 <button (click)="registrarMatricula()" class="btn btn-primary btn-sm w-100 fw-bold">
                   <i class="bi bi-box-arrow-in-right me-1"></i> Matricularse al Curso
                 </button>
@@ -326,8 +387,14 @@
             <!-- Listado de Reseñas de Estudiantes -->
             <div class="reviews-scroll-container">
               @for (r of listaResenias; track r.idReseniaCurso) {
+
+                <!-- Contenedor visual: review item card -->
                 <div class="review-item-card p-3 mb-2">
+
+                  <!-- Contenedor visual: d flex -->
                   <div class="d-flex justify-content-between align-items-center mb-1">
+
+                    <!-- Contenedor visual: text warning -->
                     <div class="text-warning small">
                       <span *ngFor="let s of [1,2,3,4,5]">{{ s <= r.calificacion ? '★' : '☆' }}</span>
                     </div>
@@ -339,6 +406,8 @@
               }
 
               @if (listaResenias.length === 0) {
+
+                <!-- Contenedor visual: text center -->
                 <div class="text-center p-3 text-secondary small">
                   Aún no hay reseñas registradas para este curso. ¡Sé el primero en matricularte y opinar!
                 </div>

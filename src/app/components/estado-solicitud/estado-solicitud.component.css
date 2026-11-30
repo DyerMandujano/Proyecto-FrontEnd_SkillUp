@@ -12,6 +12,7 @@
   flex-direction: column;
 }
 
+/* Estilos visuales para page header */
 .page-header {
   background-color: var(--sk-bg-body);
   border-bottom: 1px solid var(--sk-border);
@@ -19,6 +20,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para header content */
 .header-content {
   max-width: 1200px;
   margin: 0 auto;
@@ -29,6 +31,7 @@
   gap: 1rem;
 }
 
+/* Estilos visuales para brand link */
 .brand-link {
   font-size: 1.4rem;
   font-weight: 800;
@@ -37,15 +40,18 @@
   letter-spacing: -0.5px;
 }
 
+/* Estilos visuales para brand link span */
 .brand-link span {
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para header actions */
 .header-actions {
   display: flex;
   gap: 0.75rem;
 }
 
+/* Estilos visuales para btn new request */
 .btn-new-request {
   background-color: var(--sk-primary);
   color: #ffffff;
@@ -61,11 +67,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn new request hover */
 .btn-new-request:hover {
   background-color: var(--sk-primary-hover);
   color: #ffffff;
 }
 
+/* Estilos visuales para btn back */
 .btn-back {
   background-color: transparent;
   color: var(--sk-text-muted);
@@ -82,21 +90,25 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn back hover */
 .btn-back:hover {
   background-color: var(--sk-bg-card-secondary);
   color: #ffffff;
 }
 
+/* Estilos visuales para page body */
 .page-body {
   flex: 1;
   padding: 2.5rem 1.5rem;
 }
 
+/* Estilos visuales para content wrapper */
 .content-wrapper {
   max-width: 1100px;
   margin: 0 auto;
 }
 
+/* Estilos visuales para page title section */
 .page-title-section {
   display: flex;
   align-items: center;
@@ -106,6 +118,7 @@
   gap: 1rem;
 }
 
+/* Estilos visuales para page title section h2 */
 .page-title-section h2 {
   font-size: 1.5rem;
   font-weight: 800;
@@ -117,12 +130,14 @@
   letter-spacing: -0.02em;
 }
 
+/* Estilos visuales para subtitle */
 .subtitle {
   color: var(--sk-text-muted);
   font-size: 0.95rem;
   margin: 0;
 }
 
+/* Estilos visuales para btn refresh */
 .btn-refresh {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -139,12 +154,14 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn refresh hover */
 .btn-refresh:hover {
   background-color: var(--sk-primary-active);
   color: var(--sk-accent);
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para summary cards */
 .summary-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -152,6 +169,7 @@
   margin-bottom: 2rem;
 }
 
+/* Estilos visuales para summary card */
 .summary-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -163,6 +181,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para summary card card icon */
 .summary-card .card-icon {
   width: 48px;
   height: 48px;
@@ -173,35 +192,41 @@
   font-size: 1.4rem;
 }
 
+/* Estilos visuales para card total card icon */
 .card-total .card-icon {
   background-color: var(--sk-pill-bg);
   border: 1px solid var(--sk-pill-border);
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para card pending card icon */
 .card-pending .card-icon {
   background-color: #271b12;
   border: 1px solid #9a3412;
   color: #fb923c;
 }
 
+/* Estilos visuales para card approved card icon */
 .card-approved .card-icon {
   background-color: #062817;
   border: 1px solid #065f46;
   color: #34d399;
 }
 
+/* Estilos visuales para card rejected card icon */
 .card-rejected .card-icon {
   background-color: #280e11;
   border: 1px solid #7f1d1d;
   color: #f87171;
 }
 
+/* Estilos visuales para card info */
 .card-info {
   display: flex;
   flex-direction: column;
 }
 
+/* Estilos visuales para card info count */
 .card-info .count {
   font-size: 1.6rem;
   font-weight: 800;
@@ -209,12 +234,14 @@
   line-height: 1.2;
 }
 
+/* Estilos visuales para card info title */
 .card-info .title {
   font-size: 0.82rem;
   color: var(--sk-text-muted);
   font-weight: 500;
 }
 
+/* Estilos visuales para loading state */
 .loading-state, .empty-card {
   text-align: center;
   padding: 3rem 1.5rem;
@@ -224,12 +251,14 @@
   color: var(--sk-text-muted);
 }
 
+/* Estilos visuales para solicitudes list */
 .solicitudes-list {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
 }
 
+/* Estilos visuales para solicitud card */
 .solicitud-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -240,18 +269,22 @@
   transition: border-color 0.15s;
 }
 
+/* Estilos visuales para border pending */
 .border-pending {
   border-left-color: #f59e0b;
 }
 
+/* Estilos visuales para border approved */
 .border-approved {
   border-left-color: #10b981;
 }
 
+/* Estilos visuales para border rejected */
 .border-rejected {
   border-left-color: #ef4444;
 }
 
+/* Estilos visuales para solicitud header */
 .solicitud-header {
   display: flex;
   justify-content: space-between;
@@ -263,23 +296,27 @@
   gap: 0.5rem;
 }
 
+/* Estilos visuales para id date */
 .id-date {
   display: flex;
   align-items: center;
   gap: 1rem;
 }
 
+/* Estilos visuales para solicitud id */
 .solicitud-id {
   font-weight: 700;
   font-size: 1.1rem;
   color: #ffffff;
 }
 
+/* Estilos visuales para solicitud date */
 .solicitud-date {
   font-size: 0.85rem;
   color: var(--sk-text-muted);
 }
 
+/* Estilos visuales para badge status */
 .badge-status {
   padding: 0.4rem 0.85rem;
   border-radius: 6px;
@@ -290,24 +327,28 @@
   gap: 0.35rem;
 }
 
+/* Estilos visuales para badge pending */
 .badge-pending {
   background-color: rgba(245, 158, 11, 0.15);
   color: #fbbf24;
   border: 1px solid rgba(245, 158, 11, 0.35);
 }
 
+/* Estilos visuales para badge approved */
 .badge-approved {
   background-color: rgba(16, 185, 129, 0.15);
   color: #34d399;
   border: 1px solid rgba(16, 185, 129, 0.35);
 }
 
+/* Estilos visuales para badge rejected */
 .badge-rejected {
   background-color: rgba(239, 68, 68, 0.15);
   color: #f87171;
   border: 1px solid rgba(239, 68, 68, 0.35);
 }
 
+/* Estilos visuales para data grid */
 .data-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -315,11 +356,13 @@
   margin-bottom: 1rem;
 }
 
+/* Estilos visuales para data item */
 .data-item {
   display: flex;
   flex-direction: column;
 }
 
+/* Estilos visuales para data label */
 .data-label {
   font-size: 0.78rem;
   color: var(--sk-text-muted);
@@ -329,12 +372,14 @@
   margin-bottom: 0.2rem;
 }
 
+/* Estilos visuales para data val */
 .data-val {
   font-size: 0.95rem;
   color: var(--sk-text-primary);
   font-weight: 600;
 }
 
+/* Estilos visuales para data val code */
 .data-val.code {
   font-family: monospace;
   background-color: var(--sk-bg-card);
@@ -346,16 +391,19 @@
   width: fit-content;
 }
 
+/* Estilos visuales para data val price */
 .data-val.price {
   color: #34d399;
   font-size: 1.05rem;
   font-weight: 800;
 }
 
+/* Estilos visuales para text purple */
 .text-purple {
   color: #c084fc;
 }
 
+/* Estilos visuales para notes box */
 .notes-box {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -366,6 +414,7 @@
   margin-bottom: 0.85rem;
 }
 
+/* Estilos visuales para rejection box */
 .rejection-box {
   background-color: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.35);
@@ -375,6 +424,7 @@
   margin-bottom: 0.85rem;
 }
 
+/* Estilos visuales para rejection title */
 .rejection-title {
   font-weight: 700;
   color: #f87171;
@@ -382,12 +432,14 @@
   margin-bottom: 0.25rem;
 }
 
+/* Estilos visuales para rejection text */
 .rejection-text {
   color: #fca5a5;
   font-size: 0.88rem;
   margin: 0;
 }
 
+/* Estilos visuales para approval box */
 .approval-box {
   background-color: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
@@ -401,6 +453,7 @@
   color: #34d399;
 }
 
+/* Estilos visuales para pending notice */
 .pending-notice {
   background-color: rgba(245, 158, 11, 0.12);
   border: 1px solid rgba(245, 158, 11, 0.35);
@@ -414,6 +467,7 @@
   margin-bottom: 0.85rem;
 }
 
+/* Estilos visuales para voucher preview row */
 .voucher-preview-row {
   display: flex;
   align-items: center;
@@ -424,11 +478,13 @@
   border-top: 1px dashed var(--sk-border);
 }
 
+/* Estilos visuales para voucher label */
 .voucher-label {
   color: var(--sk-text-muted);
   font-weight: 500;
 }
 
+/* Estilos visuales para voucher link */
 .voucher-link {
   color: var(--sk-accent);
   text-decoration: none;
@@ -438,6 +494,7 @@
   gap: 0.3rem;
 }
 
+/* Estilos visuales para voucher link hover */
 .voucher-link:hover {
   color: var(--sk-accent-cyan);
   text-decoration: underline;

@@ -1,7 +1,13 @@
+<!-- Contenedor visual: certificados wrapper -->
 <div class="certificados-wrapper">
+
+  <!-- Contenedor visual: container -->
   <div class="container py-4">
     
+    <!-- Contenedor visual: d flex -->
     <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+
+      <!-- Encabezado jerárquico (H2) de la sección -->
       <h2 class="mb-0 fw-bold text-white">
         Mis Certificados y Logros
       </h2>
@@ -10,20 +16,30 @@
       </a>
     </div>
 
+    <!-- Contenedor visual: text center -->
     <div *ngIf="loading" class="text-center p-5">
+
+      <!-- Contenedor visual: spinner border -->
       <div class="spinner-border csp-s34" role="status">
         <span class="visually-hidden">Cargando...</span>
       </div>
     </div>
 
+    <!-- Contenedor visual: alert -->
     <div *ngIf="!loading && certificados.length === 0" class="alert alert-dark-custom text-center">
       <i class="bi bi-info-circle me-2"></i> Aún no tienes certificados. ¡Completa las evaluaciones de tus cursos para obtenerlos!
     </div>
 
     <div *ngIf="!loading && certificados.length > 0" class="card dark-card">
+
+      <!-- Contenedor visual: card body -->
       <div class="card-body p-0">
+
+        <!-- Contenedor visual: table responsive -->
         <div class="table-responsive">
+          <!-- Tabla estructurada de registros -->
           <table class="table custom-dark-table table-hover mb-0">
+            <!-- Encabezado de columnas de la tabla -->
             <thead>
               <tr>
                 <th class="py-3 ps-4 border-0">Curso</th>
@@ -32,6 +48,7 @@
                 <th class="py-3 text-end pe-4 border-0">Acciones</th>
               </tr>
             </thead>
+            <!-- Cuerpo de filas de datos de la tabla -->
             <tbody>
               <tr *ngFor="let cert of certificados">
                 <td class="ps-4 align-middle course-name">
@@ -47,6 +64,7 @@
                 </td>
                 
                 <td class="text-end pe-4 align-middle">
+                  <!-- Acción interactiva: descargar Certificado -->
                   <button class="btn btn-yellow btn-sm" (click)="descargarCertificado(cert)">
                     <i class="bi bi-download me-1"></i> Descargar PDF
                   </button>

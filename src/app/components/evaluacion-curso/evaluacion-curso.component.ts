@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/evaluacion-curso/evaluacion-curso.component.ts
+ * Implementa la lógica y tipado del módulo evaluacion curso component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit, Inject, PLATFORM_ID, inject } from '@angular/core';
 import { SpeechSynthesisService } from '../../services/speech-synthesis.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
@@ -16,6 +21,10 @@ import { CertificadoService } from '../../services/certificado.service';
 import { AuthService } from '../../services/auth.service';
 import { CursoService } from '../../services/curso.service';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Evaluacion Curso Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-evaluacion-curso',
   standalone: true,
@@ -26,25 +35,40 @@ import { CursoService } from '../../services/curso.service';
 export class EvaluacionCursoComponent implements OnInit {
   public readonly speech = inject(SpeechSynthesisService);
 
+  /** Estado interno o propiedad para evaluaciones. */
   evaluaciones: EvaluacionCurso[] = [];
+  /** Estado interno o propiedad para evaluacion. */
   evaluacion: Evaluacion[] = [];
   idSeccion!: number;
 
+  /** Estado interno o propiedad para id estudiante. */
   idEstudiante: number = 0;
+  /** Estado interno o propiedad para id curso. */
   idCurso: number = 0;
+  /** Estado interno o propiedad para nombre curso. */
   nombreCurso: string = '';
 
   // Estado del examen y respuestas del estudiante
   respuestasSeleccionadas: { [idPregunta: number]: number } = {};
+  /** Estado interno o propiedad para detalles por pregunta. */
   detallesPorPregunta: { [idPregunta: number]: DetallePreguntaResultado } = {};
+  /** Estado interno o propiedad para resultado evaluacion. */
   resultadoEvaluacion: EvaluacionResultado | null = null;
 
+  /** Estado interno o propiedad para intentos restantes. */
   intentosRestantes: number = 2;
+  /** Estado interno o propiedad para cuenta deshabilitada. */
   cuentaDeshabilitada: boolean = false;
+  /** Estado interno o propiedad para evaluacion aprobada. */
   evaluacionAprobada: boolean = false;
+  /** Estado interno o propiedad para evaluacion enviada. */
   evaluacionEnviada: boolean = false;
+  /** Estado interno o propiedad para cargando. */
   cargando: boolean = false;
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private evaluacionService: EvaluacionCursoService,
     private certificadoService: CertificadoService,
@@ -55,6 +79,9 @@ export class EvaluacionCursoComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
+  /**
+   * Volver al curso.
+   */
   volverAlCurso(): void {
     if (this.idCurso) {
       this.router.navigate(['/curso', this.idCurso, 'lecciones']);
@@ -63,6 +90,9 @@ export class EvaluacionCursoComponent implements OnInit {
     }
   }
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.idSeccion = Number(this.route.snapshot.paramMap.get('id'));
 
@@ -126,6 +156,10 @@ export class EvaluacionCursoComponent implements OnInit {
     }
   }
 
+  /**
+   * Carga nombre curso.
+   * @param idCurso parámetro de entrada (id curso).
+   */
   cargarNombreCurso(idCurso: number): void {
     this.cursoService.obtenerCursoPorId(idCurso).subscribe({
       next: (curso: any) => {
@@ -137,6 +171,9 @@ export class EvaluacionCursoComponent implements OnInit {
     });
   }
 
+  /**
+   * Envía respuestas.
+   */
   enviarRespuestas(): void {
     if (this.cuentaDeshabilitada) {
       this.mostrarAlertaCuentaDeshabilitada();
@@ -258,6 +295,9 @@ export class EvaluacionCursoComponent implements OnInit {
     });
   }
 
+  /**
+   * Limpia respuestas.
+   */
   limpiarRespuestas(): void {
     if (this.cuentaDeshabilitada || this.evaluacionAprobada) return;
     this.respuestasSeleccionadas = {};
@@ -266,6 +306,9 @@ export class EvaluacionCursoComponent implements OnInit {
     this.evaluacionEnviada = false;
   }
 
+  /**
+   * Muestra alerta cuenta deshabilitada.
+   */
   mostrarAlertaCuentaDeshabilitada(): void {
     Swal.fire({
       icon: 'warning',
@@ -300,6 +343,9 @@ export class EvaluacionCursoComponent implements OnInit {
     });
   }
 
+  /**
+   * Obtiene certificado.
+   */
   obtenerCertificado(): void {
     if (!this.evaluacionAprobada) {
       Swal.fire({
@@ -346,6 +392,10 @@ export class EvaluacionCursoComponent implements OnInit {
     });
   }
 
+  /**
+   * Genera pdf.
+   * @param datos parámetro de entrada (datos).
+   */
   generarPDF(datos: Certificado) {
     const doc = new jsPDF('l', 'mm', 'a4');
     const width = doc.internal.pageSize.getWidth();
@@ -391,6 +441,9 @@ export class EvaluacionCursoComponent implements OnInit {
     doc.save(`Certificado_SkillUp_${datos.codigoCertificado}.pdf`);
   }
 
+  /**
+   * Leer examen en voz alta.
+   */
   leerExamenEnVozAlta(): void {
     if (this.speech.isSpeaking()) {
       this.speech.stop();

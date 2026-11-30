@@ -13,6 +13,7 @@
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 
+/* Estilos visuales para admin wrapper */
 .admin-wrapper {
   display: flex;
   flex-direction: column;
@@ -37,12 +38,14 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para header left */
 .header-left {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
+/* Estilos visuales para logo badge */
 .logo-badge {
   font-size: 1.35rem;
   font-weight: 800;
@@ -50,6 +53,7 @@
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para panel tag */
 .panel-tag {
   font-size: 0.8rem;
   background: var(--sk-pill-bg);
@@ -60,12 +64,14 @@
   font-weight: 600;
 }
 
+/* Estilos visuales para header right */
 .header-right {
   display: flex;
   align-items: center;
   gap: 18px;
 }
 
+/* Estilos visuales para user info */
 .user-info {
   display: flex;
   align-items: center;
@@ -74,6 +80,7 @@
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para badge role */
 .badge-role {
   background-color: var(--sk-primary-active);
   border: 1px solid var(--sk-primary-active);
@@ -85,6 +92,7 @@
   letter-spacing: 0.5px;
 }
 
+/* Estilos visuales para btn logout */
 .btn-logout {
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.3);
@@ -101,6 +109,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn logout hover */
 .btn-logout:hover {
   background: #ef4444;
   color: var(--sk-text-primary);
@@ -114,6 +123,7 @@
   flex: 1;
 }
 
+/* Estilos visuales para admin sidebar */
 .admin-sidebar {
   width: 250px;
   background: var(--sk-bg-card);
@@ -122,12 +132,14 @@
   flex-shrink: 0;
 }
 
+/* Estilos visuales para sidebar nav */
 .sidebar-nav {
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
 
+/* Estilos visuales para nav item */
 .nav-item {
   display: flex;
   align-items: center;
@@ -146,11 +158,13 @@
   position: relative;
 }
 
+/* Estilos visuales para nav item hover */
 .nav-item:hover {
   background: var(--sk-bg-card-secondary);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para nav item activo */
 .nav-item.activo {
   background: var(--sk-pill-bg);
   color: var(--sk-accent);
@@ -158,6 +172,7 @@
   font-weight: 700;
 }
 
+/* Estilos visuales para badge notif */
 .badge-notif {
   background-color: #ef4444;
   color: var(--sk-text-primary);
@@ -168,6 +183,7 @@
   margin-left: auto;
 }
 
+/* Estilos visuales para admin content */
 .admin-content {
   flex: 1;
   padding: 28px 36px;
@@ -188,6 +204,7 @@
   font-size: 0.9rem;
 }
 
+/* Estilos visuales para alerta button */
 .alerta button {
   background: none;
   border: none;
@@ -195,12 +212,14 @@
   font-size: 1rem;
 }
 
+/* Estilos visuales para alerta exito */
 .alerta-exito {
   background-color: rgba(16, 185, 129, 0.12);
   color: #34d399;
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
+/* Estilos visuales para alerta error */
 .alerta-error {
   background-color: rgba(239, 68, 68, 0.12);
   color: #fca5a5;
@@ -218,10 +237,12 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para panel header */
 .panel-header {
   margin-bottom: 22px;
 }
 
+/* Estilos visuales para panel header h2 */
 .panel-header h2 {
   font-size: 1.45rem;
   font-weight: 800;
@@ -230,12 +251,14 @@
   letter-spacing: -0.02em;
 }
 
+/* Estilos visuales para panel header subtitulo */
 .panel-header .subtitulo {
   color: var(--sk-text-muted);
   font-size: 0.88rem;
   margin: 0;
 }
 
+/* Estilos visuales para flex header */
 .flex-header {
   display: flex;
   justify-content: space-between;
@@ -254,6 +277,7 @@
   margin-bottom: 28px;
 }
 
+/* Estilos visuales para kpi card */
 .kpi-card {
   background: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -267,11 +291,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para kpi card hover */
 .kpi-card:hover {
   border-color: var(--sk-primary);
   transform: none;
 }
 
+/* Estilos visuales para kpi icon */
 .kpi-icon {
   width: 44px;
   height: 44px;
@@ -290,11 +316,13 @@
 .icon-green { background: #062817; border-color: #065f46; color: #34d399; }
 .icon-purple { background: #1c1033; border-color: #581c87; color: #c084fc; }
 
+/* Estilos visuales para kpi data */
 .kpi-data {
   display: flex;
   flex-direction: column;
 }
 
+/* Estilos visuales para kpi valor */
 .kpi-valor {
   font-size: 1.9rem;
   font-weight: 800;
@@ -302,18 +330,21 @@
   letter-spacing: -0.02em;
 }
 
+/* Estilos visuales para kpi label */
 .kpi-label {
   font-size: 0.85rem;
   color: var(--sk-text-muted);
   font-weight: 500;
 }
 
+/* Estilos visuales para kpi link */
 .kpi-link {
   font-size: 0.82rem;
   color: var(--sk-accent);
   font-weight: 600;
 }
 
+/* Estilos visuales para quick actions box */
 .quick-actions-box {
   background: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -322,18 +353,21 @@
   margin-top: 10px;
 }
 
+/* Estilos visuales para quick actions box h3 */
 .quick-actions-box h3 {
   font-size: 1.05rem;
   margin: 0 0 14px;
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para actions row */
 .actions-row {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
 }
 
+/* Estilos visuales para btn action */
 .btn-action {
   background: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -347,6 +381,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn action hover */
 .btn-action:hover {
   background: var(--sk-primary);
   color: var(--sk-text-primary);
@@ -361,6 +396,7 @@
   gap: 8px;
 }
 
+/* Estilos visuales para filtro estado pills button */
 .filtro-estado-pills button {
   background: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -374,12 +410,14 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para filtro estado pills button activo */
 .filtro-estado-pills button.activo {
   background: var(--sk-primary);
   color: var(--sk-text-primary);
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para filtros barra */
 .filtros-barra {
   display: flex;
   gap: 16px;
@@ -388,11 +426,13 @@
   flex-wrap: wrap;
 }
 
+/* Estilos visuales para search input box */
 .search-input-box {
   flex: 1;
   min-width: 260px;
 }
 
+/* Estilos visuales para search input box input */
 .search-input-box input {
   width: 100%;
   padding: 10px 14px;
@@ -404,11 +444,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para search input box input focus */
 .search-input-box input:focus {
   outline: none;
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para filtro rol box */
 .filtro-rol-box {
   display: flex;
   align-items: center;
@@ -417,6 +459,7 @@
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para filtro rol box select */
 .filtro-rol-box select {
   padding: 9px 14px;
   border: 1px solid var(--sk-border);
@@ -436,6 +479,7 @@
   border-radius: 10px;
 }
 
+/* Estilos visuales para tabla admin */
 .tabla-admin {
   width: 100%;
   border-collapse: collapse;
@@ -443,6 +487,7 @@
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para tabla admin th */
 .tabla-admin th {
   background: var(--sk-bg-card);
   color: var(--sk-text-muted);
@@ -455,27 +500,32 @@
   letter-spacing: 0.05em;
 }
 
+/* Estilos visuales para tabla admin td */
 .tabla-admin td {
   padding: 13px 14px;
   border-bottom: 1px solid var(--sk-border);
   vertical-align: middle;
 }
 
+/* Estilos visuales para tabla admin tbody tr hover */
 .tabla-admin tbody tr:hover {
   background-color: var(--sk-bg-card-secondary);
 }
 
+/* Estilos visuales para tabla vacia */
 .tabla-vacia {
   text-align: center;
   padding: 28px;
   color: var(--sk-text-dim);
 }
 
+/* Estilos visuales para txt muted */
 .txt-muted {
   font-size: 0.78rem;
   color: var(--sk-text-dim);
 }
 
+/* Estilos visuales para badge op */
 .badge-op {
   font-family: monospace;
   background: var(--sk-bg-card-secondary);
@@ -486,6 +536,7 @@
   font-weight: 600;
 }
 
+/* Estilos visuales para badge estado */
 .badge-estado {
   font-size: 0.75rem;
   font-weight: 700;
@@ -494,24 +545,28 @@
   display: inline-block;
 }
 
+/* Estilos visuales para estado pendiente */
 .estado-pendiente {
   background: rgba(245, 158, 11, 0.15);
   border: 1px solid rgba(245, 158, 11, 0.35);
   color: #fbbf24;
 }
 
+/* Estilos visuales para estado aprobado */
 .estado-aprobado {
   background: rgba(16, 185, 129, 0.15);
   border: 1px solid rgba(16, 185, 129, 0.35);
   color: #34d399;
 }
 
+/* Estilos visuales para estado rechazado */
 .estado-rechazado {
   background: rgba(239, 68, 68, 0.15);
   border: 1px solid rgba(239, 68, 68, 0.35);
   color: #f87171;
 }
 
+/* Estilos visuales para badge role tag */
 .badge-role-tag {
   font-size: 0.72rem;
   font-weight: 700;
@@ -519,24 +574,28 @@
   border-radius: 6px;
 }
 
+/* Estilos visuales para role admin */
 .role-admin {
   background: rgba(245, 158, 11, 0.15);
   color: #fbbf24;
   border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
+/* Estilos visuales para role docente */
 .role-docente {
   background: rgba(37, 99, 235, 0.15);
   color: var(--sk-accent);
   border: 1px solid rgba(37, 99, 235, 0.3);
 }
 
+/* Estilos visuales para role estudiante */
 .role-estudiante {
   background: rgba(139, 92, 246, 0.15);
   color: #c084fc;
   border: 1px solid rgba(139, 92, 246, 0.3);
 }
 
+/* Estilos visuales para txt observacion */
 .txt-observacion {
   font-size: 0.8rem;
   color: #f87171;
@@ -553,6 +612,7 @@
   gap: 6px;
 }
 
+/* Estilos visuales para btn sm */
 .btn-sm {
   padding: 6px 11px;
   border-radius: 6px;
@@ -564,6 +624,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn sm hover */
 .btn-sm:hover {
   opacity: 0.88;
 }
@@ -573,6 +634,7 @@
 .btn-desactivar { background: #dc2626; color: var(--sk-primary-contrast); }
 .btn-reactivar { background: var(--sk-primary); color: var(--sk-primary-contrast); }
 
+/* Estilos visuales para btn primario */
 .btn-primario {
   background: var(--sk-primary);
   color: var(--sk-primary-contrast);
@@ -586,10 +648,12 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn primario hover */
 .btn-primario:hover {
   background: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para btn secundario */
 .btn-secundario {
   background: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -602,11 +666,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn secundario hover */
 .btn-secundario:hover {
   background: var(--sk-primary-active);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para btn peligro */
 .btn-peligro {
   background: #ef4444;
   color: var(--sk-primary-contrast);
@@ -619,6 +685,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn excel */
 .btn-excel {
   background: #059669;
   color: var(--sk-primary-contrast);
@@ -635,6 +702,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn excel hover */
 .btn-excel:hover {
   background: #047857;
 }
@@ -648,6 +716,7 @@
   gap: 10px;
 }
 
+/* Estilos visuales para barra progreso fondo */
 .barra-progreso-fondo {
   flex: 1;
   height: 8px;
@@ -657,12 +726,14 @@
   min-width: 90px;
 }
 
+/* Estilos visuales para barra progreso fill */
 .barra-progreso-fill {
   height: 100%;
   background: var(--sk-primary);
   border-radius: 4px;
 }
 
+/* Estilos visuales para progreso texto */
 .progreso-texto {
   font-size: 0.8rem;
   font-weight: bold;
@@ -686,6 +757,7 @@
   padding: 16px;
 }
 
+/* Estilos visuales para modal card */
 .modal-card {
   background: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -696,10 +768,12 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para modal lg */
 .modal-lg {
   width: 620px;
 }
 
+/* Estilos visuales para modal header */
 .modal-header {
   padding: 18px 24px;
   background: var(--sk-bg-card);
@@ -709,6 +783,7 @@
   align-items: center;
 }
 
+/* Estilos visuales para modal header h3 */
 .modal-header h3 {
   margin: 0;
   font-size: 1.15rem;
@@ -716,6 +791,7 @@
   font-weight: 700;
 }
 
+/* Estilos visuales para btn close */
 .btn-close {
   background: none;
   border: none;
@@ -724,12 +800,14 @@
   color: var(--sk-text-muted);
 }
 
+/* Estilos visuales para modal body */
 .modal-body {
   padding: 22px 24px;
   background: var(--sk-bg-surface);
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para modal intro */
 .modal-intro {
   font-size: 0.88rem;
   color: var(--sk-text-muted);
@@ -737,6 +815,7 @@
   margin-bottom: 18px;
 }
 
+/* Estilos visuales para modal label */
 .modal-label {
   display: block;
   font-size: 0.88rem;
@@ -745,11 +824,13 @@
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para txt req */
 .txt-req {
   color: #ef4444;
   font-weight: 500;
 }
 
+/* Estilos visuales para modal textarea */
 .modal-textarea {
   width: 100%;
   padding: 10px 12px;
@@ -763,11 +844,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para modal textarea focus */
 .modal-textarea:focus {
   outline: none;
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para modal footer */
 .modal-footer {
   padding: 16px 24px;
   background: var(--sk-bg-card);
@@ -777,6 +860,7 @@
   gap: 12px;
 }
 
+/* Estilos visuales para modal error */
 .modal-error {
   margin-top: 10px;
   color: #fca5a5;
@@ -787,6 +871,7 @@
   font-size: 0.82rem;
 }
 
+/* Estilos visuales para modal exito */
 .modal-exito {
   margin-top: 10px;
   color: #34d399;
@@ -806,12 +891,14 @@
   gap: 14px;
 }
 
+/* Estilos visuales para form group */
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
 
+/* Estilos visuales para form group label */
 .form-group label {
   font-size: 0.82rem;
   font-weight: 600;
@@ -819,6 +906,7 @@
 }
 
 .form-group input,
+/* Estilos visuales para form group select */
 .form-group select {
   padding: 9px 12px;
   border: 1px solid var(--sk-border);
@@ -840,10 +928,12 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn visualizar hover */
 .btn-visualizar:hover {
   background: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para badge procesado */
 .badge-procesado {
   padding: 6px 10px;
   background: var(--sk-bg-card-secondary);
@@ -855,6 +945,7 @@
   display: inline-block;
 }
 
+/* Estilos visuales para modal card lg */
 .modal-card-lg {
   max-width: 920px;
   width: 95%;
@@ -863,12 +954,14 @@
   flex-direction: column;
 }
 
+/* Estilos visuales para modal header title */
 .modal-header-title {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
+/* Estilos visuales para modal badge id */
 .modal-badge-id {
   background: var(--sk-pill-bg);
   border: 1px solid var(--sk-pill-border);
@@ -879,12 +972,14 @@
   border-radius: 4px;
 }
 
+/* Estilos visuales para modal body scrollable */
 .modal-body-scrollable {
   overflow-y: auto;
   max-height: calc(90vh - 140px);
   padding: 20px 24px;
 }
 
+/* Estilos visuales para detalle grid */
 .detalle-grid {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
@@ -892,18 +987,22 @@
   align-items: start;
 }
 
+/* Reglas responsivas para condición de viewport (max-width: 768px) */
 @media (max-width: 768px) {
+  /* Ajuste responsivo para detalle grid */
   .detalle-grid {
     grid-template-columns: 1fr;
   }
 }
 
+/* Estilos visuales para detalle info col */
 .detalle-info-col {
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
+/* Estilos visuales para info group box */
 .info-group-box {
   background: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -911,6 +1010,7 @@
   padding: 14px 16px;
 }
 
+/* Estilos visuales para info group title */
 .info-group-title {
   font-size: 0.92rem;
   font-weight: 700;
@@ -923,10 +1023,12 @@
   padding-bottom: 8px;
 }
 
+/* Estilos visuales para info group title svg */
 .info-group-title svg {
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para info row */
 .info-row {
   display: flex;
   justify-content: space-between;
@@ -936,10 +1038,12 @@
   border-bottom: 1px dashed var(--sk-border);
 }
 
+/* Estilos visuales para info row last child */
 .info-row:last-child {
   border-bottom: none;
 }
 
+/* Estilos visuales para info row highlight row */
 .info-row.highlight-row {
   background: var(--sk-bg-card-secondary);
   padding: 8px 10px;
@@ -948,17 +1052,20 @@
   margin: 4px 0;
 }
 
+/* Estilos visuales para info lbl */
 .info-lbl {
   color: var(--sk-text-muted);
   font-weight: 500;
 }
 
+/* Estilos visuales para info val */
 .info-val {
   color: var(--sk-text-primary);
   font-weight: 600;
   text-align: right;
 }
 
+/* Estilos visuales para operacion code */
 .operacion-code {
   font-family: monospace;
   font-size: 1.05rem;
@@ -967,12 +1074,14 @@
   letter-spacing: 0.5px;
 }
 
+/* Estilos visuales para monto highlight */
 .monto-highlight {
   font-size: 1.1rem;
   font-weight: 800;
   color: #34d399;
 }
 
+/* Estilos visuales para metodo badge */
 .metodo-badge {
   background: var(--sk-pill-bg);
   border: 1px solid var(--sk-pill-border);
@@ -983,12 +1092,14 @@
   font-size: 0.8rem;
 }
 
+/* Estilos visuales para metodo badge metodo yape */
 .metodo-badge.metodo-yape {
   background: #1c1033;
   border-color: #581c87;
   color: #c084fc;
 }
 
+/* Estilos visuales para observacion caja */
 .observacion-caja {
   background: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -1000,6 +1111,7 @@
   margin: 0;
 }
 
+/* Estilos visuales para observacion caja caja rechazo */
 .observacion-caja.caja-rechazo {
   border-color: rgba(239, 68, 68, 0.35);
   background: rgba(239, 68, 68, 0.12);
@@ -1016,6 +1128,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para voucher box header */
 .voucher-box-header {
   display: flex;
   justify-content: space-between;
@@ -1025,6 +1138,7 @@
   border-bottom: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para voucher box header h4 */
 .voucher-box-header h4 {
   font-size: 0.95rem;
   font-weight: 700;
@@ -1032,6 +1146,7 @@
   margin: 0;
 }
 
+/* Estilos visuales para btn abrir externo */
 .btn-abrir-externo {
   font-size: 0.8rem;
   font-weight: 600;
@@ -1047,11 +1162,13 @@
   transition: all 0.15s;
 }
 
+/* Estilos visuales para btn abrir externo hover */
 .btn-abrir-externo:hover {
   background: var(--sk-primary-active);
   color: #93c5fd;
 }
 
+/* Estilos visuales para voucher img wrapper */
 .voucher-img-wrapper {
   text-align: center;
   background: var(--sk-bg-body);
@@ -1062,6 +1179,7 @@
   overflow: auto;
 }
 
+/* Estilos visuales para voucher img preview */
 .voucher-img-preview {
   max-width: 100%;
   max-height: 440px;
@@ -1071,6 +1189,7 @@
   cursor: pointer;
 }
 
+/* Estilos visuales para voucher hint */
 .voucher-hint {
   display: block;
   font-size: 0.75rem;
@@ -1078,6 +1197,7 @@
   margin-top: 8px;
 }
 
+/* Estilos visuales para voucher pdf wrapper */
 .voucher-pdf-wrapper {
   background: var(--sk-bg-body);
   border: 1px solid var(--sk-border);
@@ -1086,6 +1206,7 @@
   text-align: center;
 }
 
+/* Estilos visuales para pdf icon card */
 .pdf-icon-card {
   display: flex;
   flex-direction: column;
@@ -1093,18 +1214,21 @@
   gap: 12px;
 }
 
+/* Estilos visuales para voucher empty */
 .voucher-empty {
   text-align: center;
   padding: 40px 20px;
   color: var(--sk-text-muted);
 }
 
+/* Estilos visuales para voucher empty empty icon */
 .voucher-empty .empty-icon {
   font-size: 2.5rem;
   display: block;
   margin-bottom: 8px;
 }
 
+/* Estilos visuales para btn modal action */
 .btn-modal-action {
   padding: 8px 16px;
   font-size: 0.85rem;
@@ -1114,10 +1238,12 @@
 /* RESPONSIVE DESIGN (MÓVIL & TABLET)                   */
 /* ==================================================== */
 @media (max-width: 992px) {
+  /* Ajuste responsivo para admin main */
   .admin-main {
     flex-direction: column;
   }
 
+  /* Ajuste responsivo para admin sidebar */
   .admin-sidebar {
     width: 100%;
     border-right: none;
@@ -1125,12 +1251,14 @@
     padding: 10px 0;
   }
 
+  /* Ajuste responsivo para sidebar nav */
   .sidebar-nav {
     flex-direction: row;
     overflow-x: auto;
     padding: 0 10px;
   }
 
+  /* Ajuste responsivo para nav item */
   .nav-item {
     border-left: none;
     border-bottom: 3px solid transparent;
@@ -1138,11 +1266,13 @@
     white-space: nowrap;
   }
 
+  /* Ajuste responsivo para nav item activo */
   .nav-item.activo {
     border-left-color: transparent;
     border-bottom-color: var(--sk-primary);
   }
 
+  /* Ajuste responsivo para admin content */
   .admin-content {
     padding: 20px 16px;
   }
@@ -1166,11 +1296,13 @@
   transition: all 0.2s ease;
 }
 
+/* Estilos visuales para btn config hover */
 .btn-config:hover {
   background: var(--sk-primary);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para config tabs nav */
 .config-tabs-nav {
   display: flex;
   gap: 8px;
@@ -1178,6 +1310,7 @@
   padding-bottom: 12px;
 }
 
+/* Estilos visuales para btn tab config */
 .btn-tab-config {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -1190,46 +1323,54 @@
   transition: all 0.2s ease;
 }
 
+/* Estilos visuales para btn tab config hover */
 .btn-tab-config:hover, .btn-tab-config.activo {
   background: rgba(59, 130, 246, 0.2);
   border-color: #3b82f6;
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para btn tab peligro activo */
 .btn-tab-peligro.activo {
   background: rgba(239, 68, 68, 0.2) !important;
   border-color: #ef4444 !important;
   color: #fca5a5 !important;
 }
 
+/* Estilos visuales para grid 2 col */
 .grid-2-col {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
 }
 
+/* Estilos visuales para form group admin */
 .form-group-admin {
   display: flex;
   flex-direction: column;
 }
 
+/* Estilos visuales para campo error msg */
 .campo-error-msg {
   color: #f87171;
   font-size: 0.78rem;
   margin-top: 4px;
 }
 
+/* Estilos visuales para campo info msg */
 .campo-info-msg {
   color: var(--sk-text-muted);
   font-size: 0.78rem;
   margin-top: 4px;
 }
 
+/* Estilos visuales para input invalido */
 .input-invalido {
   border-color: #ef4444 !important;
   background-color: rgba(239, 68, 68, 0.05) !important;
 }
 
+/* Estilos visuales para modal input */
 .modal-input, .modal-select {
   width: 100%;
   background: var(--sk-bg-surface);
@@ -1240,17 +1381,20 @@
   font-size: 0.9rem;
 }
 
+/* Estilos visuales para modal input focus */
 .modal-input:focus, .modal-select:focus {
   outline: none;
   border-color: #3b82f6;
 }
 
+/* Estilos visuales para modal footer inner */
 .modal-footer-inner {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
 }
 
+/* Estilos visuales para modal exito */
 .modal-exito {
   background: rgba(34, 197, 94, 0.15);
   border: 1px solid rgba(34, 197, 94, 0.3);
@@ -1260,18 +1404,21 @@
   font-size: 0.85rem;
 }
 
+/* Estilos visuales para subtitulo modal */
 .subtitulo-modal {
   color: var(--sk-text-primary);
   font-size: 1rem;
   margin-bottom: 14px;
 }
 
+/* Estilos visuales para input password wrapper */
 .input-password-wrapper {
   position: relative;
   display: flex;
   align-items: center;
 }
 
+/* Estilos visuales para btn toggle eye */
 .btn-toggle-eye {
   position: absolute;
   right: 10px;
@@ -1282,11 +1429,13 @@
   cursor: pointer;
 }
 
+/* Estilos visuales para password reqs admin */
 .password-reqs-admin {
   background: var(--sk-bg-body);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+/* Estilos visuales para reqs titulo */
 .reqs-titulo {
   color: var(--sk-text-muted);
   font-size: 0.8rem;
@@ -1294,6 +1443,7 @@
   margin-bottom: 8px;
 }
 
+/* Estilos visuales para reqs grid */
 .reqs-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1302,16 +1452,19 @@
   color: var(--sk-text-dim);
 }
 
+/* Estilos visuales para req valido */
 .req-valido {
   color: #4ade80 !important;
   font-weight: 600;
 }
 
+/* Estilos visuales para caja peligro admin */
 .caja-peligro-admin {
   background: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.25);
 }
 
+/* Estilos visuales para txt peligro */
 .txt-peligro {
   color: #fca5a5;
   font-size: 0.95rem;

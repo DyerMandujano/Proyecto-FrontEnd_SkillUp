@@ -1,50 +1,82 @@
+<!-- Componente hijo incrustado: docente header -->
 <app-docente-header></app-docente-header>
 <a href=""></a>
 
+<!-- Contenedor visual: container fluid -->
 <div class="container-fluid container-custom">
+
+  <!-- Contenedor visual: row -->
   <div class="row">
 
+    <!-- Barra de navegación -->
     <nav class="col-md-3 col-lg-2 sidebar d-md-block p-3">
       <h5 class="fw-bold mb-4 text-custom">Panel Docente</h5>
+
+      <!-- Contenedor visual: nav -->
       <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+        <!-- Botón de control: nav link -->
         <button class="nav-link active btn-sidebar" id="v-pills-cursos-tab" data-bs-toggle="pill" data-bs-target="#v-pills-cursos" type="button" role="tab">Cursos Dictados</button>
+        <!-- Botón de control: nav link -->
         <button class="nav-link btn-sidebar" id="v-pills-comunicacion-tab" data-bs-toggle="pill" data-bs-target="#v-pills-comunicacion" type="button" role="tab">Comunicacion</button>
+        <!-- Botón de control: nav link -->
         <button class="nav-link btn-sidebar" id="v-pills-rendimiento-tab" data-bs-toggle="pill" data-bs-target="#v-pills-rendimiento" type="button" role="tab">Rendimiento</button>
       </div>
     </nav>
 
+    <!-- Contenido principal de la vista -->
     <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 main-content">
+
+      <!-- Contenedor visual: tab content -->
       <div class="tab-content" id="v-pills-tabContent">
 
+        <!-- Contenedor visual: tab pane -->
         <div class="tab-pane fade show active" id="v-pills-cursos" role="tabpanel" aria-labelledby="v-pills-cursos-tab">
+
+          <!-- Contenedor visual: custom card -->
           <div class="custom-card">
+
+            <!-- Contenedor visual: custom card header -->
             <div class="custom-card-header">
+
+              <!-- Encabezado jerárquico (H2) de la sección -->
               <h2 class="m-0 fw-bold">Crear Nueva Seccion</h2>
             </div>
+
+            <!-- Contenedor visual: custom card body -->
             <div class="custom-card-body">
+
+              <!-- Contenedor visual: d flex -->
               <div class="d-flex justify-content-center mb-3">
                 <img src="img/seccion/insertSeccion.png" width="200" height="200" class="img-fluid mb-3" alt="Imagen del curso">
               </div>
+              <!-- Formulario interactivo de captura de datos -->
               <form class="row g-3" (ngSubmit)="registrarSeccion()" #formSeccion="ngForm">
 
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                   <label class="form-label fw-semibold text-custom">Nombre Seccion</label>
+                  <!-- Control de entrada de formulario (input) -->
                   <input type="text" class="form-control custom-input" 
                   name="nombreSeccion"
                   [(ngModel)]="nuevaSeccion.nombreSeccion"
                   required>
                 </div>
 
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                     <label class="form-label fw-semibold text-custom">Orden Seccion</label>
+                    <!-- Control de entrada de formulario (input) -->
                     <input type="number" class="form-control custom-input"
                           name="ordenSeccion"
                           [(ngModel)]="nuevaSeccion.ordenSeccion"
                           placeholder="Ej: 5" required>
                 </div>
 
+                <!-- Contenedor visual: col 12 -->
                 <div class="col-12 d-flex justify-content-end gap-3 mt-3">
+                  <!-- Acción interactiva: cancelar -->
                   <button type="button" class="btn btn-secondary px-4 csp-s35" (click)="cancelar()">Cancelar</button>
+                  <!-- Botón de control: btn -->
                   <button type="submit" class="btn custom-btn-primary px-4">Guardar Seccion</button>
                 </div>
 
@@ -53,10 +85,12 @@
           </div>
         </div>
 
+        <!-- Contenedor visual: tab pane -->
         <div class="tab-pane fade" id="v-pills-comunicacion" role="tabpanel" aria-labelledby="v-pills-comunicacion-tab">
           <h5 class="text-custom">Seccion de Comunicacion</h5>
         </div>
 
+        <!-- Contenedor visual: tab pane -->
         <div class="tab-pane fade" id="v-pills-rendimiento" role="tabpanel" aria-labelledby="v-pills-rendimiento-tab">
           <h5 class="text-custom">Panel de Rendimiento</h5>
         </div>

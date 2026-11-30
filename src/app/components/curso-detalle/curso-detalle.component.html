@@ -9,16 +9,23 @@
   
   <!-- CABECERA SUPERIOR -->
   <header class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3 pb-3 border-bottom border-dark-subtle">
+
+    <!-- Contenedor visual: d flex -->
     <div class="d-flex align-items-center gap-3">
+
+      <!-- Contenedor visual: brand logo small -->
       <div class="brand-logo-small d-none d-sm-flex align-items-center justify-content-center">
         <i class="bi bi-mortarboard-fill text-primary"></i>
       </div>
       <div>
         <span class="text-secondary small tracking-wider fw-semibold d-block">Aula Virtual SkillUp</span>
+
+        <!-- Encabezado jerárquico (H2) de la sección -->
         <h2 class="text-white fw-bold mb-0 fs-4 fs-md-3" *ngIf="curso">{{ curso.nombreCurso }}</h2>
       </div>
     </div>
     
+    <!-- Acción interactiva: regresar Cursos -->
     <button class="btn btn-outline-secondary btn-sm px-3" (click)="regresarCursos()">
       <i class="bi bi-arrow-left me-1"></i> Regresar a Cursos
     </button>
@@ -32,12 +39,16 @@
       
       <!-- TARJETA DE PROGRESO -->
       <div class="card dark-panel p-3 mb-3">
+
+        <!-- Contenedor visual: d flex -->
         <div class="d-flex justify-content-between align-items-center mb-2">
           <span class="fw-semibold text-white small">Tu Progreso del Curso</span>
           <span class="badge bg-primary-subtle text-primary-accent fw-bold">
             {{ getProgressPercentage() | number:'1.0-0' }}%
           </span>
         </div>
+
+        <!-- Contenedor visual: progress -->
         <div class="progress progress-dark mb-2">
           <div 
             class="progress-bar bg-primary" 
@@ -55,8 +66,11 @@
           <span>Temario del Curso</span>
         </h5>
         
+        <!-- Contenedor visual: syllabus scroll box -->
         <div class="syllabus-scroll-box">
           @for (seccion of secciones; track seccion.idSeccion) {
+
+            <!-- Contenedor visual: module group -->
             <div class="module-group mb-2">
               
               <!-- Encabezado de Sección -->
@@ -71,6 +85,8 @@
 
               <!-- Listado de Lecciones -->
               @if (isSectionExpanded(seccion.idSeccion)) {
+
+                <!-- Lista estructurada de elementos de interfaz -->
                 <ul class="lesson-accordion-list list-unstyled mt-1 ps-1 mb-0">
                   @for (leccion of getLeccionesBySeccion(seccion.idSeccion); track leccion.idLeccion) {
                     <li 
@@ -88,6 +104,8 @@
 
                       <!-- Recursos adjuntos de la lección -->
                       @if (leccion.materiales && leccion.materiales.length > 0) {
+
+                        <!-- Contenedor visual: mt 2 -->
                         <div class="mt-2 text-start">
                           <button 
                             class="btn btn-resources-pill" 
@@ -96,6 +114,8 @@
                           </button>
                           
                           @if (areResourcesExpanded(leccion.idLeccion)) {
+
+                            <!-- Lista estructurada de elementos de interfaz -->
                             <ul class="list-unstyled ps-2 mt-2 mb-0 border-start border-dark-subtle csp-s8">
                               @for (material of leccion.materiales; track material.idMaterial) {
                                 <li class="my-1">
@@ -145,11 +165,14 @@
             Selecciona una lección
           </h5>
           
+          <!-- Contenedor visual: d flex -->
           <div *ngIf="vistaActiva === 'material'" class="d-flex gap-2">
+            <!-- Acción interactiva: descargar Material -->
             <button class="btn btn-outline-secondary btn-sm px-3" (click)="descargarMaterial()" title="Descargar archivo">
               <i class="bi bi-download me-1"></i> Descargar
             </button>
             
+            <!-- Acción interactiva: volver Al Video -->
             <button class="btn btn-primary btn-sm px-3" (click)="volverAlVideo()">
               <i class="bi bi-camera-video-fill me-1"></i> Volver al Video
             </button>
@@ -162,7 +185,10 @@
           @if (vistaActiva === 'video') {
             @if (currentLesson && currentLesson.urlVideo) {
               @if (esVideoDirecto()) {
+
+                <!-- Contenedor visual: ratio -->
                 <div class="ratio ratio-16x9">
+                  <!-- Reproductor multimedia embebido de lección -->
                   <video id="html5-player-video" controls class="w-100 rounded csp-s10" preload="metadata" (timeupdate)="onHtml5TimeUpdate($event)">
                     <source [src]="currentLesson.urlVideo" type="video/mp4">
                     <track
@@ -175,7 +201,10 @@
                   </video>
                 </div>
               } @else {
+
+                <!-- Contenedor visual: ratio -->
                 <div class="ratio ratio-16x9">
+                  <!-- Reproductor multimedia embebido de lección -->
                   <iframe id="youtube-player-iframe" [src]="currentLesson.urlVideo | safeUrl"
                     title="Reproductor de clase"
                     frameborder="0"
@@ -185,6 +214,8 @@
                 </div>
               }
             } @else {
+
+              <!-- Contenedor visual: empty player state -->
               <div class="empty-player-state d-flex flex-column justify-content-center align-items-center text-center p-5">
                 <i class="bi bi-play-circle text-secondary csp-s11"></i>
                 <p class="text-secondary mt-3 fs-6">Selecciona una lección del panel izquierdo para comenzar a aprender.</p>
@@ -195,7 +226,11 @@
           @if (vistaActiva === 'material') {
             <!-- 1. Cargando -->
             @if (cargandoMaterial) {
+
+              <!-- Contenedor visual: d flex -->
               <div class="d-flex flex-column justify-content-center align-items-center p-5 text-secondary csp-s12">
+
+                <!-- Contenedor visual: spinner border -->
                 <div class="spinner-border text-primary mb-3" role="status">
                   <span class="visually-hidden">Cargando recurso...</span>
                 </div>
@@ -204,6 +239,7 @@
             } @else if (tipoMaterialActual === 'pdf' && materialSeleccionadoUrl) {
               <!-- 2. Visor PDF -->
               <div class="w-100 csp-s13">
+                <!-- Reproductor multimedia embebido de lección -->
                 <iframe class="csp-s14" 
                   [src]="materialSeleccionadoUrl" 
                   width="100%" 
@@ -220,18 +256,23 @@
             } @else if (tipoMaterialActual === 'excel' && !errorCargaMaterial) {
               <!-- 4. Visor Excel interactivo -->
               <div class="p-3 bg-dark-subtle-box csp-s12">
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-dark-subtle">
                   <div>
                     <h6 class="mb-0 fw-bold text-success"><i class="bi bi-file-earmark-excel-fill me-1"></i>{{ materialSeleccionadoNombre }}</h6>
                     <small class="text-secondary">Vista previa de hoja de cálculo</small>
                   </div>
+                  <!-- Acción interactiva: descargar Material -->
                   <button class="btn btn-sm btn-outline-success" (click)="descargarMaterial()">
                     <i class="bi bi-download me-1"></i> Descargar Excel (.xlsx)
                   </button>
                 </div>
 
+                <!-- Lista estructurada de elementos de interfaz -->
                 <ul class="nav nav-tabs mb-2" *ngIf="excelSheetNames.length > 1">
                   <li class="nav-item" *ngFor="let hoja of excelSheetNames">
+                    <!-- Botón de control: nav link -->
                     <button class="nav-link btn-sm" [class.active]="hojaExcelActiva === hoja" 
                             (click)="seleccionarHojaExcel(hoja)">
                       <i class="bi bi-table me-1"></i> {{ hoja }}
@@ -239,8 +280,11 @@
                   </li>
                 </ul>
 
+                <!-- Contenedor visual: table responsive -->
                 <div class="table-responsive csp-s17">
+                  <!-- Tabla estructurada de registros -->
                   <table class="table table-dark table-sm table-bordered table-hover mb-0 csp-s18">
+                    <!-- Cuerpo de filas de datos de la tabla -->
                     <tbody>
                       <tr *ngFor="let fila of excelData; let rIdx = index">
                         <td *ngFor="let celda of fila" [class.fw-bold]="rIdx === 0" [class.text-primary-accent]="rIdx === 0">
@@ -257,15 +301,20 @@
             } @else if (tipoMaterialActual === 'word' && !docxRenderError && !errorCargaMaterial) {
               <!-- 5. Visor Word con docx-preview -->
               <div class="p-3 bg-dark-subtle-box csp-s19">
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-dark-subtle">
                   <div>
                     <h6 class="mb-0 fw-bold text-primary-accent"><i class="bi bi-file-earmark-word-fill me-1"></i>{{ materialSeleccionadoNombre }}</h6>
                     <small class="text-secondary">Documento Microsoft Word</small>
                   </div>
+                  <!-- Acción interactiva: descargar Material -->
                   <button class="btn btn-sm btn-outline-secondary" (click)="descargarMaterial()">
                     <i class="bi bi-download me-1"></i> Descargar Word (.docx)
                   </button>
                 </div>
+
+                <!-- Contenedor visual: docx preview dark -->
                 <div id="docxViewerContainer" class="docx-preview-dark"></div>
               </div>
             } @else {
@@ -276,6 +325,7 @@
                 <p class="text-secondary mb-4 csp-s21">
                   Este recurso de apoyo está disponible para descarga. Puedes guardarlo en tu equipo para abrirlo con el programa correspondiente.
                 </p>
+                <!-- Acción interactiva: descargar Material -->
                 <button class="btn btn-primary px-4 py-2" (click)="descargarMaterial()">
                   <i class="bi bi-download me-2"></i> Descargar Recurso
                 </button>
@@ -287,14 +337,17 @@
 
         <!-- Footer con Botones de Navegación -->
         <div class="player-footer p-3 d-flex justify-content-between align-items-center border-top border-dark-subtle">
+          <!-- Acción interactiva: anterior Leccion -->
           <button class="btn btn-outline-secondary px-3 btn-sm" (click)="anteriorLeccion()" [disabled]="!currentLesson">
             <i class="bi bi-chevron-left me-1"></i> Anterior
           </button>
           
+          <!-- Acción interactiva: ir AEvaluacion -->
           <button class="btn btn-success px-4 btn-sm fw-bold" *ngIf="esUltimaLeccion()" (click)="irAEvaluacion()">
             <i class="bi bi-journal-check me-1"></i> Rendir Evaluación Final
           </button>
           
+          <!-- Acción interactiva: siguiente Leccion -->
           <button class="btn btn-primary px-3 btn-sm" *ngIf="!esUltimaLeccion()" (click)="siguienteLeccion()" [disabled]="!currentLesson">
             Siguiente <i class="bi bi-chevron-right ms-1"></i>
           </button>
@@ -305,7 +358,11 @@
 
       <!-- Transcripción Textual Sincronizada (Inclusión Auditiva WCAG 1.2.8) -->
       <div class="card dark-panel p-3 mb-4" *ngIf="a11y.transcriptionVisible() && currentLesson">
+
+        <!-- Contenedor visual: d flex -->
         <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+          <!-- Contenedor visual: d flex -->
           <div class="d-flex align-items-center gap-2">
             <h6 class="fw-bold mb-0 text-white d-flex align-items-center gap-2">
               <i class="bi bi-file-text-fill text-primary-accent"></i>
@@ -315,11 +372,13 @@
               <i class="bi bi-stopwatch me-1"></i>{{ tiempoFormateadoActual }}
             </span>
           </div>
+          <!-- Acción interactiva: descargar Transcripcion -->
           <button class="btn btn-sm btn-primary" (click)="descargarTranscripcion()" aria-label="Descargar transcripción completa en archivo de texto plano">
             <i class="bi bi-download me-1"></i> Descargar Transcripción (.txt)
           </button>
         </div>
 
+        <!-- Contenedor visual: transcripcion scroll box -->
         <div class="transcripcion-scroll-box p-2 rounded border border-dark-subtle bg-dark-subtle-box" tabindex="0" aria-label="Lista interactiva de transcripción del video. Presiona Enter o haz clic para saltar al minuto exacto.">
           <div
             *ngFor="let linea of lineasTranscripcion; trackBy: trackByLinea"
@@ -357,26 +416,35 @@
       <!-- PESTAÑAS: DESCRIPCIÓN, PREGUNTAS Y NOTAS -->
       <div class="card dark-panel overflow-hidden" *ngIf="currentLesson">
         
+        <!-- Contenedor visual: tabs header -->
         <div class="tabs-header border-bottom border-dark-subtle">
+
+          <!-- Contenedor visual: d flex -->
           <div class="d-flex px-3 pt-2">
+            <!-- Acción interactiva: cambiar Pestana -->
             <button class="tab-item-btn" [class.active]="pestanaActiva === 'descripcion'" (click)="cambiarPestana('descripcion')">
               <i class="bi bi-info-circle me-1"></i> Descripción
             </button>
+            <!-- Acción interactiva: cambiar Pestana -->
             <button class="tab-item-btn" [class.active]="pestanaActiva === 'preguntas'" (click)="cambiarPestana('preguntas')">
               <i class="bi bi-chat-left-text me-1"></i> Dudas y Foro
             </button>
+            <!-- Acción interactiva: cambiar Pestana -->
             <button class="tab-item-btn" [class.active]="pestanaActiva === 'notas'" (click)="cambiarPestana('notas')">
               <i class="bi bi-pencil-square me-1"></i> Mis Notas
             </button>
           </div>
         </div>
 
+        <!-- Contenedor visual: p 4 -->
         <div class="p-4">
           
           <!-- Pestaña 1: Descripción -->
           @if (pestanaActiva === 'descripcion') {
             <div>
               <h5 class="fw-bold mb-3 text-white">Acerca de esta lección: {{ currentLesson.nombreLeccion }}</h5>
+
+              <!-- Contenedor visual: d flex -->
               <div class="d-flex flex-wrap gap-4 mb-3 text-secondary small">
                 <div><i class="bi bi-clock me-1 text-primary-accent"></i> {{ currentLesson.duracion }} minutos</div>
                 <div><i class="bi bi-bar-chart me-1 text-primary-accent"></i> Formación Especializada</div>
@@ -394,27 +462,38 @@
               <h5 class="fw-bold mb-2 text-white">Foro de Dudas</h5>
               <p class="text-secondary mb-3 small">¿Tienes alguna pregunta sobre el contenido del video? Escríbela aquí.</p>
               
+              <!-- Contenedor visual: input group -->
               <div class="input-group mb-3">
+                <!-- Control de entrada de formulario (input) -->
                 <input 
                   type="text" 
                   [(ngModel)]="nuevaPregunta" 
                   (keyup.enter)="enviarPregunta()" 
                   class="form-control form-control-dark" 
                   placeholder="Escribe tu consulta...">
+                <!-- Acción interactiva: enviar Pregunta -->
                 <button class="btn btn-primary" type="button" (click)="enviarPregunta()">
                   <i class="bi bi-send-fill me-1"></i> Publicar
                 </button>
               </div>
 
               @if (preguntasForo.length === 0) {
+
+                <!-- Contenedor visual: text center -->
                 <div class="text-center p-4 empty-panel rounded-2">
                   <i class="bi bi-chat-dots text-secondary fs-3 mb-2 d-block"></i>
                   <p class="text-secondary small mb-0">Aún no hay dudas en esta lección. ¡Sé el primero en participar!</p>
                 </div>
               } @else {
+
+                <!-- Contenedor visual: d flex -->
                 <div class="d-flex flex-column gap-2 mt-3">
                   @for (pregunta of preguntasForo; track $index) {
+
+                    <!-- Contenedor visual: forum item -->
                     <div class="forum-item p-3 rounded-2">
+
+                      <!-- Contenedor visual: d flex -->
                       <div class="d-flex justify-content-between align-items-center mb-1">
                         <span class="text-primary-accent fw-bold small"><i class="bi bi-person-circle me-1"></i> {{ pregunta.autor }}</span>
                         <span class="text-muted small csp-s22">{{ pregunta.fecha | date:'shortTime' }}</span>
@@ -430,12 +509,15 @@
           <!-- Pestaña 3: Mis Notas -->
           @if (pestanaActiva === 'notas') {
             <div>
+
+              <!-- Contenedor visual: d flex -->
               <div class="d-flex justify-content-between align-items-center mb-3">
                 <h5 class="fw-bold mb-0 text-white">Mis Apuntes Privados</h5>
                 <span class="badge bg-secondary-subtle text-secondary fw-normal">Solo tú puedes verlos</span>
               </div>
               <p class="text-secondary mb-3 small">Crea notas rápidas para repasar antes de presentar la evaluación final.</p>
               
+              <!-- Control de entrada de formulario (textarea) -->
               <textarea 
                 [(ngModel)]="nuevaNota" 
                 class="form-control form-control-dark mb-3" 
@@ -443,16 +525,22 @@
                 placeholder="Ej: Minuto 4:15 - Repasar sintaxis del comando...">
               </textarea>
               
+              <!-- Contenedor visual: d flex -->
               <div class="d-flex justify-content-end mb-3">
+                <!-- Acción interactiva: guardar Nota -->
                 <button class="btn btn-primary btn-sm" (click)="guardarNota()">
                   <i class="bi bi-save me-1"></i> Guardar Nota
                 </button>
               </div>
 
               @if (misNotas.length > 0) {
+
+                <!-- Contenedor visual: pt 3 -->
                 <div class="pt-3 border-top border-dark-subtle d-flex flex-column gap-2">
                   <h6 class="text-primary-accent fw-semibold small mb-1">Tus notas:</h6>
                   @for (nota of misNotas; track $index) {
+
+                    <!-- Contenedor visual: forum item -->
                     <div class="forum-item p-3 rounded-2 position-relative">
                       <span class="position-absolute top-0 end-0 mt-2 me-2 text-muted csp-s23">
                         <i class="bi bi-clock me-1"></i>{{ nota.fecha | date:'short' }}

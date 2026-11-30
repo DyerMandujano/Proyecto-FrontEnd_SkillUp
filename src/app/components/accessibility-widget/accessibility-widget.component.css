@@ -18,6 +18,7 @@
   z-index: 9999;
 }
 
+/* Estilos visuales para a11y trigger btn */
 .a11y-trigger-btn {
   background-color: var(--sk-primary);
   color: var(--sk-primary-contrast);
@@ -34,16 +35,19 @@
   min-height: 44px;
 }
 
+/* Estilos visuales para a11y trigger btn hover */
 .a11y-trigger-btn:hover {
   background-color: var(--sk-primary-hover);
   border-color: var(--sk-accent);
 }
 
+/* Estilos visuales para a11y trigger btn focus visible */
 .a11y-trigger-btn:focus-visible {
   outline: var(--sk-focus-ring) !important;
   outline-offset: var(--sk-focus-offset) !important;
 }
 
+/* Estilos visuales para a11y icon */
 .a11y-icon {
   font-size: 1.25rem;
   line-height: 1;
@@ -102,11 +106,13 @@
   gap: 1rem;
 }
 
+/* Estilos visuales para a11y title group */
 .a11y-title-group {
   display: flex;
   align-items: center;
 }
 
+/* Estilos visuales para a11y title */
 .a11y-title {
   font-size: 1.15rem;
   font-weight: 700;
@@ -115,6 +121,7 @@
   letter-spacing: -0.01em;
 }
 
+/* Estilos visuales para a11y close btn */
 .a11y-close-btn {
   background: transparent;
   border: 1px solid var(--sk-border);
@@ -130,12 +137,14 @@
   transition: all 0.15s ease;
 }
 
+/* Estilos visuales para a11y close btn hover */
 .a11y-close-btn:hover {
   background-color: var(--sk-bg-surface-hover);
   color: var(--sk-text-primary);
   border-color: var(--sk-border-light);
 }
 
+/* Estilos visuales para a11y close btn focus visible */
 .a11y-close-btn:focus-visible {
   outline: var(--sk-focus-ring) !important;
   outline-offset: 2px;
@@ -161,6 +170,7 @@
   border: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para a11y tab btn */
 .a11y-tab-btn {
   background: transparent;
   border: none;
@@ -177,16 +187,19 @@
   min-height: 36px;
 }
 
+/* Estilos visuales para a11y tab btn hover */
 .a11y-tab-btn:hover {
   color: var(--sk-text-primary);
   background-color: var(--sk-bg-surface-hover);
 }
 
+/* Estilos visuales para a11y tab btn active */
 .a11y-tab-btn.active {
   background-color: var(--sk-primary);
   color: var(--sk-primary-contrast);
 }
 
+/* Estilos visuales para a11y tab btn focus visible */
 .a11y-tab-btn:focus-visible {
   outline: var(--sk-focus-ring) !important;
   outline-offset: 1px;
@@ -198,6 +211,7 @@
   flex-direction: column;
 }
 
+/* Estilos visuales para section heading */
 .section-heading {
   display: flex;
   align-items: center;
@@ -205,6 +219,7 @@
   margin-bottom: 0.35rem;
 }
 
+/* Estilos visuales para section title */
 .section-title {
   font-size: 1.05rem;
   font-weight: 700;
@@ -214,6 +229,7 @@
   align-items: center;
 }
 
+/* Estilos visuales para section subtitle */
 .section-subtitle {
   font-size: 0.95rem;
   font-weight: 700;
@@ -221,6 +237,7 @@
   margin: 0;
 }
 
+/* Estilos visuales para section hint */
 .section-hint {
   font-size: 0.84rem;
   color: var(--sk-text-muted);
@@ -228,6 +245,7 @@
 }
 
 .current-badge,
+/* Estilos visuales para scale badge */
 .scale-badge {
   background-color: var(--sk-pill-bg);
   border: 1px solid var(--sk-pill-border);
@@ -245,6 +263,7 @@
   gap: 0.65rem;
 }
 
+/* Estilos visuales para theme btn */
 .theme-btn {
   background-color: var(--sk-bg-card);
   border: 1.5px solid var(--sk-border);
@@ -257,22 +276,26 @@
   box-sizing: border-box;
 }
 
+/* Estilos visuales para theme btn hover */
 .theme-btn:hover {
   background-color: var(--sk-bg-surface-hover);
   border-color: var(--sk-border-light);
 }
 
+/* Estilos visuales para theme btn active */
 .theme-btn.active {
   background-color: var(--sk-bg-card-secondary);
   border-color: var(--sk-primary);
   border-width: 2px;
 }
 
+/* Estilos visuales para theme btn focus visible */
 .theme-btn:focus-visible {
   outline: var(--sk-focus-ring) !important;
   outline-offset: 2px;
 }
 
+/* Estilos visuales para theme btn header */
 .theme-btn-header {
   display: flex;
   align-items: center;
@@ -280,11 +303,13 @@
   margin-bottom: 0.25rem;
 }
 
+/* Estilos visuales para theme btn icon */
 .theme-btn-icon {
   font-size: 1.15rem;
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para theme btn label */
 .theme-btn-label {
   font-weight: 700;
   font-size: 0.95rem;
@@ -292,11 +317,13 @@
   flex: 1;
 }
 
+/* Estilos visuales para check indicator */
 .check-indicator {
   color: var(--sk-primary);
   font-size: 1.1rem;
 }
 
+/* Estilos visuales para theme btn desc */
 .theme-btn-desc {
   font-size: 0.82rem;
   color: var(--sk-text-secondary);
@@ -311,6 +338,7 @@
   gap: 0.35rem;
 }
 
+/* Estilos visuales para preset btn */
 .preset-btn {
   background-color: var(--sk-bg-card);
   border: 1.5px solid var(--sk-border);
@@ -325,18 +353,21 @@
   min-height: 40px;
 }
 
+/* Estilos visuales para preset btn hover */
 .preset-btn:hover {
   background-color: var(--sk-bg-surface-hover);
   color: var(--sk-text-primary);
   border-color: var(--sk-border-light);
 }
 
+/* Estilos visuales para preset btn active */
 .preset-btn.active {
   background-color: var(--sk-primary);
   border-color: var(--sk-primary);
   color: var(--sk-primary-contrast);
 }
 
+/* Estilos visuales para preset btn focus visible */
 .preset-btn:focus-visible {
   outline: var(--sk-focus-ring) !important;
   outline-offset: 2px;
@@ -354,18 +385,21 @@
   border-radius: var(--sk-radius-md);
 }
 
+/* Estilos visuales para toggle info */
 .toggle-info {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
+/* Estilos visuales para toggle label */
 .toggle-label {
   font-weight: 700;
   font-size: 0.92rem;
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para toggle desc */
 .toggle-desc {
   font-size: 0.8rem;
   color: var(--sk-text-secondary);
@@ -386,11 +420,13 @@
   padding: 0;
 }
 
+/* Estilos visuales para switch btn checked */
 .switch-btn.checked {
   background-color: var(--sk-primary);
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para switch thumb */
 .switch-thumb {
   display: block;
   width: 20px;
@@ -403,10 +439,12 @@
   transition: transform 0.2s ease;
 }
 
+/* Estilos visuales para switch btn checked switch thumb */
 .switch-btn.checked .switch-thumb {
   transform: translateX(22px);
 }
 
+/* Estilos visuales para switch btn focus visible */
 .switch-btn:focus-visible {
   outline: var(--sk-focus-ring) !important;
   outline-offset: 2px;
@@ -436,10 +474,12 @@
   min-height: 36px;
 }
 
+/* Estilos visuales para btn tts hover */
 .btn-tts:hover {
   background-color: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para btn tts focus visible */
 .btn-tts:focus-visible {
   outline: var(--sk-focus-ring) !important;
   outline-offset: 2px;
@@ -452,6 +492,7 @@
   gap: 0.5rem;
 }
 
+/* Estilos visuales para shortcut item */
 .shortcut-item {
   display: flex;
   align-items: flex-start;
@@ -462,6 +503,7 @@
   border-radius: var(--sk-radius-sm);
 }
 
+/* Estilos visuales para badge kbd */
 .badge-kbd {
   background-color: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border-light);
@@ -480,6 +522,7 @@
   justify-content: flex-end;
 }
 
+/* Estilos visuales para btn reset all */
 .btn-reset-all {
   background: transparent;
   border: 1px solid var(--sk-border);
@@ -495,12 +538,14 @@
   min-height: 40px;
 }
 
+/* Estilos visuales para btn reset all hover */
 .btn-reset-all:hover {
   background-color: var(--sk-bg-surface-hover);
   color: var(--sk-text-primary);
   border-color: var(--sk-border-light);
 }
 
+/* Estilos visuales para btn reset all focus visible */
 .btn-reset-all:focus-visible {
   outline: var(--sk-focus-ring) !important;
   outline-offset: 2px;
@@ -508,19 +553,23 @@
 
 /* Responsive */
 @media (max-width: 576px) {
+  /* Ajuste responsivo para a11y drawer */
   .a11y-drawer {
     max-width: 100%;
   }
 
+  /* Ajuste responsivo para a11y widget container */
   .a11y-widget-container {
     bottom: 16px;
     right: 16px;
   }
 
+  /* Ajuste responsivo para a11y tabs */
   .a11y-tabs {
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* Ajuste responsivo para font preset buttons */
   .font-preset-buttons {
     grid-template-columns: repeat(3, 1fr);
   }

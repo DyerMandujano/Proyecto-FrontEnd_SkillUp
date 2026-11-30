@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/curso/actualizar-curso/actualizar-curso.component.ts
+ * Implementa la lógica y tipado del módulo actualizar curso component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -6,6 +11,10 @@ import { Curso } from '../../../models/curso.model';
 import { CursoService } from '../../../services/curso.service';
 import { DocenteHeaderComponent } from '../../docente-header/docente-header.component';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Actualizar Curso Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-actualizar-curso',
   standalone: true,
@@ -38,12 +47,18 @@ export class ActualizarCursoComponent implements OnInit {
     { id: 5, nombre: 'Soldadura' }
   ];
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private route: ActivatedRoute,
     private router: Router,
     private cursoService: CursoService
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.idCurso = Number(this.route.snapshot.paramMap.get('id'));
     this.cursoService.obtenerCursoPorId(this.idCurso).subscribe({
@@ -56,10 +71,17 @@ export class ActualizarCursoComponent implements OnInit {
     });
   }
 
+  /**
+   * Ingresar docente.
+   * @param idDocente parámetro de entrada (id docente).
+   */
   ingresarDocente(idDocente: number): void {
     this.router.navigate(['/docente', idDocente]);
   }
 
+  /**
+   * Actualiza curso.
+   */
   actualizarCurso(): void {
     this.cursoService.actualizarCurso(this.idCurso, this.curso).subscribe({
       next: (mensaje) => {
@@ -72,22 +94,41 @@ export class ActualizarCursoComponent implements OnInit {
     });
   }
 
+  /**
+   * Cancela.
+   */
   cancelar(): void {
     const idDocente = this.curso.idDocente || localStorage.getItem('idDocente') || 1;
     this.router.navigate(['/docente', idDocente]);
   }
 
+  /** Estado interno o propiedad para subiendo imagen1. */
   subiendoImagen1: boolean = false;
+  /** Estado interno o propiedad para subiendo imagen2. */
   subiendoImagen2: boolean = false;
 
+  /**
+   * Obtiene url imagen.
+   * @param imagen parámetro de entrada (imagen).
+   * @returns resultado de tipo {@code string}.
+   */
   obtenerUrlImagen(imagen: string | null | undefined): string {
     return this.cursoService.obtenerUrlImagen(imagen);
   }
 
+  /**
+   * Manejar error imagen.
+   * @param event parámetro de entrada (event).
+   */
   manejarErrorImagen(event: Event): void {
     this.cursoService.manejarErrorImagen(event);
   }
 
+  /**
+   * Maneja el evento file selected.
+   * @param event parámetro de entrada (event).
+   * @param tipo parámetro de entrada (tipo).
+   */
   onFileSelected(event: any, tipo: number): void {
     const file: File = event.target.files[0];
     if (!file) return;

@@ -25,6 +25,7 @@
   padding: 0 1rem;
 }
 
+/* Estilos visuales para header container */
 .header-container {
   max-width: 1240px;
   margin: 0 auto;
@@ -35,6 +36,7 @@
   gap: 1.5rem;
 }
 
+/* Estilos visuales para header left */
 .header-left {
   display: flex;
   align-items: center;
@@ -50,6 +52,7 @@
   flex-shrink: 0;
 }
 
+/* Estilos visuales para brand text */
 .brand-text {
   font-size: 1.35rem;
   font-weight: 800;
@@ -57,6 +60,7 @@
   letter-spacing: -0.03em;
 }
 
+/* Estilos visuales para brand accent */
 .brand-accent {
   color: var(--sk-accent);
 }
@@ -71,6 +75,7 @@
   white-space: nowrap;
 }
 
+/* Estilos visuales para nav link item hover */
 .nav-link-item:hover {
   color: var(--sk-text-primary);
 }
@@ -82,6 +87,7 @@
   max-width: 340px;
 }
 
+/* Estilos visuales para search input */
 .search-input {
   width: 100%;
   background-color: var(--sk-bg-card) !important;
@@ -93,15 +99,18 @@
   transition: border-color 0.15s ease;
 }
 
+/* Estilos visuales para search input placeholder */
 .search-input::placeholder {
   color: var(--sk-text-dim) !important;
 }
 
+/* Estilos visuales para search input focus */
 .search-input:focus {
   border-color: var(--sk-primary) !important;
   outline: none !important;
 }
 
+/* Estilos visuales para search btn */
 .search-btn {
   position: absolute;
   right: 8px;
@@ -115,10 +124,12 @@
   padding: 4px;
 }
 
+/* Estilos visuales para search btn hover */
 .search-btn:hover {
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para nav links */
 .nav-links {
   display: flex;
   align-items: center;
@@ -133,6 +144,7 @@
   flex-shrink: 0;
 }
 
+/* Estilos visuales para btn login */
 .btn-login {
   color: var(--sk-text-secondary);
   font-size: 0.92rem;
@@ -143,11 +155,13 @@
   transition: all 0.15s ease;
 }
 
+/* Estilos visuales para btn login hover */
 .btn-login:hover {
   color: var(--sk-text-primary);
   background-color: var(--sk-bg-card-secondary);
 }
 
+/* Estilos visuales para btn register */
 .btn-register {
   background-color: var(--sk-primary);
   color: var(--sk-primary-contrast);
@@ -160,6 +174,7 @@
   white-space: nowrap;
 }
 
+/* Estilos visuales para btn register hover */
 .btn-register:hover {
   background-color: var(--sk-primary-hover);
   color: var(--sk-text-primary);
@@ -176,6 +191,7 @@
   cursor: pointer;
 }
 
+/* Estilos visuales para mobile menu */
 .mobile-menu {
   background-color: var(--sk-bg-card);
   border-top: 1px solid var(--sk-border);
@@ -185,11 +201,13 @@
   gap: 0.75rem;
 }
 
+/* Estilos visuales para search wrapper mobile */
 .search-wrapper-mobile {
   position: relative;
   width: 100%;
 }
 
+/* Estilos visuales para mobile nav link */
 .mobile-nav-link {
   color: var(--sk-text-secondary);
   text-decoration: none;
@@ -199,6 +217,7 @@
   border-radius: 6px;
 }
 
+/* Estilos visuales para mobile nav link hover */
 .mobile-nav-link:hover {
   background-color: var(--sk-bg-surface-hover);
   color: var(--sk-text-primary);
@@ -211,6 +230,7 @@
   padding: 2.5rem 1rem 3.5rem;
 }
 
+/* Estilos visuales para hero card */
 .hero-card {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -227,6 +247,7 @@
   margin-bottom: 2rem;
 }
 
+/* Estilos visuales para hero badge */
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -241,6 +262,7 @@
   letter-spacing: 0.02em;
 }
 
+/* Estilos visuales para badge dot */
 .badge-dot {
   width: 6px;
   height: 6px;
@@ -258,6 +280,7 @@
   letter-spacing: -0.03em;
 }
 
+/* Estilos visuales para hero title accent */
 .hero-title-accent {
   color: var(--sk-accent);
 }
@@ -281,6 +304,7 @@
   margin-bottom: 4rem;
 }
 
+/* Estilos visuales para btn hero primary */
 .btn-hero-primary {
   background-color: var(--sk-primary);
   color: var(--sk-primary-contrast);
@@ -294,11 +318,13 @@
   align-items: center;
 }
 
+/* Estilos visuales para btn hero primary hover */
 .btn-hero-primary:hover {
   background-color: var(--sk-primary-hover);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para btn hero secondary */
 .btn-hero-secondary {
   background-color: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border-light);
@@ -311,6 +337,7 @@
   transition: all 0.15s ease;
 }
 
+/* Estilos visuales para btn hero secondary hover */
 .btn-hero-secondary:hover {
   background-color: var(--sk-bg-surface-hover);
   border-color: var(--sk-text-dim);
@@ -328,6 +355,7 @@
   flex-wrap: wrap;
 }
 
+/* Estilos visuales para stat item */
 .stat-item {
   display: flex;
   flex-direction: column;
@@ -335,6 +363,7 @@
   gap: 0.25rem;
 }
 
+/* Estilos visuales para stat number */
 .stat-number {
   font-size: 1.85rem;
   font-weight: 800;
@@ -342,6 +371,7 @@
   letter-spacing: -0.02em;
 }
 
+/* Estilos visuales para stat label */
 .stat-label {
   font-size: 0.72rem;
   font-weight: 700;
@@ -349,6 +379,7 @@
   letter-spacing: 0.08em;
 }
 
+/* Estilos visuales para stat divider */
 .stat-divider {
   width: 1px;
   height: 38px;
@@ -362,6 +393,7 @@
   padding: 3rem 1rem 5rem;
 }
 
+/* Estilos visuales para section header */
 .section-header {
   display: flex;
   align-items: flex-end;
@@ -371,6 +403,7 @@
   gap: 1rem;
 }
 
+/* Estilos visuales para section title */
 .section-title {
   font-size: 1.85rem;
   font-weight: 800;
@@ -379,12 +412,14 @@
   margin-bottom: 0.35rem;
 }
 
+/* Estilos visuales para section subtitle */
 .section-subtitle {
   color: var(--sk-text-muted);
   font-size: 0.98rem;
   margin-bottom: 0;
 }
 
+/* Estilos visuales para link ver todos */
 .link-ver-todos {
   color: var(--sk-accent);
   font-size: 0.95rem;
@@ -395,6 +430,7 @@
   transition: color 0.15s ease;
 }
 
+/* Estilos visuales para link ver todos hover */
 .link-ver-todos:hover {
   color: var(--sk-accent-cyan);
 }
@@ -406,6 +442,7 @@
   gap: 1.5rem;
 }
 
+/* Estilos visuales para curso card */
 .curso-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -416,10 +453,12 @@
   transition: border-color 0.2s ease;
 }
 
+/* Estilos visuales para curso card hover */
 .curso-card:hover {
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para curso cover */
 .curso-cover {
   position: relative;
   width: 100%;
@@ -428,6 +467,7 @@
   overflow: hidden;
 }
 
+/* Estilos visuales para curso cover img */
 .curso-cover img {
   width: 100%;
   height: 100%;
@@ -435,10 +475,12 @@
   transition: transform 0.3s ease;
 }
 
+/* Estilos visuales para curso card hover curso cover img */
 .curso-card:hover .curso-cover img {
   transform: scale(1.03);
 }
 
+/* Estilos visuales para curso categoria badge */
 .curso-categoria-badge {
   position: absolute;
   top: 10px;
@@ -453,6 +495,7 @@
   backdrop-filter: blur(4px);
 }
 
+/* Estilos visuales para curso info */
 .curso-info {
   padding: 1.25rem;
   display: flex;
@@ -460,6 +503,7 @@
   flex: 1;
 }
 
+/* Estilos visuales para curso meta */
 .curso-meta {
   display: flex;
   align-items: center;
@@ -467,6 +511,7 @@
   margin-bottom: 0.65rem;
 }
 
+/* Estilos visuales para meta tag */
 .meta-tag {
   font-size: 0.78rem;
   color: var(--sk-text-muted);
@@ -474,6 +519,7 @@
   align-items: center;
 }
 
+/* Estilos visuales para curso titulo */
 .curso-titulo {
   font-size: 1.05rem;
   font-weight: 700;
@@ -482,6 +528,7 @@
   margin-bottom: 0.5rem;
 }
 
+/* Estilos visuales para curso desc */
 .curso-desc {
   font-size: 0.86rem;
   color: var(--sk-text-muted);
@@ -494,6 +541,7 @@
   flex: 1;
 }
 
+/* Estilos visuales para curso footer */
 .curso-footer {
   display: flex;
   align-items: center;
@@ -502,23 +550,27 @@
   border-top: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para curso rating */
 .curso-rating {
   display: flex;
   align-items: center;
   font-size: 0.85rem;
 }
 
+/* Estilos visuales para rating val */
 .rating-val {
   font-weight: 700;
   color: var(--sk-text-primary);
   margin-right: 3px;
 }
 
+/* Estilos visuales para rating count */
 .rating-count {
   color: var(--sk-text-dim);
   font-size: 0.78rem;
 }
 
+/* Estilos visuales para btn ver curso */
 .btn-ver-curso {
   background-color: var(--sk-primary-active);
   border: 1px solid var(--sk-primary-active);
@@ -531,6 +583,7 @@
   transition: all 0.15s ease;
 }
 
+/* Estilos visuales para btn ver curso hover */
 .btn-ver-curso:hover {
   background-color: var(--sk-primary);
   border-color: var(--sk-primary);
@@ -547,12 +600,14 @@
   border-bottom: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para features grid */
 .features-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
 }
 
+/* Estilos visuales para feature card */
 .feature-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -562,6 +617,7 @@
   flex-direction: column;
 }
 
+/* Estilos visuales para feature icon box */
 .feature-icon-box {
   width: 48px;
   height: 48px;
@@ -576,6 +632,7 @@
   margin-bottom: 1.25rem;
 }
 
+/* Estilos visuales para feature title */
 .feature-title {
   font-size: 1.2rem;
   font-weight: 700;
@@ -583,6 +640,7 @@
   margin-bottom: 0.65rem;
 }
 
+/* Estilos visuales para feature desc */
 .feature-desc {
   color: var(--sk-text-muted);
   font-size: 0.92rem;
@@ -599,6 +657,7 @@
   padding: 4rem 1rem 2rem;
 }
 
+/* Estilos visuales para footer top */
 .footer-top {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr 1fr;
@@ -606,16 +665,19 @@
   margin-bottom: 3rem;
 }
 
+/* Estilos visuales para footer brand col */
 .footer-brand-col {
   max-width: 340px;
 }
 
+/* Estilos visuales para footer tagline */
 .footer-tagline {
   color: var(--sk-text-muted);
   font-size: 0.88rem;
   line-height: 1.6;
 }
 
+/* Estilos visuales para footer col title */
 .footer-col-title {
   font-size: 0.92rem;
   font-weight: 700;
@@ -625,6 +687,7 @@
   margin-bottom: 1.25rem;
 }
 
+/* Estilos visuales para footer links list */
 .footer-links-list {
   list-style: none;
   padding: 0;
@@ -634,6 +697,7 @@
   gap: 0.65rem;
 }
 
+/* Estilos visuales para footer links list a */
 .footer-links-list a {
   color: var(--sk-text-muted);
   text-decoration: none;
@@ -641,10 +705,12 @@
   transition: color 0.15s ease;
 }
 
+/* Estilos visuales para footer links list a hover */
 .footer-links-list a:hover {
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para footer text item */
 .footer-text-item {
   color: var(--sk-text-muted);
   font-size: 0.88rem;
@@ -652,6 +718,7 @@
   user-select: none;
 }
 
+/* Estilos visuales para footer bottom */
 .footer-bottom {
   display: flex;
   align-items: center;
@@ -664,6 +731,7 @@
   gap: 1rem;
 }
 
+/* Estilos visuales para footer bottom links */
 .footer-bottom-links {
   display: flex;
   align-items: center;
@@ -674,21 +742,26 @@
    RESPONSIVE DESIGN (Tablets y Móviles)
    ========================================================================== */
 @media (max-width: 992px) {
+  /* Ajuste responsivo para hero card */
   .hero-card {
     padding: 3rem 1.5rem 2.5rem;
   }
 
+  /* Ajuste responsivo para footer top */
   .footer-top {
     grid-template-columns: 1fr 1fr;
   }
 }
 
+/* Reglas responsivas para condición de viewport (max-width: 768px) */
 @media (max-width: 768px) {
+  /* Ajuste responsivo para hero card */
   .hero-card {
     padding: 2.25rem 1.25rem 2rem;
     border-radius: 16px;
   }
 
+  /* Ajuste responsivo para hero actions */
   .hero-actions {
     flex-direction: column;
     width: 100%;
@@ -696,28 +769,34 @@
   }
 
   .btn-hero-primary,
+  /* Ajuste responsivo para btn hero secondary */
   .btn-hero-secondary {
     width: 100%;
     justify-content: center;
   }
 
+  /* Ajuste responsivo para hero stats row */
   .hero-stats-row {
     gap: 1.5rem;
   }
 
+  /* Ajuste responsivo para stat number */
   .stat-number {
     font-size: 1.5rem;
   }
 
+  /* Ajuste responsivo para stat label */
   .stat-label {
     font-size: 0.68rem;
   }
 
+  /* Ajuste responsivo para footer top */
   .footer-top {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
 
+  /* Ajuste responsivo para footer bottom */
   .footer-bottom {
     flex-direction: column;
     align-items: flex-start;

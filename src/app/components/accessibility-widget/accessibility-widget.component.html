@@ -43,8 +43,12 @@
   >
     <!-- Encabezado del Panel -->
     <header class="a11y-header">
+
+      <!-- Contenedor visual: a11y title group -->
       <div class="a11y-title-group">
         <i class="bi bi-sliders2-vertical me-2 text-primary-accent" aria-hidden="true"></i>
+
+        <!-- Encabezado jerárquico (H2) de la sección -->
         <h2 id="a11y-panel-title" class="a11y-title">Preferencias de Accesibilidad</h2>
       </div>
       <button 
@@ -59,6 +63,7 @@
       </button>
     </header>
 
+    <!-- Contenedor visual: a11y body -->
     <div class="a11y-body">
       <!-- Pestañas de Navegación Rápida de Secciones -->
       <nav class="a11y-tabs" role="tablist" aria-label="Secciones de accesibilidad">
@@ -108,7 +113,10 @@
       <!-- SECCIÓN 1: VISIÓN                                                    -->
       <!-- ==================================================================== -->
       <section *ngIf="activeTab === 'vision'" class="a11y-tab-content" aria-labelledby="sec-vision-title">
+
+        <!-- Contenedor visual: section heading -->
         <div class="section-heading">
+          <!-- Encabezado jerárquico (H3) de la sección -->
           <h3 id="sec-vision-title" class="section-title">
             <i class="bi bi-palette-fill me-2 text-primary-accent" aria-hidden="true"></i>Sección 1: Visión
           </h3>
@@ -132,6 +140,8 @@
             (click)="selectTheme(t.id)"
             (keydown)="onThemeKeydown($event, i)"
           >
+
+            <!-- Contenedor visual: theme btn header -->
             <div class="theme-btn-header">
               <i class="bi {{ t.icon }} theme-btn-icon" aria-hidden="true"></i>
               <span class="theme-btn-label">{{ t.label }}</span>
@@ -143,7 +153,10 @@
 
         <!-- Escalador tipográfico hasta 200% -->
         <div class="mt-4">
+
+          <!-- Contenedor visual: section heading -->
           <div class="section-heading">
+            <!-- Encabezado jerárquico (H4) de la sección -->
             <h4 class="section-subtitle">
               <i class="bi bi-fonts me-2" aria-hidden="true"></i>Tamaño de texto (100% a 200%)
             </h4>
@@ -151,6 +164,7 @@
           </div>
           <p class="section-hint">Escalado adaptable con diseño Reflow (WCAG 1.4.10) sin scroll horizontal:</p>
 
+          <!-- Contenedor visual: font preset buttons -->
           <div class="font-preset-buttons" role="radiogroup" aria-label="Nivel de escala tipográfica">
             <button 
               *ngFor="let fs of fontScales"
@@ -169,6 +183,8 @@
 
         <!-- Switch: Subrayado permanente de enlaces -->
         <div class="toggle-row mt-4">
+
+          <!-- Contenedor visual: toggle info -->
           <div class="toggle-info">
             <span class="toggle-label">Subrayar siempre los enlaces</span>
             <span class="toggle-desc">Evidencia visual permanente para hipervínculos sin depender del color</span>
@@ -191,7 +207,10 @@
       <!-- SECCIÓN 2: AUDICIÓN                                                  -->
       <!-- ==================================================================== -->
       <section *ngIf="activeTab === 'audicion'" class="a11y-tab-content" aria-labelledby="sec-audicion-title">
+
+        <!-- Contenedor visual: section heading -->
         <div class="section-heading">
+          <!-- Encabezado jerárquico (H3) de la sección -->
           <h3 id="sec-audicion-title" class="section-title">
             <i class="bi bi-ear-fill me-2 text-primary-accent" aria-hidden="true"></i>Sección 2: Audición
           </h3>
@@ -202,6 +221,8 @@
 
         <!-- Switch: Subtítulos CC -->
         <div class="toggle-row">
+
+          <!-- Contenedor visual: toggle info -->
           <div class="toggle-info">
             <span class="toggle-label">Subtítulos activados por defecto</span>
             <span class="toggle-desc">Inicia automáticamente subtítulos CC sincronizados en los videos de clase</span>
@@ -221,6 +242,8 @@
 
         <!-- Switch: Transcripción textual -->
         <div class="toggle-row mt-3">
+
+          <!-- Contenedor visual: toggle info -->
           <div class="toggle-info">
             <span class="toggle-label">Transcripción visible por defecto</span>
             <span class="toggle-desc">Muestra el texto completo sincronizado con opción de descarga (.txt)</span>
@@ -240,6 +263,8 @@
 
         <!-- Alertas visuales -->
         <div class="info-card mt-3">
+
+          <!-- Contenedor visual: d flex -->
           <div class="d-flex align-items-center gap-2 mb-1">
             <i class="bi bi-bell-fill text-primary-accent" aria-hidden="true"></i>
             <strong class="text-primary-accent">Alertas visuales flotantes (Toast)</strong>
@@ -254,7 +279,10 @@
       <!-- SECCIÓN 3: LECTURA Y CONCENTRACIÓN                                   -->
       <!-- ==================================================================== -->
       <section *ngIf="activeTab === 'lectura'" class="a11y-tab-content" aria-labelledby="sec-lectura-title">
+
+        <!-- Contenedor visual: section heading -->
         <div class="section-heading">
+          <!-- Encabezado jerárquico (H3) de la sección -->
           <h3 id="sec-lectura-title" class="section-title">
             <i class="bi bi-book-half me-2 text-primary-accent" aria-hidden="true"></i>Sección 3: Lectura y Concentración
           </h3>
@@ -265,6 +293,8 @@
 
         <!-- Switch: Tipografía Lexend -->
         <div class="toggle-row">
+
+          <!-- Contenedor visual: toggle info -->
           <div class="toggle-info">
             <span class="toggle-label">Tipografía accesible (Lexend)</span>
             <span class="toggle-desc">Tipografía con espaciado optimizado para facilitar la fluidez y reducir la dislexia</span>
@@ -284,6 +314,8 @@
 
         <!-- Switch: Modo Concentración -->
         <div class="toggle-row mt-3">
+
+          <!-- Contenedor visual: toggle info -->
           <div class="toggle-info">
             <span class="toggle-label">Modo Concentración</span>
             <span class="toggle-desc">Oculta paneles laterales y elementos secundarios para focalizar el contenido</span>
@@ -303,6 +335,8 @@
 
         <!-- Switch: Reducción de animaciones -->
         <div class="toggle-row mt-3">
+
+          <!-- Contenedor visual: toggle info -->
           <div class="toggle-info">
             <span class="toggle-label">Reducir movimiento y animaciones</span>
             <span class="toggle-desc">Silencia transiciones (prefers-reduced-motion) para evitar mareos o fatiga</span>
@@ -322,6 +356,8 @@
 
         <!-- Lector de Texto a Voz -->
         <div class="info-card mt-3">
+
+          <!-- Contenedor visual: d flex -->
           <div class="d-flex align-items-center justify-content-between mb-2">
             <strong><i class="bi bi-volume-up-fill me-2 text-primary-accent" aria-hidden="true"></i>Lectura en voz alta (Text-to-Speech)</strong>
             <button 
@@ -344,7 +380,10 @@
       <!-- SECCIÓN 4: TECLADO Y MOVILIDAD                                       -->
       <!-- ==================================================================== -->
       <section *ngIf="activeTab === 'teclado'" class="a11y-tab-content" aria-labelledby="sec-teclado-title">
+
+        <!-- Contenedor visual: section heading -->
         <div class="section-heading">
+          <!-- Encabezado jerárquico (H3) de la sección -->
           <h3 id="sec-teclado-title" class="section-title">
             <i class="bi bi-keyboard-fill me-2 text-primary-accent" aria-hidden="true"></i>Sección 4: Teclado y Movilidad
           </h3>
@@ -353,7 +392,10 @@
 
         <p class="section-hint">Navegación asistida para personas con movilidad reducida:</p>
 
+        <!-- Contenedor visual: shortcut list -->
         <div class="shortcut-list">
+
+          <!-- Contenedor visual: shortcut item -->
           <div class="shortcut-item">
             <span class="badge-kbd">Alt + A</span>
             <div>
@@ -362,6 +404,7 @@
             </div>
           </div>
 
+          <!-- Contenedor visual: shortcut item -->
           <div class="shortcut-item mt-2">
             <span class="badge-kbd">Alt + L</span>
             <div>
@@ -370,6 +413,7 @@
             </div>
           </div>
 
+          <!-- Contenedor visual: shortcut item -->
           <div class="shortcut-item mt-2">
             <span class="badge-kbd">Tab / Shift + Tab</span>
             <div>
@@ -378,6 +422,7 @@
             </div>
           </div>
 
+          <!-- Contenedor visual: shortcut item -->
           <div class="shortcut-item mt-2">
             <span class="badge-kbd">Escape</span>
             <div>
@@ -387,6 +432,7 @@
           </div>
         </div>
 
+        <!-- Contenedor visual: info card -->
         <div class="info-card mt-3">
           <strong><i class="bi bi-bullseye me-2 text-primary-accent" aria-hidden="true"></i>Áreas de interacción mínimas</strong>
           <p class="mb-0 text-secondary small mt-1">

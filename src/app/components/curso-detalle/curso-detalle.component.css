@@ -12,28 +12,34 @@
   min-height: 100vh;
 }
 
+/* Estilos visuales para aula wrapper */
 .aula-wrapper {
   background-color: var(--sk-bg-body);
   color: var(--sk-text-primary);
   min-height: 100vh;
 }
 
+/* Estilos visuales para border dark subtle */
 .border-dark-subtle {
   border-color: var(--sk-border) !important;
 }
 
+/* Estilos visuales para text primary accent */
 .text-primary-accent {
   color: var(--sk-accent) !important;
 }
 
+/* Estilos visuales para tracking wider */
 .tracking-wider {
   letter-spacing: 0.05em;
 }
 
+/* Estilos visuales para cursor pointer */
 .cursor-pointer {
   cursor: pointer;
 }
 
+/* Estilos visuales para brand logo small */
 .brand-logo-small {
   width: 38px;
   height: 38px;
@@ -66,19 +72,23 @@
   padding-right: 4px;
 }
 
+/* Estilos visuales para syllabus scroll box webkit scrollbar */
 .syllabus-scroll-box::-webkit-scrollbar {
   width: 5px;
 }
 
+/* Estilos visuales para syllabus scroll box webkit scrollbar track */
 .syllabus-scroll-box::-webkit-scrollbar-track {
   background: var(--sk-bg-body);
 }
 
+/* Estilos visuales para syllabus scroll box webkit scrollbar thumb */
 .syllabus-scroll-box::-webkit-scrollbar-thumb {
   background: var(--sk-border);
   border-radius: 3px;
 }
 
+/* Estilos visuales para module group */
 .module-group {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -87,6 +97,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para module group header */
 .module-group-header {
   cursor: pointer;
   background-color: #0e1729;
@@ -94,35 +105,42 @@
   transition: background-color 0.15s ease;
 }
 
+/* Estilos visuales para module group header hover */
 .module-group-header:hover {
   background-color: #131e35;
 }
 
+/* Estilos visuales para lesson accordion list */
 .lesson-accordion-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* Estilos visuales para lesson accordion item */
 .lesson-accordion-item {
   border-top: 1px solid var(--sk-border);
   transition: background-color 0.15s ease;
   box-shadow: none !important;
 }
 
+/* Estilos visuales para lesson accordion item first child */
 .lesson-accordion-item:first-child {
   border-top: none;
 }
 
+/* Estilos visuales para lesson accordion item hover */
 .lesson-accordion-item:hover {
   background-color: #101a2f;
 }
 
+/* Estilos visuales para lesson accordion item lesson active */
 .lesson-accordion-item.lesson-active {
   background-color: var(--sk-pill-bg);
   border-left: 3px solid var(--sk-primary);
 }
 
+/* Estilos visuales para btn resources pill */
 .btn-resources-pill {
   font-size: 0.75rem;
   padding: 3px 8px;
@@ -135,17 +153,20 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn resources pill hover */
 .btn-resources-pill:hover {
   background-color: var(--sk-primary);
   color: #ffffff;
 }
 
+/* Estilos visuales para resource doc link */
 .resource-doc-link {
   color: var(--sk-text-secondary);
   font-size: 0.8rem;
   transition: color 0.15s ease;
 }
 
+/* Estilos visuales para resource doc link hover */
 .resource-doc-link:hover {
   color: var(--sk-accent);
 }
@@ -156,16 +177,19 @@
   border-bottom: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para player footer */
 .player-footer {
   background-color: var(--sk-bg-card);
   border-top: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para empty player state */
 .empty-player-state {
   min-height: 450px;
   background-color: var(--sk-bg-body);
 }
 
+/* Estilos visuales para bg dark subtle box */
 .bg-dark-subtle-box {
   background-color: var(--sk-bg-card);
   color: var(--sk-text-secondary);
@@ -177,6 +201,7 @@
   border-bottom: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para tab item btn */
 .tab-item-btn {
   background: transparent;
   border: none;
@@ -189,10 +214,12 @@
   transition: all 0.15s ease;
 }
 
+/* Estilos visuales para tab item btn hover */
 .tab-item-btn:hover {
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para tab item btn active */
 .tab-item-btn.active {
   color: var(--sk-accent);
   border-bottom: 2px solid var(--sk-primary);
@@ -208,20 +235,24 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para form control dark focus */
 .form-control-dark:focus {
   border-color: var(--sk-primary) !important;
   outline: none !important;
 }
 
+/* Estilos visuales para form control dark placeholder */
 .form-control-dark::placeholder {
   color: var(--sk-text-dim) !important;
 }
 
+/* Estilos visuales para empty panel */
 .empty-panel {
   background-color: var(--sk-bg-card);
   border: 1px dashed var(--sk-border);
 }
 
+/* Estilos visuales para forum item */
 .forum-item {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -249,26 +280,31 @@
   scrollbar-color: var(--primary-accent, #2563eb) transparent;
 }
 
+/* Estilos visuales para transcripcion linea */
 .transcripcion-linea {
   transition: background-color 0.2s ease, border-color 0.2s ease;
   border: 1px solid transparent;
   outline: none;
 }
 
+/* Estilos visuales para transcripcion linea hover */
 .transcripcion-linea:hover {
   background-color: var(--hover-bg, rgba(255, 255, 255, 0.05));
 }
 
+/* Estilos visuales para transcripcion linea focus visible */
 .transcripcion-linea:focus-visible {
   outline: 3px solid var(--primary-accent, #2563eb) !important;
   outline-offset: 2px;
 }
 
+/* Estilos visuales para transcripcion linea linea activa */
 .transcripcion-linea.linea-activa {
   background-color: var(--active-bg, rgba(37, 99, 235, 0.15)) !important;
   border-left: 4px solid var(--primary-accent, #2563eb) !important;
 }
 
+/* Estilos visuales para badge tiempo */
 .badge-tiempo {
   background: var(--input-bg, #1e293b);
   color: var(--text-secondary, #94a3b8);
@@ -279,12 +315,14 @@
   border-radius: 4px;
 }
 
+/* Estilos visuales para badge tiempo activo */
 .badge-tiempo-activo {
   background: var(--primary-accent, #2563eb) !important;
   color: #ffffff !important;
   border-color: var(--primary-accent, #2563eb) !important;
 }
 
+/* Estilos visuales para badge en vivo */
 .badge-en-vivo {
   font-size: 0.72rem;
   font-weight: 700;
@@ -298,6 +336,7 @@
   100% { opacity: 0.85; }
 }
 
+/* Estilos visuales para data reduced motion="reduce" badge en vivo */
 [data-reduced-motion="reduce"] .badge-en-vivo {
   animation: none !important;
 }
@@ -309,10 +348,12 @@
   border-left: 6px solid #ffd700 !important;
 }
 
+/* Estilos visuales para data theme="colorblind" transcripcion linea linea activa transcripcion texto */
 [data-theme="colorblind"] .transcripcion-linea.linea-activa .transcripcion-texto {
   color: #ffd700 !important;
 }
 
+/* Estilos visuales para data theme="colorblind" badge tiempo activo */
 [data-theme="colorblind"] .badge-tiempo-activo {
   background: #ffd700 !important;
   color: #000000 !important;
@@ -320,6 +361,7 @@
   font-weight: bold;
 }
 
+/* Estilos visuales para data theme="colorblind" badge en vivo */
 [data-theme="colorblind"] .badge-en-vivo {
   background-color: #00e5ff !important;
   color: #000000 !important;
@@ -350,6 +392,7 @@
   line-height: 1.4;
 }
 
+/* Estilos visuales para data theme="colorblind" subtitulo overlay flotante */
 [data-theme="colorblind"] .subtitulo-overlay-flotante {
   background: #000000 !important;
   color: #ffd700 !important;

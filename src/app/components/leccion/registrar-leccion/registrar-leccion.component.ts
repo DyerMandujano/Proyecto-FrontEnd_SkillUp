@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/leccion/registrar-leccion/registrar-leccion.component.ts
+ * Implementa la lógica y tipado del módulo registrar leccion component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit } from '@angular/core';
 import { Leccion } from '../../../models/leccion.model';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -7,6 +12,10 @@ import { FormsModule } from '@angular/forms';
 import { DocenteHeaderComponent } from '../../docente-header/docente-header.component';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Registrar Leccion Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-registrar-leccion',
   standalone: true,
@@ -17,6 +26,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 export class RegistrarLeccionComponent implements OnInit {
 
   idSeccion!: number;
+  /** Estado interno o propiedad para video url segura. */
   videoUrlSegura: SafeResourceUrl | null = null;
 
   nuevaLeccion: Leccion = {
@@ -30,6 +40,9 @@ export class RegistrarLeccionComponent implements OnInit {
     materiales: []
   }
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private route: ActivatedRoute,
     private leccionService: LeccionService,
@@ -38,19 +51,34 @@ export class RegistrarLeccionComponent implements OnInit {
     private location: Location 
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.idSeccion = Number(this.route.snapshot.paramMap.get('id'));
     this.nuevaLeccion.idSeccion = this.idSeccion;
   }
 
+  /**
+   * Agregar material.
+   */
   agregarMaterial() {
     this.nuevaLeccion.materiales.push({ urlMaterial: '', nombreArchivo: '' });
   }
 
+  /**
+   * Quitar material.
+   * @param index parámetro de entrada (index).
+   */
   quitarMaterial(index: number) {
     this.nuevaLeccion.materiales.splice(index, 1);
   }
 
+  /**
+   * Maneja el evento file selected.
+   * @param event parámetro de entrada (event).
+   * @param index parámetro de entrada (index).
+   */
   onFileSelected(event: any, index: number) {
     const file: File = event.target.files[0];
     if (file) {
@@ -62,6 +90,9 @@ export class RegistrarLeccionComponent implements OnInit {
     }
   }
 
+  /**
+   * Registra seccion.
+   */
   registrarSeccion() {
     this.leccionService.insertarLeccion(this.nuevaLeccion, this.archivoSubtitulos).subscribe({
       next: (mensaje) => {
@@ -75,10 +106,16 @@ export class RegistrarLeccionComponent implements OnInit {
     });
   }
 
+  /**
+   * Cancela.
+   */
   cancelar() {
     this.location.back();
   }
 
+  /**
+   * Actualiza vista previa video.
+   */
   actualizarVistaPreviaVideo() {
     if (!this.nuevaLeccion.urlVideo) {
       this.videoUrlSegura = null;
@@ -95,14 +132,24 @@ export class RegistrarLeccionComponent implements OnInit {
     }
   }
 
+  /**
+   * Extraer video id.
+   * @param url parámetro de entrada (url).
+   * @returns resultado de tipo {@code string | null}.
+   */
   extraerVideoId(url: string): string | null {
     const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|\&v=)([^#\&\?]*).*/;
     const match = url.match(regExp);
     return (match && match[2].length === 11) ? match[2] : null;
   }
 
+  /** Estado interno o propiedad para archivo subtitulos. */
   archivoSubtitulos?: File;
 
+  /**
+   * Maneja el evento subtitulos selected.
+   * @param event parámetro de entrada (event).
+   */
   onSubtitulosSelected(event: any) {
     const file: File = event.target.files[0];
     if (file) {
@@ -118,6 +165,9 @@ export class RegistrarLeccionComponent implements OnInit {
     }
   }
 
+  /**
+   * Autogenerar marcas de tiempo.
+   */
   autogenerarMarcasDeTiempo() {
     const titulo = this.nuevaLeccion.nombreLeccion || 'Lección';
     const duracion = this.nuevaLeccion.duracion && this.nuevaLeccion.duracion > 0 ? this.nuevaLeccion.duracion : 8;

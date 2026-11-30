@@ -1,34 +1,65 @@
+<!-- Componente hijo incrustado: docente header -->
 <app-docente-header></app-docente-header>
 
+<!-- Contenedor visual: container fluid -->
 <div class="container-fluid py-4 min-vh-100 csp-s3">
+
+  <!-- Contenedor visual: row -->
   <div class="row">
+    <!-- Barra de navegación -->
     <nav class="col-md-3 col-lg-2 sidebar d-md-block p-3">
       <h5 class="fw-bold mb-4 text-white">Panel Docente</h5>
+
+      <!-- Contenedor visual: nav -->
       <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+        <!-- Botón de control: nav link -->
         <button class="nav-link active" id="v-pills-cursos-tab" data-bs-toggle="pill" data-bs-target="#v-pills-cursos" type="button" role="tab">Cursos Dictados</button>
+        <!-- Botón de control: nav link -->
         <button class="nav-link" id="v-pills-comunicacion-tab" data-bs-toggle="pill" data-bs-target="#v-pills-comunicacion" type="button" role="tab">Comunicación</button>
+        <!-- Botón de control: nav link -->
         <button class="nav-link" id="v-pills-rendimiento-tab" data-bs-toggle="pill" data-bs-target="#v-pills-rendimiento" type="button" role="tab">Rendimiento</button>
       </div>
     </nav>
 
+    <!-- Contenido principal de la vista -->
     <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-2">
+
+      <!-- Contenedor visual: tab content -->
       <div class="tab-content" id="v-pills-tabContent">
+
+        <!-- Contenedor visual: tab pane -->
         <div class="tab-pane fade show active" id="v-pills-cursos" role="tabpanel" aria-labelledby="v-pills-cursos-tab">
+
+          <!-- Contenedor visual: card -->
           <div class="card dark-card">
+
+            <!-- Contenedor visual: card header -->
             <div class="card-header border-bottom border-dark-subtle p-3 text-center">
+              <!-- Encabezado jerárquico (H3) de la sección -->
               <h3 class="mb-0 text-white fw-bold">Crear Nuevo Curso</h3>
             </div>
+
+            <!-- Contenedor visual: card body -->
             <div class="card-body p-4">
+
+              <!-- Contenedor visual: d flex -->
               <div class="d-flex justify-content-center mb-4">
                 <img src="img/curso/curso.png" width="160" height="160" class="img-fluid rounded border border-dark-subtle" alt="Imagen del curso">
               </div>
+              <!-- Formulario interactivo de captura de datos -->
               <form class="row g-3" (ngSubmit)="registrarCurso()" #formCurso="ngForm">
+
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                   <label class="form-label text-secondary small fw-semibold">Nombre del Curso</label>
+                  <!-- Control de entrada de formulario (nombreCurso) -->
                   <input type="text" class="form-control form-control-dark" name="nombreCurso" [(ngModel)]="nuevoCurso.nombreCurso" placeholder="Ej: Electricidad Básica" required>
                 </div>
+
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                   <label class="form-label text-secondary small fw-semibold">Nivel</label>
+                  <!-- Control de entrada de formulario (nivel) -->
                   <select class="form-select form-control-dark" name="nivel" [(ngModel)]="nuevoCurso.nivel" required>
                     <option value="">Seleccionar nivel...</option>
                     <option>Básico</option>
@@ -36,44 +67,74 @@
                     <option>Avanzado</option>
                   </select>
                 </div>
+
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                   <label class="form-label text-secondary small fw-semibold">Categoría</label>
+                  <!-- Control de entrada de formulario (idCategoria) -->
                   <select class="form-select form-control-dark" name="idCategoria" [(ngModel)]="nuevoCurso.idCategoria" required>
                     <option *ngFor="let categoria of categorias" [value]="categoria.id">{{ categoria.nombre }}</option>
                   </select>
                 </div>
+
+                <!-- Contenedor visual: col md 6 -->
                 <div class="col-md-6">
                   <label class="form-label text-secondary small fw-semibold">Duración (minutos)</label>
+                  <!-- Control de entrada de formulario (duracionMin) -->
                   <input type="number" class="form-control form-control-dark" name="duracionMin" [(ngModel)]="nuevoCurso.duracionMin" placeholder="Ej: 120" required>
                 </div>
+
+                <!-- Contenedor visual: col md 12 -->
                 <div class="col-md-12">
                   <label class="form-label text-secondary small fw-semibold">Descripción</label>
+                  <!-- Control de entrada de formulario (descripcion) -->
                   <textarea class="form-control form-control-dark" name="descripcion" [(ngModel)]="nuevoCurso.descripcion" rows="3" placeholder="Describe los objetivos y temario del curso..." required></textarea>
                 </div>
+
+                <!-- Contenedor visual: col md 12 -->
                 <div class="col-md-12">
                   <label class="form-label text-secondary small fw-semibold">Resumen</label>
+                  <!-- Control de entrada de formulario (resumen) -->
                   <textarea class="form-control form-control-dark" name="resumen" [(ngModel)]="nuevoCurso.resumen" rows="2" placeholder="Breve resumen del curso..." required></textarea>
                 </div>
+
+                <!-- Contenedor visual: col md 12 -->
                 <div class="col-md-12">
                   <label class="form-label text-secondary small fw-semibold">Imágenes del Curso</label>
+
+                  <!-- Contenedor visual: d flex -->
                   <div class="d-flex gap-3 flex-wrap">
+
+                    <!-- Contenedor visual: flex fill -->
                     <div class="flex-fill csp-s6">
                       <label class="text-secondary small d-block mb-1">Imagen Principal</label>
+                      <!-- Control de entrada de formulario (input) -->
                       <input class="form-control form-control-dark" type="file" accept="image/*" (change)="onFileSelected($event, 1)" required>
+
+                      <!-- Contenedor visual: text primary -->
                       <div *ngIf="subiendoImagen1" class="text-primary small mt-1">
                         <span class="spinner-border spinner-border-sm me-1"></span>Subiendo imagen principal...
                       </div>
+
+                      <!-- Contenedor visual: d flex -->
                       <div *ngIf="nuevoCurso.imagenCurso1 && !subiendoImagen1" class="d-flex align-items-center gap-2 mt-1">
                         <img class="csp-s5" [src]="obtenerUrlImagen(nuevoCurso.imagenCurso1)" (error)="manejarErrorImagen($event)" alt="Vista previa 1">
                         <small class="text-secondary text-truncate">{{ nuevoCurso.imagenCurso1 }}</small>
                       </div>
                     </div>
+
+                    <!-- Contenedor visual: flex fill -->
                     <div class="flex-fill csp-s6">
                       <label class="text-secondary small d-block mb-1">Imagen Secundaria (Opcional)</label>
+                      <!-- Control de entrada de formulario (input) -->
                       <input class="form-control form-control-dark" type="file" accept="image/*" (change)="onFileSelected($event, 2)">
+
+                      <!-- Contenedor visual: text primary -->
                       <div *ngIf="subiendoImagen2" class="text-primary small mt-1">
                         <span class="spinner-border spinner-border-sm me-1"></span>Subiendo imagen secundaria...
                       </div>
+
+                      <!-- Contenedor visual: d flex -->
                       <div *ngIf="nuevoCurso.imagenCurso2 && !subiendoImagen2" class="d-flex align-items-center gap-2 mt-1">
                         <img class="csp-s5" [src]="obtenerUrlImagen(nuevoCurso.imagenCurso2)" (error)="manejarErrorImagen($event)" alt="Vista previa 2">
                         <small class="text-secondary text-truncate">{{ nuevoCurso.imagenCurso2 }}</small>
@@ -81,17 +142,25 @@
                     </div>
                   </div>
                 </div>
+
+                <!-- Contenedor visual: col 12 -->
                 <div class="col-12 d-flex justify-content-end gap-3 mt-4 pt-3 border-top border-dark-subtle">
+                  <!-- Acción interactiva: cancelar -->
                   <button type="button" class="btn btn-outline-secondary px-4 btn-sm" (click)="cancelar()">Cancelar</button>
+                  <!-- Botón de control: btn -->
                   <button type="submit" class="btn btn-primary px-4 btn-sm">Guardar Curso</button>
                 </div>
               </form>
             </div>
           </div>
         </div>
+
+        <!-- Contenedor visual: tab pane -->
         <div class="tab-pane fade" id="v-pills-comunicacion" role="tabpanel" aria-labelledby="v-pills-comunicacion-tab">
           <h5 class="text-white">Sección de Comunicación</h5>
         </div>
+
+        <!-- Contenedor visual: tab pane -->
         <div class="tab-pane fade" id="v-pills-rendimiento" role="tabpanel" aria-labelledby="v-pills-rendimiento-tab">
           <h5 class="text-white">Panel de Rendimiento</h5>
         </div>

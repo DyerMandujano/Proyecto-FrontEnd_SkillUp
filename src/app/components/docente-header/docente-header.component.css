@@ -6,16 +6,19 @@
   display: block;
 }
 
+/* Estilos visuales para docente subnav */
 .docente-subnav {
   background-color: var(--sk-bg-body);
   border-bottom: 1px solid var(--sk-border);
   box-shadow: none !important;
 }
 
+/* Estilos visuales para tracking tight */
 .tracking-tight {
   letter-spacing: -0.025em;
 }
 
+/* Estilos visuales para text primary accent */
 .text-primary-accent {
   color: var(--sk-accent) !important;
 }

@@ -12,11 +12,13 @@
   padding: 20px 10px;
 }
 
+/* Estilos visuales para body */
 body {
   background-color: var(--sk-bg-body);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para container quiz */
 .container-quiz {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -27,6 +29,7 @@ body {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn volver */
 .btn-volver {
   border-radius: 8px;
   border: 1px solid var(--sk-border);
@@ -40,12 +43,14 @@ body {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn volver hover */
 .btn-volver:hover {
   background-color: var(--sk-primary-active);
   border-color: var(--sk-primary);
   color: #ffffff;
 }
 
+/* Estilos visuales para badge intentos */
 .badge-intentos {
   font-size: 0.85rem;
   font-weight: 600;
@@ -55,24 +60,28 @@ body {
   align-items: center;
 }
 
+/* Estilos visuales para intentos verde */
 .intentos-verde {
   background-color: rgba(16, 185, 129, 0.15);
   color: #34d399;
   border: 1px solid rgba(16, 185, 129, 0.35);
 }
 
+/* Estilos visuales para intentos amarillo */
 .intentos-amarillo {
   background-color: rgba(245, 158, 11, 0.15);
   color: #fbbf24;
   border: 1px solid rgba(245, 158, 11, 0.35);
 }
 
+/* Estilos visuales para intentos rojo */
 .intentos-rojo {
   background-color: rgba(239, 68, 68, 0.15);
   color: #f87171;
   border: 1px solid rgba(239, 68, 68, 0.35);
 }
 
+/* Estilos visuales para badge estado */
 .badge-estado {
   font-size: 0.8rem;
   font-weight: 700;
@@ -81,16 +90,19 @@ body {
 
 }
 
+/* Estilos visuales para badge aprobado */
 .badge-aprobado {
   background-color: #10b981;
   color: #ffffff;
 }
 
+/* Estilos visuales para badge deshabilitado */
 .badge-deshabilitado {
   background-color: #ef4444;
   color: #ffffff;
 }
 
+/* Estilos visuales para h1 */
 h1 {
   color: #ffffff;
   text-align: center;
@@ -100,6 +112,7 @@ h1 {
   letter-spacing: -0.02em;
 }
 
+/* Estilos visuales para subtitle */
 .subtitle {
   text-align: center;
   color: var(--sk-text-muted);
@@ -118,6 +131,7 @@ h1 {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para alert critica */
 .alert-critica {
   background-color: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.35);
@@ -125,6 +139,7 @@ h1 {
   color: #fca5a5;
 }
 
+/* Estilos visuales para alert exito */
 .alert-exito {
   background-color: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
@@ -132,16 +147,19 @@ h1 {
   color: #34d399;
 }
 
+/* Estilos visuales para alert icon */
 .alert-icon {
   font-size: 1.8rem;
 }
 
+/* Estilos visuales para alert title */
 .alert-title {
   font-size: 1.1rem;
   font-weight: 700;
   margin: 0 0 4px 0;
 }
 
+/* Estilos visuales para alert desc */
 .alert-desc {
   margin: 0;
   font-size: 0.95rem;
@@ -157,14 +175,17 @@ h1 {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para panel aprobado */
 .panel-aprobado {
   border-left: 5px solid #10b981;
 }
 
+/* Estilos visuales para panel reprobado */
 .panel-reprobado {
   border-left: 5px solid #ef4444;
 }
 
+/* Estilos visuales para resultado header */
 .resultado-header {
   display: flex;
   justify-content: space-between;
@@ -172,6 +193,7 @@ h1 {
   margin-bottom: 18px;
 }
 
+/* Estilos visuales para resultado header h3 */
 .resultado-header h3 {
   margin: 0;
   font-size: 1.25rem;
@@ -179,6 +201,7 @@ h1 {
   font-weight: 700;
 }
 
+/* Estilos visuales para contador badge */
 .contador-badge {
   font-size: 1.15rem;
   font-weight: 800;
@@ -186,16 +209,19 @@ h1 {
   border-radius: 6px;
 }
 
+/* Estilos visuales para contador verde */
 .contador-verde {
   background-color: #10b981;
   color: #ffffff;
 }
 
+/* Estilos visuales para contador rojo */
 .contador-rojo {
   background-color: #ef4444;
   color: #ffffff;
 }
 
+/* Estilos visuales para metricas grid */
 .metricas-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -203,6 +229,7 @@ h1 {
   margin-bottom: 18px;
 }
 
+/* Estilos visuales para metrica card */
 .metrica-card {
   background-color: var(--sk-bg-surface);
   border-radius: 8px;
@@ -211,6 +238,7 @@ h1 {
   border: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para metrica label */
 .metrica-label {
   display: block;
   font-size: 0.8rem;
@@ -220,23 +248,28 @@ h1 {
   margin-bottom: 6px;
 }
 
+/* Estilos visuales para metrica valor */
 .metrica-valor {
   font-size: 1.8rem;
   font-weight: 800;
 }
 
+/* Estilos visuales para metrica correctas metrica valor */
 .metrica-correctas .metrica-valor {
   color: #34d399;
 }
 
+/* Estilos visuales para metrica incorrectas metrica valor */
 .metrica-incorrectas .metrica-valor {
   color: #f87171;
 }
 
+/* Estilos visuales para metrica intentos metrica valor */
 .metrica-intentos .metrica-valor {
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para resultado mensaje */
 .resultado-mensaje {
   margin: 0;
   font-size: 0.95rem;
@@ -244,6 +277,7 @@ h1 {
   font-weight: 500;
 }
 
+/* Estilos visuales para progress info */
 .progress-info {
   font-size: 0.9rem;
   color: var(--sk-text-muted);
@@ -262,16 +296,19 @@ h1 {
   transition: all 0.2s ease;
 }
 
+/* Estilos visuales para pregunta correcta */
 .pregunta-correcta {
   border-left: 4px solid #10b981 !important;
   background-color: rgba(16, 185, 129, 0.08) !important;
 }
 
+/* Estilos visuales para pregunta incorrecta */
 .pregunta-incorrecta {
   border-left: 4px solid #ef4444 !important;
   background-color: rgba(239, 68, 68, 0.08) !important;
 }
 
+/* Estilos visuales para pregunta header */
 .pregunta-header {
   display: flex;
   justify-content: space-between;
@@ -279,6 +316,7 @@ h1 {
   margin-bottom: 16px;
 }
 
+/* Estilos visuales para pregunta titulo */
 .pregunta-titulo {
   font-weight: 600;
   font-size: 1.05rem;
@@ -287,6 +325,7 @@ h1 {
   align-items: flex-start;
 }
 
+/* Estilos visuales para numero pregunta */
 .numero-pregunta {
   display: inline-block;
   background-color: var(--sk-primary);
@@ -301,14 +340,17 @@ h1 {
   border-radius: 6px;
 }
 
+/* Estilos visuales para pregunta correcta numero pregunta */
 .pregunta-correcta .numero-pregunta {
   background-color: #10b981;
 }
 
+/* Estilos visuales para pregunta incorrecta numero pregunta */
 .pregunta-incorrecta .numero-pregunta {
   background-color: #ef4444;
 }
 
+/* Estilos visuales para badge feedback */
 .badge-feedback {
   font-size: 0.85rem;
   font-weight: 700;
@@ -317,21 +359,25 @@ h1 {
   white-space: nowrap;
 }
 
+/* Estilos visuales para badge feedback ok */
 .badge-feedback-ok {
   background-color: #10b981;
   color: #ffffff;
 }
 
+/* Estilos visuales para badge feedback err */
 .badge-feedback-err {
   background-color: #ef4444;
   color: #ffffff;
 }
 
+/* Estilos visuales para form check */
 .form-check {
   margin-bottom: 12px;
   padding-left: 2rem;
 }
 
+/* Estilos visuales para form check input */
 .form-check-input {
   cursor: pointer;
   width: 1.25rem;
@@ -341,11 +387,13 @@ h1 {
   border: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para form check input checked */
 .form-check-input:checked {
   background-color: var(--sk-primary);
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para form check label */
 .form-check-label {
   cursor: pointer;
   color: var(--sk-text-secondary);
@@ -361,6 +409,7 @@ h1 {
   margin-bottom: 30px;
 }
 
+/* Estilos visuales para btn enviar */
 .btn-enviar {
   background-color: var(--sk-primary);
   color: #ffffff;
@@ -375,10 +424,12 @@ h1 {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn enviar hover not disabled */
 .btn-enviar:hover:not(:disabled) {
   background-color: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para btn enviar disabled */
 .btn-enviar:disabled {
   background-color: var(--sk-border);
   color: var(--sk-text-dim);
@@ -386,6 +437,7 @@ h1 {
   opacity: 0.7;
 }
 
+/* Estilos visuales para btn limpiar */
 .btn-limpiar {
   background-color: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -400,11 +452,13 @@ h1 {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn limpiar hover not disabled */
 .btn-limpiar:hover:not(:disabled) {
   background-color: var(--sk-primary-active);
   color: #ffffff;
 }
 
+/* Estilos visuales para btn limpiar disabled */
 .btn-limpiar:disabled {
   background-color: var(--sk-border);
   color: var(--sk-text-dim);
@@ -420,6 +474,7 @@ h1 {
   text-align: center;
 }
 
+/* Estilos visuales para btn certificado */
 .btn-certificado {
   width: 100%;
   padding: 16px;
@@ -431,22 +486,26 @@ h1 {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn certificado habilitado */
 .btn-certificado-habilitado {
   background-color: #10b981;
   color: #ffffff;
   cursor: pointer;
 }
 
+/* Estilos visuales para btn certificado habilitado hover */
 .btn-certificado-habilitado:hover {
   background-color: #059669;
 }
 
+/* Estilos visuales para btn certificado bloqueado */
 .btn-certificado-bloqueado {
   background-color: var(--sk-border);
   color: var(--sk-text-dim);
   cursor: not-allowed;
 }
 
+/* Estilos visuales para aviso certificado bloqueado */
 .aviso-certificado-bloqueado {
   margin-top: 10px;
   font-size: 0.85rem;
@@ -454,6 +513,7 @@ h1 {
   font-style: italic;
 }
 
+/* Estilos visuales para aviso certificado habilitado */
 .aviso-certificado-habilitado {
   margin-top: 10px;
   font-size: 0.95rem;
@@ -461,19 +521,24 @@ h1 {
   font-weight: 600;
 }
 
+/* Reglas responsivas para condición de viewport (max-width: 768px) */
 @media (max-width: 768px) {
+  /* Ajuste responsivo para container quiz */
   .container-quiz {
     padding: 20px 16px;
     margin: 10px auto;
   }
+  /* Ajuste responsivo para metricas grid */
   .metricas-grid {
     grid-template-columns: 1fr;
   }
+  /* Ajuste responsivo para btn group actions */
   .btn-group-actions {
     flex-direction: column;
   }
 }
 
+/* Estilos visuales para btn tts examen */
 .btn-tts-examen {
   border-radius: 8px;
   border: 1px solid var(--sk-primary);
@@ -490,16 +555,19 @@ h1 {
   min-height: 44px;
 }
 
+/* Estilos visuales para btn tts examen hover */
 .btn-tts-examen:hover {
   background-color: var(--sk-primary-hover);
   border-color: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para btn tts examen focus visible */
 .btn-tts-examen:focus-visible {
   outline: var(--sk-focus-ring) !important;
   outline-offset: 2px;
 }
 
+/* Estilos visuales para badge shortcut */
 .badge-shortcut {
   background: rgba(255, 255, 255, 0.2);
   border-radius: 4px;

@@ -2,17 +2,21 @@
      HEADER / BARRA DE NAVEGACIÓN PRINCIPAL
      ========================================================================== -->
 <header class="home-header">
+
+  <!-- Contenedor visual: header container -->
   <div class="header-container">
     
     <!-- Lado Izquierdo: Logo + Navegación + Buscador -->
     <div class="header-left">
       <!-- Marca SkillUp -->
       <a [routerLink]="'/'" class="brand-logo" aria-label="SkillUp Inicio">
+        <!-- Componente hijo incrustado: brand logo -->
         <app-brand-logo [height]="36"></app-brand-logo>
       </a>
 
       <!-- Barra de Búsqueda (Desktop & Tablet) -->
       <div class="search-wrapper d-none d-md-flex">
+        <!-- Control de entrada de formulario (input) -->
         <input 
           type="text" 
           class="search-input" 
@@ -20,6 +24,7 @@
           [(ngModel)]="textoBusqueda"
           (keyup.enter)="buscarCursos()"
         />
+        <!-- Acción interactiva: buscar Cursos -->
         <button class="search-btn" (click)="buscarCursos()" aria-label="Buscar">
           <i class="bi bi-search"></i>
         </button>
@@ -49,6 +54,7 @@
   <div class="mobile-menu" *ngIf="menuAbierto">
     <!-- Buscador móvil -->
     <div class="search-wrapper-mobile mb-3">
+      <!-- Control de entrada de formulario (input) -->
       <input 
         type="text" 
         class="search-input" 
@@ -56,6 +62,7 @@
         [(ngModel)]="textoBusqueda"
         (keyup.enter)="buscarCursos()"
       />
+      <!-- Acción interactiva: buscar Cursos -->
       <button class="search-btn" (click)="buscarCursos()" aria-label="Buscar">
         <i class="bi bi-search"></i>
       </button>
@@ -68,6 +75,7 @@
       <i class="bi bi-mortarboard me-2"></i> Enseña con nosotros
     </a>
 
+    <!-- Contenedor visual: mobile actions -->
     <div class="mobile-actions mt-3 pt-3">
       <a [routerLink]="'/login'" class="btn btn-outline-light w-100 mb-2" (click)="toggleMenu()">Iniciar sesión</a>
       <a [routerLink]="'/registro'" class="btn btn-primary w-100" (click)="toggleMenu()">Crear cuenta</a>
@@ -80,6 +88,8 @@
      HERO SECTION - CARD OSCURO CON ENFOQUE FORMAL Y NÍTIDO
      ========================================================================== -->
 <section class="hero-wrapper">
+
+  <!-- Contenedor visual: container xl -->
   <div class="container-xl">
     
     <!-- Hero Card Principal -->
@@ -118,19 +128,26 @@
 
       <!-- Fila de Estadísticas y Validación -->
       <div class="hero-stats-row">
+
+        <!-- Contenedor visual: stat divider -->
         <div class="stat-divider d-none d-sm-block"></div>
 
+        <!-- Contenedor visual: stat item -->
         <div class="stat-item">
           <span class="stat-number">98%</span>
           <span class="stat-label">APROBACIÓN</span>
         </div>
 
+        <!-- Contenedor visual: stat divider -->
         <div class="stat-divider d-none d-sm-block"></div>
 
+        <!-- Contenedor visual: stat item -->
         <div class="stat-item">
           <span class="stat-number">100%</span>
           <span class="stat-label">PRÁCTICO</span>
         </div>
+
+        <!-- Contenedor visual: stat divider -->
         <div class="stat-divider d-none d-sm-block"></div>
 
       </div>
@@ -145,14 +162,22 @@
      SECCIÓN: CURSOS DESTACADOS
      ========================================================================== -->
 <section class="section-cursos" id="cursos-destacados">
+
+  <!-- Contenedor visual: container xl -->
   <div class="container-xl">
     
     <!-- Encabezado de la Sección -->
     <div class="section-header">
+
+      <!-- Contenedor visual: section header left -->
       <div class="section-header-left">
+
+        <!-- Encabezado jerárquico (H2) de la sección -->
         <h2 class="section-title">Cursos destacados</h2>
         <p class="section-subtitle">Programas técnicos con mayor demanda laboral en el mercado actual.</p>
       </div>
+
+      <!-- Contenedor visual: section header right -->
       <div class="section-header-right">
         <span class="badge bg-primary-subtle text-primary-accent fw-bold px-3 py-2">
           Catálogo Disponible
@@ -163,6 +188,7 @@
     <!-- Grid de Tarjetas de Cursos -->
     <div class="cursos-grid">
       
+      <!-- Contenedor visual: curso card -->
       <div class="curso-card" *ngFor="let curso of cursosDestacados">
         
         <!-- Portada del Curso -->
@@ -179,15 +205,20 @@
         <!-- Contenido de la Tarjeta -->
         <div class="curso-info">
           
+          <!-- Contenedor visual: curso meta -->
           <div class="curso-meta">
             <span class="meta-tag"><i class="bi bi-bar-chart me-1"></i> {{ curso.nivel }}</span>
             <span class="meta-tag"><i class="bi bi-clock me-1"></i> {{ curso.duracionMin }} min</span>
           </div>
 
+          <!-- Encabezado jerárquico (H3) de la sección -->
           <h3 class="curso-titulo">{{ curso.nombreCurso }}</h3>
           <p class="curso-desc">{{ curso.descripcion }}</p>
 
+          <!-- Contenedor visual: curso footer -->
           <div class="curso-footer">
+
+            <!-- Contenedor visual: curso rating -->
             <div class="curso-rating">
               <i class="bi bi-star-fill text-warning me-1"></i>
               <span class="rating-val">{{ curso.rating }}</span>
@@ -212,20 +243,29 @@
      SECCIÓN: POR QUÉ ELEGIR SKILLUP (VENTAJAS PROFESIONALES)
      ========================================================================== -->
 <section class="section-features">
+
+  <!-- Contenedor visual: container xl -->
   <div class="container-xl">
     
+    <!-- Contenedor visual: text center -->
     <div class="text-center mb-5">
+
+      <!-- Encabezado jerárquico (H2) de la sección -->
       <h2 class="section-title">Por qué capacitarte con SkillUp</h2>
       <p class="section-subtitle">Metodología ágil, validación de conocimientos y certificaciones con valor profesional.</p>
     </div>
 
+    <!-- Contenedor visual: features grid -->
     <div class="features-grid">
       
       <!-- Feature 1 -->
       <div class="feature-card">
+
+        <!-- Contenedor visual: feature icon box -->
         <div class="feature-icon-box">
           <i class="bi bi-patch-check"></i>
         </div>
+        <!-- Encabezado jerárquico (H3) de la sección -->
         <h3 class="feature-title">Certificación Oficial</h3>
         <p class="feature-desc">
           Obtén certificados digitales descargables con código de validación único para respaldar tu perfil técnico en LinkedIn y CV.
@@ -234,9 +274,12 @@
 
       <!-- Feature 2 -->
       <div class="feature-card">
+
+        <!-- Contenedor visual: feature icon box -->
         <div class="feature-icon-box">
           <i class="bi bi-code-slash"></i>
         </div>
+        <!-- Encabezado jerárquico (H3) de la sección -->
         <h3 class="feature-title">Enfoque 100% Práctico</h3>
         <p class="feature-desc">
           Aprende con código real, arquitecturas modernas, bases de datos optimizadas y ejercicios estructurados por profesionales.
@@ -245,9 +288,12 @@
 
       <!-- Feature 3 -->
       <div class="feature-card">
+
+        <!-- Contenedor visual: feature icon box -->
         <div class="feature-icon-box">
           <i class="bi bi-clock-history"></i>
         </div>
+        <!-- Encabezado jerárquico (H3) de la sección -->
         <h3 class="feature-title">Flexibilidad y Disponibilidad</h3>
         <p class="feature-desc">
           Estudia desde cualquier dispositivo a tu propio ritmo, con acceso continuo a las secciones, materiales y banco de evaluaciones.
@@ -264,12 +310,19 @@
      FOOTER PROFESIONAL
      ========================================================================== -->
 <footer class="home-footer">
+
+  <!-- Contenedor visual: container xl -->
   <div class="container-xl">
     
+    <!-- Contenedor visual: footer top -->
     <div class="footer-top">
       
+      <!-- Contenedor visual: footer brand col -->
       <div class="footer-brand-col">
+
+        <!-- Contenedor visual: brand logo -->
         <div class="brand-logo mb-3">
+          <!-- Componente hijo incrustado: brand logo -->
           <app-brand-logo [height]="32"></app-brand-logo>
         </div>
         <p class="footer-tagline">
@@ -277,8 +330,12 @@
         </p>
       </div>
 
+      <!-- Contenedor visual: footer links col -->
       <div class="footer-links-col">
+        <!-- Encabezado jerárquico (H4) de la sección -->
         <h4 class="footer-col-title">Programas</h4>
+
+        <!-- Lista estructurada de elementos de interfaz -->
         <ul class="footer-links-list">
           <li class="footer-text-item">Desarrollo Backend</li>
           <li class="footer-text-item">Desarrollo Frontend</li>
@@ -287,8 +344,12 @@
         </ul>
       </div>
 
+      <!-- Contenedor visual: footer links col -->
       <div class="footer-links-col">
+        <!-- Encabezado jerárquico (H4) de la sección -->
         <h4 class="footer-col-title">Plataforma</h4>
+
+        <!-- Lista estructurada de elementos de interfaz -->
         <ul class="footer-links-list">
           <li><a [routerLink]="'/login'">Iniciar Sesión</a></li>
           <li><a [routerLink]="'/registro'">Crear Cuenta</a></li>
@@ -297,8 +358,12 @@
         </ul>
       </div>
 
+      <!-- Contenedor visual: footer links col -->
       <div class="footer-links-col">
+        <!-- Encabezado jerárquico (H4) de la sección -->
         <h4 class="footer-col-title">Docencia</h4>
+
+        <!-- Lista estructurada de elementos de interfaz -->
         <ul class="footer-links-list">
           <li class="footer-text-item">Comunidad de Docentes</li>
           <li class="footer-text-item">Postulación de Instructores</li>
@@ -308,8 +373,11 @@
 
     </div>
 
+    <!-- Contenedor visual: footer bottom -->
     <div class="footer-bottom">
       <p class="mb-0">&copy; 2026 SkillUp. Todos los derechos reservados.</p>
+
+      <!-- Contenedor visual: footer bottom links -->
       <div class="footer-bottom-links">
         <span>Términos y Condiciones</span>
         <span>•</span>

@@ -1,35 +1,57 @@
+<!-- Componente hijo incrustado: docente header -->
 <app-docente-header></app-docente-header>
 
+<!-- Contenedor visual: container fluid -->
 <div class="container-fluid container-custom">
+
+  <!-- Contenedor visual: row -->
   <div class="row">
 
+    <!-- Barra de navegación -->
     <nav class="col-md-3 col-lg-2 sidebar d-md-block p-3">
       <h5 class="fw-bold mb-4 text-custom">Panel Docente</h5>
+
+      <!-- Contenedor visual: nav -->
       <div class="nav flex-column nav-pills" id="v-pills-tab" role="tablist" aria-orientation="vertical">
+        <!-- Botón de control: nav link -->
         <button class="nav-link active btn-sidebar" id="v-pills-cursos-tab" data-bs-toggle="pill" data-bs-target="#v-pills-cursos" type="button" role="tab">Cursos Dictados</button>
+        <!-- Botón de control: nav link -->
         <button class="nav-link btn-sidebar" id="v-pills-comunicacion-tab" data-bs-toggle="pill" data-bs-target="#v-pills-comunicacion" type="button" role="tab">Comunicación</button>
+        <!-- Botón de control: nav link -->
         <button class="nav-link btn-sidebar" id="v-pills-rendimiento-tab" data-bs-toggle="pill" data-bs-target="#v-pills-rendimiento" type="button" role="tab">Rendimiento</button>
       </div>
     </nav>
 
+    <!-- Contenido principal de la vista -->
     <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-4 main-content">
+
+      <!-- Contenedor visual: tab content -->
       <div class="tab-content" id="v-pills-tabContent">
 
         <!-- PESTAÑA: SECCIONES DEL CURSO -->
         <div class="tab-pane fade show active" id="v-pills-cursos" role="tabpanel">
+          <!-- Encabezado jerárquico (H4) de la sección -->
           <h4 class="mb-4 text-custom">Secciones del Curso</h4>
+
+          <!-- Contenedor visual: d flex -->
           <div class="d-flex gap-3 mb-4">
+            <!-- Acción interactiva: navegar Registrar Seccion -->
             <button class="btn custom-btn-primary mt-3" (click)="navegarRegistrarSeccion()">Ingresar nueva sección</button>
+            <!-- Acción interactiva: volver Al Panel De Cursos -->
             <button class="btn custom-btn-info mt-3" (click)="volverAlPanelDeCursos()">Volver al Panel de Cursos</button>
           </div>
           
+          <!-- Contenedor visual: table responsive -->
           <div class="table-responsive">
 
+            <!-- Contenedor visual: mt 3 -->
             <div *ngIf="secciones.length === 0" class="mt-3 alert custom-alert-info text-center">
               Actualmente el curso no cuenta con secciones registradas.
             </div>
 
+            <!-- Tabla estructurada de registros -->
             <table *ngIf="secciones.length > 0" class="table table-dark custom-table align-middle">
+              <!-- Encabezado de columnas de la tabla -->
               <thead>
                 <tr>
                   <th>ID Sección</th>
@@ -39,6 +61,7 @@
                   <th>Acciones</th>
                 </tr>
               </thead>
+              <!-- Cuerpo de filas de datos de la tabla -->
               <tbody>
                 <tr *ngFor="let seccion of secciones">
                   <td>{{seccion.idSeccion}}</td>
@@ -50,9 +73,14 @@
                     </span>
                   </td>
                   <td>
+
+                    <!-- Contenedor visual: d flex -->
                     <div class="d-flex gap-2">
+                      <!-- Acción interactiva: navegar Actualizar Seccion -->
                       <button class="btn custom-btn-warning" (click)="navegarActualizarSeccion(seccion.idSeccion)">Actualizar</button>
+                      <!-- Acción interactiva: eliminar Seccion -->
                       <button class="btn custom-btn-danger" (click)="eliminarSeccion(seccion.idSeccion)">Eliminar</button>
+                      <!-- Acción interactiva: navegar Leccion -->
                       <button class="btn custom-btn-primary" (click)="navegarLeccion(seccion.idSeccion)">Ingresar Lección</button>
                     </div>
                   </td>
@@ -65,7 +93,10 @@
 
         <!-- PESTAÑA: COMUNICACIÓN -->
         <div class="tab-pane fade" id="v-pills-comunicacion" role="tabpanel">
+          <!-- Encabezado jerárquico (H4) de la sección -->
           <h4 class="mb-4 text-custom">Comunicación</h4>
+
+          <!-- Contenedor visual: p 5 -->
           <div class="p-5 text-center csp-s36">
             <i class="bi bi-chat-square-dots fs-1 text-secondary mb-3 d-block"></i>
             <h5 class="text-white fw-bold mb-1">Sin consultas pendientes</h5>
@@ -75,75 +106,119 @@
 
         <!-- PESTAÑA: RENDIMIENTO (DATOS REALES) -->
         <div class="tab-pane fade" id="v-pills-rendimiento" role="tabpanel">
+
+          <!-- Contenedor visual: container fluid -->
           <div class="container-fluid py-4">
+            <!-- Encabezado jerárquico (H3) de la sección -->
             <h3 class="fw-bold mb-3 text-custom">Rendimiento</h3>
             <p class="text-custom-muted">Métricas y estadísticas de tu desempeño como instructor</p>
 
+            <!-- Contenedor visual: row -->
             <div class="row g-3 mb-4">
+
+              <!-- Contenedor visual: col md 3 -->
               <div class="col-md-3">
+
+                <!-- Contenedor visual: metric card -->
                 <div class="metric-card">
+                  <!-- Encabezado jerárquico (H4) de la sección -->
                   <h4 class="text-custom">{{ totalEstudiantes }}</h4>
                   <small class="text-custom">Estudiantes Totales</small>
                 </div>
               </div>
+
+              <!-- Contenedor visual: col md 3 -->
               <div class="col-md-3">
+
+                <!-- Contenedor visual: metric card -->
                 <div class="metric-card">
+                  <!-- Encabezado jerárquico (H4) de la sección -->
                   <h4 class="text-custom">{{ calificacionPromedio > 0 ? (calificacionPromedio | number:'1.1-1') : '0.0' }}</h4>
                   <small class="text-custom">Calificación Promedio</small>
                 </div>
               </div>
+
+              <!-- Contenedor visual: col md 3 -->
               <div class="col-md-3">
+
+                <!-- Contenedor visual: metric card -->
                 <div class="metric-card">
+                  <!-- Encabezado jerárquico (H4) de la sección -->
                   <h4 class="text-custom text-custom-success">{{ certificadosEmitidos }}</h4>
                   <small class="text-custom">Certificados Emitidos</small>
                 </div>
               </div>
+
+              <!-- Contenedor visual: col md 3 -->
               <div class="col-md-3">
+
+                <!-- Contenedor visual: metric card -->
                 <div class="metric-card">
+                  <!-- Encabezado jerárquico (H4) de la sección -->
                   <h4 class="text-custom text-custom-primary">{{ visualizacionesTotales }}</h4>
                   <small class="text-custom">Visualizaciones Totales</small>
                 </div>
               </div>
             </div>
 
+            <!-- Contenedor visual: row -->
             <div class="row g-3">
+
+              <!-- Contenedor visual: col md 7 -->
               <div class="col-md-7">
+
+                <!-- Contenedor visual: course performance -->
                 <div class="course-performance">
                   <h5 class="fw-bold mb-3 text-custom">Rendimiento por Curso</h5>
                   
+                  <!-- Contenedor visual: p 4 -->
                   <div *ngIf="cursosRendimiento.length === 0" class="p-4 text-center csp-s37">
                     <i class="bi bi-journal-x fs-2 text-secondary mb-2 d-block"></i>
                     <span class="text-custom small d-block">No tienes cursos registrados</span>
                     <span class="text-secondary small">Crea tu primer curso para visualizar estadísticas de rendimiento.</span>
                   </div>
 
+                  <!-- Contenedor visual: mb 4 -->
                   <div *ngFor="let c of cursosRendimiento" class="mb-4">
                     <p class="mb-1 fw-semibold text-custom">{{ c.nombreCurso }}</p>
+
+                    <!-- Contenedor visual: d flex -->
                     <div class="d-flex justify-content-between small mb-1">
                       <span class="text-custom">{{ c.calificacion > 0 ? (c.calificacion | number:'1.1-1') : '0.0' }}</span>
                       <span class="text-custom">{{ c.totalEstudiantes }} estudiante{{ c.totalEstudiantes === 1 ? '' : 's' }}</span>
                       <span class="text-custom">{{ c.visualizaciones }}</span>
                     </div>
+
+                    <!-- Contenedor visual: progress -->
                     <div class="progress custom-progress">
+
+                      <!-- Contenedor visual: progress bar -->
                       <div class="progress-bar bg-custom-dark" [style.width.%]="c.porcentaje"></div>
                     </div>
                   </div>
                 </div>
               </div>
 
+              <!-- Contenedor visual: col md 5 -->
               <div class="col-md-5">
+
+                <!-- Contenedor visual: activity card -->
                 <div class="activity-card">
                   <h5 class="fw-bold mb-3 text-custom">Actividades Recientes</h5>
                   
+                  <!-- Contenedor visual: p 4 -->
                   <div *ngIf="actividadesRecientes.length === 0" class="p-4 text-center csp-s37">
                     <i class="bi bi-person-x fs-2 text-secondary mb-2 d-block"></i>
                     <span class="text-custom small d-block">Sin actividades recientes</span>
                     <span class="text-secondary small">Aún no hay inscripciones ni actividades de estudiantes en tus cursos.</span>
                   </div>
 
+                  <!-- Lista estructurada de elementos de interfaz -->
                   <ul *ngIf="actividadesRecientes.length > 0" class="list-group list-group-flush">
                     <li *ngFor="let act of actividadesRecientes" class="list-group-item custom-list-item px-0">
                       <strong class="text-custom">{{ act.estudiante }}</strong> <span class="text-custom">{{ act.accion }}</span> <em class="text-custom">{{ act.curso }}</em>
+
+                      <!-- Contenedor visual: text custom muted -->
                       <div class="text-custom-muted small">{{ act.tiempo }}</div>
                     </li>
                   </ul>

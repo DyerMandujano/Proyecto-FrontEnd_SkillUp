@@ -1,18 +1,27 @@
+<!-- Contenedor visual: admin wrapper -->
 <div class="admin-wrapper">
 
   <!-- HEADER -->
   <header class="admin-header">
+
+    <!-- Contenedor visual: header left -->
     <div class="header-left">
       <span class="logo-badge d-inline-flex align-items-center">
+        <!-- Componente hijo incrustado: brand logo -->
         <app-brand-logo [height]="32"></app-brand-logo>
       </span>
       <span class="panel-tag">Panel de Administración</span>
     </div>
+
+    <!-- Contenedor visual: header right -->
     <div class="header-right">
+
+      <!-- Contenedor visual: user info -->
       <div class="user-info">
         <span class="user-greeting">Hola, <strong>{{ adminActual?.nombreCompleto || adminActual?.username || 'Administrador' }}</strong></span>
         <span class="badge-role">Admin</span>
       </div>
+      <!-- Acción interactiva: abrir Modal Configuracion -->
       <button class="btn-config" (click)="abrirModalConfiguracion()" title="Configuración de la Cuenta">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="12" cy="12" r="3"></circle>
@@ -20,6 +29,7 @@
         </svg>
         Configuración
       </button>
+      <!-- Acción interactiva: cerrar Sesion -->
       <button class="btn-logout" (click)="cerrarSesion()" title="Cerrar Sesión">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -36,7 +46,9 @@
 
     <!-- SIDEBAR DE NAVEGACIÓN -->
     <aside class="admin-sidebar">
+      <!-- Barra de navegación -->
       <nav class="sidebar-nav">
+        <!-- Acción interactiva: cambiar Seccion -->
         <button class="nav-item" [class.activo]="seccionActiva === 'dashboard'" (click)="cambiarSeccion('dashboard')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="3" y="3" width="7" height="7"></rect>
@@ -47,6 +59,7 @@
           <span>Dashboard</span>
         </button>
 
+        <!-- Acción interactiva: cambiar Seccion -->
         <button class="nav-item" [class.activo]="seccionActiva === 'pagos'" (click)="cambiarSeccion('pagos')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
@@ -56,6 +69,7 @@
           <span *ngIf="pagosPendientes > 0" class="badge-notif">{{ pagosPendientes }}</span>
         </button>
 
+        <!-- Acción interactiva: cambiar Seccion -->
         <button class="nav-item" [class.activo]="seccionActiva === 'usuarios'" (click)="cambiarSeccion('usuarios')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -66,6 +80,7 @@
           <span>Gestión de Usuarios</span>
         </button>
 
+        <!-- Acción interactiva: cambiar Seccion -->
         <button class="nav-item" [class.activo]="seccionActiva === 'matriculas'" (click)="cambiarSeccion('matriculas')">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
@@ -82,11 +97,14 @@
       <!-- MENSAJES GLOBALES DE FEEDBACK -->
       <div *ngIf="mensajeExito" class="alerta alerta-exito">
         <span>✓ {{ mensajeExito }}</span>
+        <!-- Acción interactiva: mensaje Exito = null -->
         <button (click)="mensajeExito = null">✕</button>
       </div>
 
+      <!-- Contenedor visual: alerta -->
       <div *ngIf="mensajeError" class="alerta alerta-error">
         <span>⚠ {{ mensajeError }}</span>
+        <!-- Acción interactiva: mensaje Error = null -->
         <button (click)="mensajeError = null">✕</button>
       </div>
 
@@ -94,14 +112,25 @@
       <!-- SECCIÓN 1: DASHBOARD GENERAL                         -->
       <!-- ==================================================== -->
       <section *ngIf="seccionActiva === 'dashboard'" class="seccion-panel">
+
+        <!-- Contenedor visual: panel header -->
         <div class="panel-header">
+
+          <!-- Encabezado jerárquico (H2) de la sección -->
           <h2>Resumen Ejecutivo de la Plataforma</h2>
           <p class="subtitulo">Visión global de usuarios, transacciones académicas y solicitudes de soporte.</p>
         </div>
 
+        <!-- Contenedor visual: cards grid -->
         <div class="cards-grid">
+
+          <!-- Contenedor visual: kpi card -->
           <div class="kpi-card" (click)="cambiarSeccion('usuarios')">
+
+            <!-- Contenedor visual: kpi icon -->
             <div class="kpi-icon icon-blue">👥</div>
+
+            <!-- Contenedor visual: kpi data -->
             <div class="kpi-data">
               <span class="kpi-valor">{{ totalUsuarios }}</span>
               <span class="kpi-label">Usuarios Totales</span>
@@ -109,8 +138,13 @@
             <span class="kpi-link">Ver directorio →</span>
           </div>
 
+          <!-- Contenedor visual: kpi card -->
           <div class="kpi-card" (click)="cambiarSeccion('pagos')">
+
+            <!-- Contenedor visual: kpi icon -->
             <div class="kpi-icon icon-orange">💳</div>
+
+            <!-- Contenedor visual: kpi data -->
             <div class="kpi-data">
               <span class="kpi-valor">{{ pagosPendientes }}</span>
               <span class="kpi-label">Pagos Pendientes</span>
@@ -118,8 +152,13 @@
             <span class="kpi-link">Revisar solicitudes →</span>
           </div>
 
+          <!-- Contenedor visual: kpi card -->
           <div class="kpi-card" (click)="cambiarSeccion('matriculas')">
+
+            <!-- Contenedor visual: kpi icon -->
             <div class="kpi-icon icon-green">📚</div>
+
+            <!-- Contenedor visual: kpi data -->
             <div class="kpi-data">
               <span class="kpi-valor">{{ totalMatriculas }}</span>
               <span class="kpi-label">Inscripciones a Cursos</span>
@@ -127,8 +166,13 @@
             <span class="kpi-link">Ver avances →</span>
           </div>
 
+          <!-- Contenedor visual: kpi card -->
           <div class="kpi-card" (click)="cambiarSeccion('usuarios')">
+
+            <!-- Contenedor visual: kpi icon -->
             <div class="kpi-icon icon-purple">🎓</div>
+
+            <!-- Contenedor visual: kpi data -->
             <div class="kpi-data">
               <span class="kpi-valor">{{ totalEstudiantes }}</span>
               <span class="kpi-label">Estudiantes Registrados</span>
@@ -137,15 +181,22 @@
           </div>
         </div>
 
+        <!-- Contenedor visual: quick actions box -->
         <div class="quick-actions-box">
+          <!-- Encabezado jerárquico (H3) de la sección -->
           <h3>Acciones Rápidas</h3>
+
+          <!-- Contenedor visual: actions row -->
           <div class="actions-row">
+            <!-- Acción interactiva: cambiar Seccion -->
             <button class="btn-action" (click)="cambiarSeccion('pagos')">
               Validar Solicitudes de Pago
             </button>
+            <!-- Acción interactiva: cambiar Seccion -->
             <button class="btn-action" (click)="cambiarSeccion('usuarios')">
               Gestionar Cuentas de Usuarios
             </button>
+            <!-- Acción interactiva: cambiar Seccion -->
             <button class="btn-action" (click)="cambiarSeccion('matriculas')">
               Exportar Matrículas a Excel
             </button>
@@ -157,12 +208,17 @@
       <!-- SECCIÓN 2: HU17 - VALIDACIÓN DE PAGOS / MEMBRESÍAS   -->
       <!-- ==================================================== -->
       <section *ngIf="seccionActiva === 'pagos'" class="seccion-panel">
+
+        <!-- Contenedor visual: panel header -->
         <div class="panel-header flex-header">
           <div>
+
+            <!-- Encabezado jerárquico (H2) de la sección -->
             <h2>Gestión de Renovación de Membresía</h2>
             <p class="subtitulo">Valida y aprueba o rechaza solicitudes de depósito con vouchers bancarios.</p>
           </div>
 
+          <!-- Contenedor visual: filtro estado pills -->
           <div class="filtro-estado-pills">
             <button [class.activo]="filtroEstadoPago === 'todos'"
               (click)="filtroEstadoPago = 'todos'; cargarSolicitudes()">Todos</button>
@@ -175,8 +231,11 @@
           </div>
         </div>
 
+        <!-- Contenedor visual: tabla responsive -->
         <div class="tabla-responsive">
+          <!-- Tabla estructurada de registros -->
           <table class="tabla-admin">
+            <!-- Encabezado de columnas de la tabla -->
             <thead>
               <tr>
                 <th>ID</th>
@@ -191,11 +250,14 @@
                 <th>Acciones</th>
               </tr>
             </thead>
+            <!-- Cuerpo de filas de datos de la tabla -->
             <tbody>
               <tr *ngFor="let s of solicitudes">
                 <td>#{{ s.id_solicitud }}</td>
                 <td>
                   <strong>{{ s.estudianteNombre || 'Estudiante #' + s.id_estudiante }}</strong>
+
+                  <!-- Contenedor visual: txt muted -->
                   <div class="txt-muted" *ngIf="s.username">{{ s.username }}</div>
                 </td>
                 <td>{{ s.estudianteDni || '-' }}</td>
@@ -217,6 +279,7 @@
                   <span *ngIf="!s.observacion" class="txt-muted">-</span>
                 </td>
                 <td class="acciones-celda">
+                  <!-- Acción interactiva: abrir Modal Detalle -->
                   <button class="btn-sm btn-visualizar" (click)="abrirModalDetalle(s)"
                     title="Ver detalle completo y comprobante adjunto">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -227,10 +290,12 @@
                   </button>
 
                   <ng-container *ngIf="s.estado?.toLowerCase() === 'pendiente'">
+                    <!-- Acción interactiva: aprobar Solicitud -->
                     <button class="btn-sm btn-aprobar" (click)="aprobarSolicitud(s)"
                       title="Aprobar pago y reactivar cuenta">
                       ✓ Aprobar
                     </button>
+                    <!-- Acción interactiva: abrir Modal Rechazo -->
                     <button class="btn-sm btn-rechazar" (click)="abrirModalRechazo(s)"
                       title="Rechazar con motivo obligatorio">
                       ✕ Rechazar
@@ -254,21 +319,31 @@
       <!-- SECCIÓN 3: HU18 - GESTIÓN DE USUARIOS Y CRUD ADMIN   -->
       <!-- ==================================================== -->
       <section *ngIf="seccionActiva === 'usuarios'" class="seccion-panel">
+
+        <!-- Contenedor visual: panel header -->
         <div class="panel-header flex-header">
           <div>
+
+            <!-- Encabezado jerárquico (H2) de la sección -->
             <h2>Gestión de Cuentas de Usuarios</h2>
             <p class="subtitulo">Directorio global y control de baja lógica de cuentas estudiantiles y docentes.</p>
           </div>
         </div>
 
+        <!-- Contenedor visual: filtros barra -->
         <div class="filtros-barra">
+
+          <!-- Contenedor visual: search input box -->
           <div class="search-input-box">
+            <!-- Control de entrada de formulario (Buscar por DNI, Nombres o Correo...) -->
             <input type="text" placeholder="Buscar por DNI, Nombres o Correo..." [(ngModel)]="busquedaUsuario"
               (input)="cargarUsuarios()" />
           </div>
 
+          <!-- Contenedor visual: filtro rol box -->
           <div class="filtro-rol-box">
             <label>Rol:</label>
+            <!-- Control de entrada de formulario (select) -->
             <select [(ngModel)]="filtroRolUsuario" (change)="cargarUsuarios()">
               <option value="todos">Todos los Roles</option>
               <option value="estudiante">Estudiantes</option>
@@ -277,8 +352,11 @@
           </div>
         </div>
 
+        <!-- Contenedor visual: tabla responsive -->
         <div class="tabla-responsive">
+          <!-- Tabla estructurada de registros -->
           <table class="tabla-admin">
+            <!-- Encabezado de columnas de la tabla -->
             <thead>
               <tr>
                 <th>ID</th>
@@ -291,6 +369,7 @@
                 <th>Acciones</th>
               </tr>
             </thead>
+            <!-- Cuerpo de filas de datos de la tabla -->
             <tbody>
               <tr *ngFor="let u of usuarios">
                 <td>#{{ u.id_usuario }}</td>
@@ -309,6 +388,7 @@
                 </td>
                 <td>{{ u.fecha_registro || '-' }}</td>
                 <td>
+                  <!-- Botón de control: btn sm -->
                   <button class="btn-sm" [ngClass]="u.estado === 1 ? 'btn-desactivar' : 'btn-reactivar'"
                     (click)="cambiarEstado(u)">
                     {{ u.estado === 1 ? 'Desactivar' : 'Reactivar' }}
@@ -327,13 +407,18 @@
       <!-- SECCIÓN 4: HU19 - SEGUIMIENTO DE INSCRIPCIONES       -->
       <!-- ==================================================== -->
       <section *ngIf="seccionActiva === 'matriculas'" class="seccion-panel">
+
+        <!-- Contenedor visual: panel header -->
         <div class="panel-header flex-header">
           <div>
+
+            <!-- Encabezado jerárquico (H2) de la sección -->
             <h2>Seguimiento de Inscripciones </h2>
             <p class="subtitulo">Monitoreo consolidado de estudiantes matriculados, avance de contenidos y reporte
               Excel.</p>
           </div>
 
+          <!-- Acción interactiva: exportar Matriculas Excel -->
           <button class="btn-excel" (click)="exportarMatriculasExcel()">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -344,15 +429,22 @@
           </button>
         </div>
 
+        <!-- Contenedor visual: filtros barra -->
         <div class="filtros-barra">
+
+          <!-- Contenedor visual: search input box -->
           <div class="search-input-box">
+            <!-- Control de entrada de formulario (Buscar por Estudiante, DNI o Curso...) -->
             <input type="text" placeholder="Buscar por Estudiante, DNI o Curso..." [(ngModel)]="busquedaMatricula"
               (input)="cargarMatriculas()" />
           </div>
         </div>
 
+        <!-- Contenedor visual: tabla responsive -->
         <div class="tabla-responsive">
+          <!-- Tabla estructurada de registros -->
           <table class="tabla-admin">
+            <!-- Encabezado de columnas de la tabla -->
             <thead>
               <tr>
                 <th>ID</th>
@@ -364,11 +456,14 @@
                 <th>Avance Académico</th>
               </tr>
             </thead>
+            <!-- Cuerpo de filas de datos de la tabla -->
             <tbody>
               <tr *ngFor="let m of matriculas">
                 <td>#{{ m.id_matricula }}</td>
                 <td>
                   <strong>{{ m.estudiante_nombre }}</strong>
+
+                  <!-- Contenedor visual: txt muted -->
                   <div class="txt-muted" *ngIf="m.estudiante_username">{{ m.estudiante_username }}</div>
                 </td>
                 <td>{{ m.estudiante_dni || '-' }}</td>
@@ -378,7 +473,11 @@
                   <span class="badge-estado estado-aprobado">{{ m.estado_descripcion }}</span>
                 </td>
                 <td class="progreso-celda">
+
+                  <!-- Contenedor visual: barra progreso fondo -->
                   <div class="barra-progreso-fondo">
+
+                    <!-- Contenedor visual: barra progreso fill -->
                     <div class="barra-progreso-fill" [style.width.%]="m.porcentaje_avance"></div>
                   </div>
                   <span class="progreso-texto">{{ m.porcentaje_avance }}%</span>
@@ -399,12 +498,19 @@
   <!-- MODAL: RECHAZO DE PAGO CON MOTIVO OBLIGATORIO (HU17)  -->
   <!-- ==================================================== -->
   <div *ngIf="modalRechazoAbierto" class="modal-backdrop">
+
+    <!-- Contenedor visual: modal card -->
     <div class="modal-card">
+
+      <!-- Contenedor visual: modal header -->
       <div class="modal-header">
+        <!-- Encabezado jerárquico (H3) de la sección -->
         <h3>Rechazar Solicitud de Membresía</h3>
+        <!-- Acción interactiva: cerrar Modal Rechazo -->
         <button class="btn-close" (click)="cerrarModalRechazo()">✕</button>
       </div>
 
+      <!-- Contenedor visual: modal body -->
       <div class="modal-body">
         <p>Está a punto de rechazar la solicitud <strong>#{{ solicitudSeleccionada?.num_operacion }}</strong> de
           <strong>{{ solicitudSeleccionada?.estudianteNombre }}</strong>.</p>
@@ -412,17 +518,22 @@
         <label for="motivo" class="modal-label">
           Motivo u Observación del Rechazo: <span class="txt-req">* (Obligatorio)</span>
         </label>
+        <!-- Control de entrada de formulario (textarea) -->
         <textarea id="motivo" class="modal-textarea" rows="4"
           placeholder="Escriba claramente el motivo (ej: Voucher ilegible, monto no coincide con la tarifa, número de operación no verificado)..."
           [(ngModel)]="motivoRechazo" required></textarea>
 
+        <!-- Contenedor visual: modal error -->
         <div *ngIf="errorRechazo" class="modal-error">
           ⚠ {{ errorRechazo }}
         </div>
       </div>
 
+      <!-- Contenedor visual: modal footer -->
       <div class="modal-footer">
+        <!-- Acción interactiva: cerrar Modal Rechazo -->
         <button class="btn-secundario" (click)="cerrarModalRechazo()">Cancelar</button>
+        <!-- Acción interactiva: confirmar Rechazo -->
         <button class="btn-peligro" (click)="confirmarRechazo()" [disabled]="cargando || !motivoRechazo.trim()">
           Confirmar Rechazo
         </button>
@@ -434,22 +545,35 @@
   <!-- MODAL: DETALLE COMPLETO DE LA SOLICITUD Y VOUCHER    -->
   <!-- ==================================================== -->
   <div *ngIf="modalDetalleAbierto && solicitudDetalle" class="modal-backdrop">
+
+    <!-- Contenedor visual: modal card -->
     <div class="modal-card modal-card-lg">
+
+      <!-- Contenedor visual: modal header -->
       <div class="modal-header">
+
+        <!-- Contenedor visual: modal header title -->
         <div class="modal-header-title">
           <span class="modal-badge-id">Solicitud #{{ solicitudDetalle.id_solicitud }}</span>
+          <!-- Encabezado jerárquico (H3) de la sección -->
           <h3>Detalle de Solicitud de Membresía / Reactivación</h3>
         </div>
+        <!-- Acción interactiva: cerrar Modal Detalle -->
         <button class="btn-close" (click)="cerrarModalDetalle()">✕</button>
       </div>
 
+      <!-- Contenedor visual: modal body -->
       <div class="modal-body modal-body-scrollable">
+
+        <!-- Contenedor visual: detalle grid -->
         <div class="detalle-grid">
 
           <!-- COLUMNA IZQUIERDA: INFORMACIÓN DE LA SOLICITUD Y ALUMNO -->
           <div class="detalle-info-col">
 
+            <!-- Contenedor visual: info group box -->
             <div class="info-group-box">
+              <!-- Encabezado jerárquico (H4) de la sección -->
               <h4 class="info-group-title">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -457,22 +581,30 @@
                 </svg>
                 Datos del Estudiante
               </h4>
+
+              <!-- Contenedor visual: info row -->
               <div class="info-row">
                 <span class="info-lbl">Estudiante:</span>
                 <span class="info-val fw-bold">{{ solicitudDetalle.estudianteNombre || 'Estudiante #' +
                   solicitudDetalle.id_estudiante }}</span>
               </div>
+
+              <!-- Contenedor visual: info row -->
               <div class="info-row">
                 <span class="info-lbl">DNI:</span>
                 <span class="info-val">{{ solicitudDetalle.estudianteDni || '-' }}</span>
               </div>
+
+              <!-- Contenedor visual: info row -->
               <div class="info-row">
                 <span class="info-lbl">Correo / Usuario:</span>
                 <span class="info-val text-primary">{{ solicitudDetalle.username || '-' }}</span>
               </div>
             </div>
 
+            <!-- Contenedor visual: info group box -->
             <div class="info-group-box">
+              <!-- Encabezado jerárquico (H4) de la sección -->
               <h4 class="info-group-title">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <rect x="2" y="5" width="20" height="14" rx="2"></rect>
@@ -480,6 +612,8 @@
                 </svg>
                 Datos del Depósito / Pago
               </h4>
+
+              <!-- Contenedor visual: info row -->
               <div class="info-row">
                 <span class="info-lbl">Método de Pago:</span>
                 <span class="info-val">
@@ -488,18 +622,26 @@
                   </span>
                 </span>
               </div>
+
+              <!-- Contenedor visual: info row -->
               <div class="info-row highlight-row">
                 <span class="info-lbl">N° de Operación:</span>
                 <span class="info-val operacion-code">{{ solicitudDetalle.num_operacion }}</span>
               </div>
+
+              <!-- Contenedor visual: info row -->
               <div class="info-row">
                 <span class="info-lbl">Monto Declarado:</span>
                 <span class="info-val monto-highlight">S/ {{ solicitudDetalle.monto | number:'1.2-2' }}</span>
               </div>
+
+              <!-- Contenedor visual: info row -->
               <div class="info-row">
                 <span class="info-lbl">Fecha de Subida:</span>
                 <span class="info-val">{{ solicitudDetalle.fecha_subida || '-' }}</span>
               </div>
+
+              <!-- Contenedor visual: info row -->
               <div class="info-row">
                 <span class="info-lbl">Estado Actual:</span>
                 <span class="info-val">
@@ -512,6 +654,8 @@
                   </span>
                 </span>
               </div>
+
+              <!-- Contenedor visual: info row -->
               <div class="info-row" *ngIf="solicitudDetalle.fecha_revision">
                 <span class="info-lbl">Fecha Revisión:</span>
                 <span class="info-val">{{ solicitudDetalle.fecha_revision }}</span>
@@ -520,6 +664,7 @@
 
             <!-- OBSERVACIONES -->
             <div class="info-group-box" *ngIf="solicitudDetalle.observacion">
+              <!-- Encabezado jerárquico (H4) de la sección -->
               <h4 class="info-group-title">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -535,7 +680,10 @@
 
           <!-- COLUMNA DERECHA: VISOR DEL COMPROBANTE -->
           <div class="detalle-voucher-col">
+
+            <!-- Contenedor visual: voucher box header -->
             <div class="voucher-box-header">
+              <!-- Encabezado jerárquico (H4) de la sección -->
               <h4>Comprobante de Pago (Voucher / Captura)</h4>
               <a *ngIf="solicitudDetalle.imagen_comprobante && comprobanteObjectUrl"
                 href="#" (click)="abrirComprobanteEnNuevaPestana($event)"
@@ -553,6 +701,8 @@
             <div *ngIf="solicitudDetalle.imagen_comprobante && cargandoComprobante" class="voucher-empty">
               <p>Cargando comprobante protegido...</p>
             </div>
+
+            <!-- Contenedor visual: voucher empty -->
             <div *ngIf="solicitudDetalle.imagen_comprobante && !cargandoComprobante && errorComprobante" class="voucher-empty">
               <p>{{ errorComprobante }}</p>
             </div>
@@ -571,6 +721,8 @@
             <!-- PDF -->
             <div *ngIf="solicitudDetalle.imagen_comprobante && !cargandoComprobante && !errorComprobante && comprobanteObjectUrl && esPdf(solicitudDetalle.imagen_comprobante)"
               class="voucher-pdf-wrapper">
+
+              <!-- Contenedor visual: pdf icon card -->
               <div class="pdf-icon-card">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D32F2F" stroke-width="2">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -598,15 +750,19 @@
         </div>
       </div>
 
+      <!-- Contenedor visual: modal footer -->
       <div class="modal-footer">
         <ng-container *ngIf="solicitudDetalle.estado.toLowerCase() === 'pendiente'">
+          <!-- Acción interactiva: aprobar Desde Detalle -->
           <button class="btn-aprobar btn-modal-action" (click)="aprobarDesdeDetalle()">
             ✓ Aprobar Pago y Reactivar
           </button>
+          <!-- Acción interactiva: rechazar Desde Detalle -->
           <button class="btn-rechazar btn-modal-action" (click)="rechazarDesdeDetalle()">
             ✕ Rechazar con Observación
           </button>
         </ng-container>
+        <!-- Acción interactiva: cerrar Modal Detalle -->
         <button class="btn-secundario" (click)="cerrarModalDetalle()">Cerrar</button>
       </div>
     </div>

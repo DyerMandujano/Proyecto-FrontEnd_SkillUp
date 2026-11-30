@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/curso/registrar-curso/registrar-curso.component.ts
+ * Implementa la lógica y tipado del módulo registrar curso component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -6,6 +11,10 @@ import { Curso } from '../../../models/curso.model';
 import { CursoService } from '../../../services/curso.service';
 import { DocenteHeaderComponent } from '../../docente-header/docente-header.component';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Registrar Curso Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-registrar-curso',
   standalone: true,
@@ -38,17 +47,26 @@ export class RegistrarCursoComponent implements OnInit {
     { id: 5, nombre: 'Soldadura' }
   ];
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private route: ActivatedRoute,
     private cursoService: CursoService,
     private router: Router
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.idDocente = Number(this.route.snapshot.paramMap.get('id'));
     this.nuevoCurso.idDocente = this.idDocente;
   }
 
+  /**
+   * Registra curso.
+   */
   registrarCurso(): void {
     this.nuevoCurso.fechaPublicacion = new Date().toISOString().split('T')[0];
 
@@ -63,17 +81,33 @@ export class RegistrarCursoComponent implements OnInit {
     });
   }
 
+  /** Estado interno o propiedad para subiendo imagen1. */
   subiendoImagen1: boolean = false;
+  /** Estado interno o propiedad para subiendo imagen2. */
   subiendoImagen2: boolean = false;
 
+  /**
+   * Obtiene url imagen.
+   * @param imagen parámetro de entrada (imagen).
+   * @returns resultado de tipo {@code string}.
+   */
   obtenerUrlImagen(imagen: string | null | undefined): string {
     return this.cursoService.obtenerUrlImagen(imagen);
   }
 
+  /**
+   * Manejar error imagen.
+   * @param event parámetro de entrada (event).
+   */
   manejarErrorImagen(event: Event): void {
     this.cursoService.manejarErrorImagen(event);
   }
 
+  /**
+   * Maneja el evento file selected.
+   * @param event parámetro de entrada (event).
+   * @param tipo parámetro de entrada (tipo).
+   */
   onFileSelected(event: any, tipo: number): void {
     const file: File = event.target.files[0];
     if (!file) return;
@@ -106,6 +140,9 @@ export class RegistrarCursoComponent implements OnInit {
     });
   }
 
+  /**
+   * Cancela.
+   */
   cancelar(): void {
     this.router.navigate(['/docente', this.idDocente]);
   }

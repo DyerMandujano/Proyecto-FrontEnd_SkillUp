@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/admin/admin.component.ts
+ * Implementa la lógica y tipado del módulo admin component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,6 +18,10 @@ import { SolicitudPagoService, obtenerUrlComprobante } from '../../services/soli
 import { SolicitudPagoResponse, UsuarioAdmin, MatriculaSeguimiento } from '../../models/admin.models';
 import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Admin Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-admin',
   standalone: true,
@@ -30,62 +39,96 @@ export class AdminComponent implements OnInit, OnDestroy {
 
   // Estados de carga y mensajes
   cargando: boolean = false;
+  /** Estado interno o propiedad para mensaje exito. */
   mensajeExito: string | null = null;
+  /** Estado interno o propiedad para mensaje error. */
   mensajeError: string | null = null;
 
   // ==========================================
   // HU17: SOLICITUDES DE PAGO
   // ==========================================
   solicitudes: SolicitudPagoResponse[] = [];
+  /** Estado interno o propiedad para filtro estado pago. */
   filtroEstadoPago: string = 'todos';
+  /** Estado interno o propiedad para solicitud seleccionada. */
   solicitudSeleccionada: SolicitudPagoResponse | null = null;
+  /** Estado interno o propiedad para modal rechazo abierto. */
   modalRechazoAbierto: boolean = false;
+  /** Estado interno o propiedad para motivo rechazo. */
   motivoRechazo: string = '';
+  /** Estado interno o propiedad para error rechazo. */
   errorRechazo: string | null = null;
 
   // Modal detalle completo de solicitud y comprobante
   modalDetalleAbierto: boolean = false;
+  /** Estado interno o propiedad para solicitud detalle. */
   solicitudDetalle: SolicitudPagoResponse | null = null;
+  /** Estado interno o propiedad para comprobante object url. */
   comprobanteObjectUrl: string | null = null;
+  /** Estado interno o propiedad para comprobante safe url. */
   comprobanteSafeUrl: SafeUrl | null = null;
+  /** Estado interno o propiedad para cargando comprobante. */
   cargandoComprobante: boolean = false;
+  /** Estado interno o propiedad para error comprobante. */
   errorComprobante: string | null = null;
 
   // ==========================================
   // HU18: GESTIÓN DE USUARIOS
   // ==========================================
   usuarios: UsuarioAdmin[] = [];
+  /** Estado interno o propiedad para filtro rol usuario. */
   filtroRolUsuario: string = 'todos';
+  /** Estado interno o propiedad para busqueda usuario. */
   busquedaUsuario: string = '';
 
   // ==========================================
   // HU19: SEGUIMIENTO DE MATRÍCULAS
   // ==========================================
   matriculas: MatriculaSeguimiento[] = [];
+  /** Estado interno o propiedad para busqueda matricula. */
   busquedaMatricula: string = '';
 
   // ==========================================
   // CONFIGURACIÓN DE PERFIL ADMIN
   // ==========================================
   modalConfiguracionAbierto: boolean = false;
+  /** Estado interno o propiedad para pestana perfil activa. */
   pestanaPerfilActiva: 'perfil' | 'password' | 'danger' = 'perfil';
+  /** Estado interno o propiedad para profile data. */
   profileData: Persona | null = null;
+  /** Estado interno o propiedad para max fecha nacimiento. */
   maxFechaNacimiento: string = '';
+  /** Estado interno o propiedad para min fecha nacimiento. */
   minFechaNacimiento: string = '1900-01-01';
+  /** Estado interno o propiedad para fecha nacimiento error. */
   fechaNacimientoError: string | null = null;
+  /** Estado interno o propiedad para fecha nacimiento touched. */
   fechaNacimientoTouched: boolean = false;
+  /** Estado interno o propiedad para nombres error. */
   nombresError: string | null = null;
+  /** Estado interno o propiedad para apellidos error. */
   apellidosError: string | null = null;
+  /** Estado interno o propiedad para guardando perfil. */
   guardandoPerfil: boolean = false;
 
+  /** Estado interno o propiedad para nueva password. */
   nuevaPassword: string = '';
+  /** Estado interno o propiedad para Confirma nueva password. */
   confirmarNuevaPassword: string = '';
+  /** Estado interno o propiedad para Muestra nueva password. */
   mostrarNuevaPassword: boolean = false;
+  /** Estado interno o propiedad para Muestra confirmar password. */
   mostrarConfirmarPassword: boolean = false;
+  /** Estado interno o propiedad para guardando password. */
   guardandoPassword: boolean = false;
+  /** Estado interno o propiedad para password success. */
   passwordSuccess: string | null = null;
+  /** Estado interno o propiedad para password error. */
   passwordError: string | null = null;
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private adminService: AdminService,
     private authService: AuthService,
@@ -96,16 +139,26 @@ export class AdminComponent implements OnInit, OnDestroy {
     private router: Router
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on destroy.
+   */
   ngOnDestroy(): void {
     this.liberarComprobanteUrl();
   }
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.calcularMaxFechaNacimiento();
     this.adminActual = this.authService.getCurrentUser();
     this.cargarDatosDashboard();
   }
 
+  /**
+   * Cambia seccion.
+   * @param seccion parámetro de entrada (seccion).
+   */
   cambiarSeccion(seccion: 'dashboard' | 'pagos' | 'usuarios' | 'matriculas'): void {
     this.seccionActiva = seccion;
     this.limpiarMensajes();
@@ -121,11 +174,17 @@ export class AdminComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Cierra sesion.
+   */
   cerrarSesion(): void {
     this.authService.logout();
     this.router.navigate(['/login']);
   }
 
+  /**
+   * Limpia mensajes.
+   */
   limpiarMensajes(): void {
     this.mensajeExito = null;
     this.mensajeError = null;
@@ -135,11 +194,18 @@ export class AdminComponent implements OnInit, OnDestroy {
   // DASHBOARD
   // ==========================================
   totalUsuarios: number = 0;
+  /** Estado interno o propiedad para total estudiantes. */
   totalEstudiantes: number = 0;
+  /** Estado interno o propiedad para total docentes. */
   totalDocentes: number = 0;
+  /** Estado interno o propiedad para pagos pendientes. */
   pagosPendientes: number = 0;
+  /** Estado interno o propiedad para total matriculas. */
   totalMatriculas: number = 0;
 
+  /**
+   * Carga datos dashboard.
+   */
   cargarDatosDashboard(): void {
     this.cargando = true;
     this.adminService.listarUsuarios().subscribe({
@@ -189,6 +255,10 @@ export class AdminComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Aprueba solicitud.
+   * @param s parámetro de entrada (s).
+   */
   aprobarSolicitud(s: SolicitudPagoResponse): void {
     if (!confirm(`¿Está seguro de APROBAR el pago del comprobante #${s.num_operacion}? La cuenta del estudiante será reactivada por 30 días.`)) {
       return;
@@ -206,6 +276,10 @@ export class AdminComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Abre modal rechazo.
+   * @param s parámetro de entrada (s).
+   */
   abrirModalRechazo(s: SolicitudPagoResponse): void {
     this.solicitudSeleccionada = s;
     this.motivoRechazo = '';
@@ -213,6 +287,9 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.modalRechazoAbierto = true;
   }
 
+  /**
+   * Cierra modal rechazo.
+   */
   cerrarModalRechazo(): void {
     this.modalRechazoAbierto = false;
     this.solicitudSeleccionada = null;
@@ -220,6 +297,9 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.errorRechazo = null;
   }
 
+  /**
+   * Confirma rechazo.
+   */
   confirmarRechazo(): void {
     if (!this.motivoRechazo || this.motivoRechazo.trim() === '') {
       this.errorRechazo = 'El motivo u observación de rechazo es obligatorio (HU17).';
@@ -241,6 +321,10 @@ export class AdminComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Abre modal detalle.
+   * @param s parámetro de entrada (s).
+   */
   abrirModalDetalle(s: SolicitudPagoResponse): void {
     this.liberarComprobanteUrl();
     this.solicitudDetalle = s;
@@ -269,6 +353,9 @@ export class AdminComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Cierra modal detalle.
+   */
   cerrarModalDetalle(): void {
     this.modalDetalleAbierto = false;
     this.solicitudDetalle = null;
@@ -277,6 +364,10 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.liberarComprobanteUrl();
   }
 
+  /**
+   * Abre comprobante en nueva pestana.
+   * @param event parámetro de entrada (event).
+   */
   abrirComprobanteEnNuevaPestana(event?: Event): void {
     if (event) {
       event.preventDefault();
@@ -286,6 +377,9 @@ export class AdminComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Liberar comprobante url.
+   */
   private liberarComprobanteUrl(): void {
     if (this.comprobanteObjectUrl && typeof URL !== 'undefined') {
       URL.revokeObjectURL(this.comprobanteObjectUrl);
@@ -294,6 +388,9 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.comprobanteSafeUrl = null;
   }
 
+  /**
+   * Rechaza desde detalle.
+   */
   rechazarDesdeDetalle(): void {
     if (!this.solicitudDetalle) return;
     const s = this.solicitudDetalle;
@@ -301,6 +398,9 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.abrirModalRechazo(s);
   }
 
+  /**
+   * Aprueba desde detalle.
+   */
   aprobarDesdeDetalle(): void {
     if (!this.solicitudDetalle) return;
     const s = this.solicitudDetalle;
@@ -308,10 +408,20 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.aprobarSolicitud(s);
   }
 
+  /**
+   * Obtiene url comprobante.
+   * @param ruta parámetro de entrada (ruta).
+   * @returns resultado de tipo {@code string}.
+   */
   obtenerUrlComprobante(ruta: string | undefined): string {
     return obtenerUrlComprobante(ruta);
   }
 
+  /**
+   * Verifica si es pdf.
+   * @param ruta parámetro de entrada (ruta).
+   * @returns resultado de tipo {@code boolean}.
+   */
   esPdf(ruta: string | undefined): boolean {
     if (!ruta) return false;
     return ruta.toLowerCase().endsWith('.pdf');
@@ -335,6 +445,10 @@ export class AdminComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Cambia estado.
+   * @param u parámetro de entrada (u).
+   */
   cambiarEstado(u: UsuarioAdmin): void {
     const nuevoEstado = u.estado === 1 ? 0 : 1;
     const accion = nuevoEstado === 1 ? 'reactivar' : 'desactivar';
@@ -374,6 +488,9 @@ export class AdminComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Exporta matriculas excel.
+   */
   exportarMatriculasExcel(): void {
     if (this.matriculas.length === 0) {
       alert('No hay registros de matrícula para exportar.');
@@ -408,10 +525,16 @@ export class AdminComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Cierra modal configuracion.
+   */
   cerrarModalConfiguracion(): void {
     this.modalConfiguracionAbierto = false;
   }
 
+  /**
+   * Calcula max fecha nacimiento.
+   */
   calcularMaxFechaNacimiento(): void {
     const hoy = new Date();
     const anioMax = hoy.getFullYear() - 12;
@@ -420,6 +543,11 @@ export class AdminComponent implements OnInit, OnDestroy {
     this.maxFechaNacimiento = `${anioMax}-${mes}-${dia}`;
   }
 
+  /**
+   * Verifica si es mayor de edad.
+   * @param fechaStr parámetro de entrada (fecha str).
+   * @returns resultado de tipo {@code boolean}.
+   */
   esMayorDeEdad(fechaStr: string | undefined | null): boolean {
     if (!fechaStr) return false;
     const partes = fechaStr.split('-');
@@ -437,6 +565,10 @@ export class AdminComponent implements OnInit, OnDestroy {
     return edad >= 12;
   }
 
+  /**
+   * Valida fecha nacimiento.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarFechaNacimiento(): boolean {
     const fecha = this.profileData?.fechaDeNacimiento;
     if (!fecha) {
@@ -456,11 +588,18 @@ export class AdminComponent implements OnInit, OnDestroy {
     return true;
   }
 
+  /**
+   * Maneja el evento fecha nacimiento change.
+   */
   onFechaNacimientoChange(): void {
     this.fechaNacimientoTouched = true;
     this.validarFechaNacimiento();
   }
 
+  /**
+   * Valida nombres.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarNombres(): boolean {
     const nom = (this.profileData?.nombres || '').trim();
     if (!nom) {
@@ -479,6 +618,10 @@ export class AdminComponent implements OnInit, OnDestroy {
     return true;
   }
 
+  /**
+   * Valida apellidos.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarApellidos(): boolean {
     const ape = (this.profileData?.apellidos || '').trim();
     if (!ape) {
@@ -497,6 +640,9 @@ export class AdminComponent implements OnInit, OnDestroy {
     return true;
   }
 
+  /**
+   * Pass validations.
+   */
   get passValidations() {
     const p = this.nuevaPassword || '';
     return {
@@ -509,16 +655,26 @@ export class AdminComponent implements OnInit, OnDestroy {
     };
   }
 
+  /**
+   * Verifica si password cambio valida.
+   * @returns resultado de tipo {@code boolean}.
+   */
   get isPasswordCambioValida(): boolean {
     const v = this.passValidations;
     return v.minLength && v.hasUpper && v.hasLower && v.hasNumber && v.hasSpecial && v.match;
   }
 
+  /**
+   * Valida password cambio.
+   */
   validarPasswordCambio(): void {
     this.passwordError = null;
     this.passwordSuccess = null;
   }
 
+  /**
+   * Maneja el evento cambiar password.
+   */
   onCambiarPassword(): void {
     if (!this.isPasswordCambioValida || !this.adminActual) return;
     this.guardandoPassword = true;
@@ -542,6 +698,10 @@ export class AdminComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Carga profile data.
+   * @param idPersona parámetro de entrada (id persona).
+   */
   loadProfileData(idPersona: number): void {
     this.usuarioService.obtenerPerfil(idPersona).subscribe({
       next: (data: Persona) => {
@@ -567,6 +727,9 @@ export class AdminComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Maneja el evento update profile.
+   */
   onUpdateProfile(): void {
     if (!this.profileData || !this.adminActual) return;
     this.limpiarMensajes();

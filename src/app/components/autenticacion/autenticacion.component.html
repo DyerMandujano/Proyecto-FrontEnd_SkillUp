@@ -1,10 +1,16 @@
+<!-- Contenedor visual: contenedor Principal -->
 <div class="contenedorPrincipal" id="contenedorPrincipal">
 
     <!-- =========== FORMULARIO DE REGISTRO =========== -->
     <div class="contenedor-formulario contenedor-registro" id="registro">
         
+        <!-- Formulario interactivo de captura de datos -->
         <form (ngSubmit)="onRegisterSubmit()" #registerForm="ngForm">
+
+            <!-- Contenedor visual: encabezado formulario -->
             <div class="encabezado-formulario">
+
+                <!-- Encabezado jerárquico (H1) de la sección -->
                 <h1>Crear una Cuenta</h1>
                 <span class="subtitulo-formulario">Usa tu información para registrarte en SkillUp</span>
             </div>
@@ -19,9 +25,12 @@
 
             <!-- Nombres -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-nombres">Nombres <span class="campo-requerido">*</span></label>
                 </div>
+                <!-- Control de entrada de formulario (Ej: Juan Carlos) -->
                 <input id="reg-nombres" class="input-formulario" type="text" placeholder="Ej: Juan Carlos" 
                        [(ngModel)]="registerData.nombres" name="nombres" 
                        (keypress)="soloLetras($event)"
@@ -29,6 +38,8 @@
                        (blur)="onNombreInput()"
                        [class.input-error]="nombreTouched && nombreError"
                        required />
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="nombreTouched && nombreError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -39,9 +50,12 @@
             
             <!-- Apellidos -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-apellidos">Apellidos <span class="campo-requerido">*</span></label>
                 </div>
+                <!-- Control de entrada de formulario (Ej: Pérez Rodríguez) -->
                 <input id="reg-apellidos" class="input-formulario" type="text" placeholder="Ej: Pérez Rodríguez" 
                        [(ngModel)]="registerData.apellidos" name="apellidos" 
                        (keypress)="soloLetras($event)"
@@ -49,6 +63,8 @@
                        (blur)="onApellidoInput()"
                        [class.input-error]="apellidoTouched && apellidoError"
                        required />
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="apellidoTouched && apellidoError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -59,9 +75,12 @@
 
             <!-- DNI (8 dígitos) -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-dni">DNI <span class="campo-requerido">*</span></label>
                 </div>
+                <!-- Control de entrada de formulario (Ej: 76346512) -->
                 <input id="reg-dni" class="input-formulario" type="text" placeholder="Ej: 76346512" 
                        [(ngModel)]="registerData.dni" name="dni" required maxlength="8" minlength="8" 
                        pattern="[0-9]{8}" inputmode="numeric" 
@@ -70,6 +89,8 @@
                        (blur)="onDniInput()"
                        [class.input-error]="dniTouched && dniError" />
                 <span *ngIf="!dniTouched || !dniError" class="indicacion-campo">* Debe tener exactamente 8 dígitos numéricos</span>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="dniTouched && dniError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -80,9 +101,12 @@
 
             <!-- Celular (Opcional - para recuperación de contraseña) -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-celular">Celular <span class="opcional-tag">(Opcional)</span></label>
                 </div>
+                <!-- Control de entrada de formulario (Ej: 987654321) -->
                 <input id="reg-celular" class="input-formulario" type="text" placeholder="Ej: 987654321" 
                        [(ngModel)]="registerData.celular" name="celular" maxlength="9"
                        (keypress)="soloNumeros($event)"
@@ -90,6 +114,8 @@
                        (blur)="onCelularInput()"
                        [class.input-error]="celularTouched && celularError" />
                 <span *ngIf="!celularTouched || !celularError" class="indicacion-campo">* Opcional: 9 dígitos (Perú).</span>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="celularTouched && celularError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -100,15 +126,20 @@
 
             <!-- Correo personal (Opcional - para recuperación por OTP) -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-correo-recuperacion">Correo personal <span class="opcional-tag">(Opcional)</span></label>
                 </div>
+                <!-- Control de entrada de formulario (Ej: tu.nombre@gmail.com) -->
                 <input id="reg-correo-recuperacion" class="input-formulario" type="email" placeholder="Ej: tu.nombre@gmail.com"
                        [(ngModel)]="registerData.correo_recuperacion" name="correo_recuperacion" maxlength="254"
                        (input)="onCorreoRecuperacionInput()"
                        (blur)="onCorreoRecuperacionInput()"
                        [class.input-error]="correoRecuperacionTouched && correoRecuperacionError" />
                 <span *ngIf="!correoRecuperacionTouched || !correoRecuperacionError" class="indicacion-campo">* Opcional: aquí recibirás el código si olvidas tu contraseña.</span>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="correoRecuperacionTouched && correoRecuperacionError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -138,10 +169,15 @@
             
             <!-- Contraseña -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-contrasenia">Contraseña <span class="campo-requerido">*</span></label>
                 </div>
+
+                <!-- Contenedor visual: campo password -->
                 <div class="campo-password">
+                    <!-- Control de entrada de formulario (input) -->
                     <input id="reg-contrasenia" class="input-formulario" 
                            [type]="mostrarContrasenia ? 'text' : 'password'" 
                            placeholder="Crea tu contraseña segura" 
@@ -151,6 +187,7 @@
                            (blur)="onPasswordInput()"
                            [class.input-error]="passwordTouched && registerData.contrasenia && !isPasswordValid"
                            required />
+                    <!-- Acción interactiva: toggle Mostrar Contrasenia -->
                     <button type="button" class="btn-toggle-ojito" (click)="toggleMostrarContrasenia()" [title]="mostrarContrasenia ? 'Ocultar contraseña' : 'Ver contraseña'">
                         <svg *ngIf="!mostrarContrasenia" class="icono-ojo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -161,6 +198,8 @@
                         </svg>
                     </button>
                 </div>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="passwordTouched && registerData.contrasenia && !isPasswordValid" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -170,18 +209,28 @@
 
                 <!-- Requisitos de seguridad de contraseña -->
                 <div *ngIf="registerData.contrasenia" class="requisitos-contrasenia">
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="passwordValidations.minLength">
                         <span class="icono-check">{{ passwordValidations.minLength ? '✓' : '•' }}</span> Mínimo 8 caracteres
                     </div>
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="passwordValidations.hasUpper">
                         <span class="icono-check">{{ passwordValidations.hasUpper ? '✓' : '•' }}</span> Al menos una mayúscula (A-Z)
                     </div>
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="passwordValidations.hasLower">
                         <span class="icono-check">{{ passwordValidations.hasLower ? '✓' : '•' }}</span> Al menos una minúscula (a-z)
                     </div>
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="passwordValidations.hasNumber">
                         <span class="icono-check">{{ passwordValidations.hasNumber ? '✓' : '•' }}</span> Al menos un número (0-9)
                     </div>
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="passwordValidations.hasSpecial">
                         <span class="icono-check">{{ passwordValidations.hasSpecial ? '✓' : '•' }}</span> Al menos un carácter especial (&#64;, #, $, %, etc.)
                     </div>
@@ -190,10 +239,15 @@
 
             <!-- Confirmación de Contraseña -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-confirmar">Verificar contraseña <span class="campo-requerido">*</span></label>
                 </div>
+
+                <!-- Contenedor visual: campo password -->
                 <div class="campo-password">
+                    <!-- Control de entrada de formulario (input) -->
                     <input id="reg-confirmar" class="input-formulario" 
                            [type]="mostrarConfirmarContrasenia ? 'text' : 'password'" 
                            placeholder="Repite tu contraseña exactamente" 
@@ -203,6 +257,7 @@
                            (blur)="onConfirmarPasswordInput()"
                            [class.input-error]="confirmarPasswordTouched && passwordMismatchError"
                            required />
+                    <!-- Acción interactiva: toggle Mostrar Confirmar Contrasenia -->
                     <button type="button" class="btn-toggle-ojito" (click)="toggleMostrarConfirmarContrasenia()" [title]="mostrarConfirmarContrasenia ? 'Ocultar contraseña' : 'Ver contraseña'">
                         <svg *ngIf="!mostrarConfirmarContrasenia" class="icono-ojo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -213,12 +268,16 @@
                         </svg>
                     </button>
                 </div>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="confirmarPasswordTouched && passwordMismatchError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
                     </svg>
                     <span>{{ passwordMismatchError }}</span>
                 </div>
+
+                <!-- Contenedor visual: mensaje exito campo -->
                 <div *ngIf="registerData.confirmar_contrasenia && !passwordMismatchError && registerData.contrasenia === registerData.confirmar_contrasenia" class="mensaje-exito-campo">
                     ✓ Las contraseñas coinciden perfectamente
                 </div>
@@ -226,9 +285,12 @@
 
             <!-- Fecha de Nacimiento -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="fecha_nac">Fecha de Nacimiento <span class="campo-requerido">*</span></label>
                 </div>
+                <!-- Control de entrada de formulario (input) -->
                 <input class="input-formulario" id="fecha_nac" type="date" 
                        [(ngModel)]="registerData.fecha_nacimiento" name="fecha_nacimiento" 
                        [max]="maxFechaNacimiento"
@@ -239,6 +301,8 @@
                        [class.input-error]="fechaNacimientoTouched && fechaNacimientoError"
                        required />
                 <span *ngIf="!fechaNacimientoTouched || !fechaNacimientoError" class="indicacion-campo">* Debes tener al menos 12 años</span>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="fechaNacimientoTouched && fechaNacimientoError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -249,9 +313,12 @@
             
             <!-- Género -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-genero">Género <span class="campo-requerido">*</span></label>
                 </div>
+                <!-- Control de entrada de formulario (genero) -->
                 <select id="reg-genero" class="input-formulario" [(ngModel)]="registerData.genero" name="genero" 
                         (change)="validarGenero()" (blur)="validarGenero()"
                         [class.input-error]="generoTouched && generoError" required>
@@ -260,6 +327,8 @@
                     <option value="Femenino">Femenino</option>
                     <option value="Otro">Otro</option>
                 </select>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="generoTouched && generoError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -270,19 +339,27 @@
             
             <!-- Roles -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta">¿Cuál será tu rol? <span class="campo-requerido">*</span></label>
                 </div>
+
+                <!-- Contenedor visual: roles radio -->
                 <div class="roles-radio">
                     <label class="radio-opcion">
+                        <!-- Control de entrada de formulario (rol) -->
                         <input type="radio" name="rol" value="estudiante" id="rolEstudiante" [(ngModel)]="registerData.rol" (change)="onRolChange('estudiante')" required> 
                         <span class="radio-texto">Soy Estudiante</span>
                     </label>
                     <label class="radio-opcion">
+                        <!-- Control de entrada de formulario (rol) -->
                         <input type="radio" name="rol" value="docente" id="rolDocente" [(ngModel)]="registerData.rol" (change)="onRolChange('docente')" required> 
                         <span class="radio-texto">Soy Docente</span>
                     </label>
                 </div>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="rolTouched && rolError" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -293,9 +370,12 @@
 
             <!-- Campos condicionales Estudiante -->
             <div id="camposEstudiante" class="campo-formulario csp-s1">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-nivel">Nivel Educativo</label>
                 </div>
+                <!-- Control de entrada de formulario (nivel_educativo) -->
                 <select id="reg-nivel" class="input-formulario" [(ngModel)]="registerData.nivel_educativo" name="nivel_educativo">
                     <option value="" disabled selected>Selecciona tu Nivel Educativo</option>
                     <option value="Secundaria">Secundaria</option>
@@ -306,9 +386,12 @@
 
             <!-- Campos condicionales Docente -->
             <div id="camposDocente" class="campo-formulario csp-s1">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="reg-especialidad">Especialidad <span class="campo-requerido">*</span></label>
                 </div>
+                <!-- Control de entrada de formulario (especialidad) -->
                 <select id="reg-especialidad" class="input-formulario input-separado" [(ngModel)]="registerData.especialidad" name="especialidad">
                     <option value="" disabled selected>Selecciona tu Especialidad</option>
                     <option value="Desarrollo de Software">Desarrollo de Software</option>
@@ -326,9 +409,11 @@
                     <option value="Otra Especialidad">Otra Especialidad</option>
                 </select>
 
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera csp-s2">
                     <label class="campo-etiqueta" for="reg-grado">Grado Académico <span class="campo-requerido">*</span></label>
                 </div>
+                <!-- Control de entrada de formulario (grado_academico) -->
                 <select id="reg-grado" class="input-formulario" [(ngModel)]="registerData.grado_academico" name="grado_academico">
                     <option value="" disabled selected>Selecciona tu Grado Académico</option>
                     <option value="Técnico / Titulado Técnico">Técnico / Titulado Técnico</option>
@@ -346,6 +431,8 @@
                 </svg>
                 <span>{{ registroExitoso }}</span>
             </div>
+
+            <!-- Contenedor visual: mensaje error general -->
             <div *ngIf="registroError" class="mensaje-error-general">
                 <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -364,8 +451,13 @@
     <!-- =========== FORMULARIO DE INICIO DE SESIÓN =========== -->
     <div class="contenedor-formulario contenedor-inicio-sesion" id="iniciar">
         
+        <!-- Formulario interactivo de captura de datos -->
         <form (ngSubmit)="onLoginSubmit()" #loginForm="ngForm">
+
+            <!-- Contenedor visual: encabezado formulario -->
             <div class="encabezado-formulario">
+
+                <!-- Encabezado jerárquico (H1) de la sección -->
                 <h1>Iniciar Sesión</h1>
                 <span class="subtitulo-formulario">Accede con tus credenciales a SkillUp</span>
             </div>
@@ -378,24 +470,35 @@
                 <span>{{ mensajeExitoLogin }}</span>
             </div>
             
+            <!-- Contenedor visual: campo formulario -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="login-username">Correo</label>
                 </div>
+                <!-- Control de entrada de formulario (Ej: usuario@skillup.pe) -->
                 <input id="login-username" class="input-formulario" type="text" placeholder="Ej: usuario@skillup.pe" 
                        [(ngModel)]="loginData.username" name="username_login" (input)="onLoginUsernameInput()" required />
             </div>
             
+            <!-- Contenedor visual: campo formulario -->
             <div class="campo-formulario">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
                     <label class="campo-etiqueta" for="login-password">Contraseña</label>
                 </div>
+
+                <!-- Contenedor visual: campo password -->
                 <div class="campo-password">
+                    <!-- Control de entrada de formulario (input) -->
                     <input id="login-password" class="input-formulario" 
                            [type]="mostrarLoginContrasenia ? 'text' : 'password'" 
                            placeholder="Ingresa tu contraseña" 
                            [(ngModel)]="loginData.contrasenia" 
                            name="contrasenia_login" [disabled]="esUsuarioActualBloqueado" required />
+                    <!-- Acción interactiva: toggle Mostrar Login Contrasenia -->
                     <button type="button" class="btn-toggle-ojito" (click)="toggleMostrarLoginContrasenia()" 
                             [title]="mostrarLoginContrasenia ? 'Ocultar contraseña' : 'Ver contraseña'" 
                             [disabled]="esUsuarioActualBloqueado">
@@ -451,9 +554,11 @@
                 <span>{{ loginError }}</span>
             </div>
             
+            <!-- Contenedor visual: contenedor olvido contrasenia -->
             <div class="contenedor-olvido-contrasenia">
                 <a href="javascript:void(0)" class="enlace-olvido" (click)="abrirModalRecuperar()">¿Olvidaste tu contraseña?</a>
             </div>
+            <!-- Botón de control: btn -->
             <button class="btn btn-login" type="submit" [disabled]="!loginForm.valid || esUsuarioActualBloqueado || cargandoLogin || (mostrarCaptcha && usuarioBloqueado === (loginData.username || '').trim().toLowerCase() && !captchaValido)">
                 <span *ngIf="cargandoLogin" class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
                 {{ cargandoLogin ? 'Verificando...' : 'Ingresar' }}
@@ -463,15 +568,27 @@
 
     <!-- =========== PANELES DE ANIMACIÓN =========== -->
     <div class="contenedor-superposicion">
+
+        <!-- Contenedor visual: superposicion -->
         <div class="superposicion">
+
+            <!-- Contenedor visual: panel superposicion -->
             <div class="panel-superposicion superposicion-izquierda">
+
+                <!-- Encabezado jerárquico (H2) de la sección -->
                 <h2 class="encabezado-panel">¡Bienvenido de Nuevo!</h2>
                 <p class="texto-panel">Para seguir conectado con nosotros, por favor inicia sesión con tu información personal.</p>
+                <!-- Acción interactiva: ir ALogin -->
                 <button class="btn fantasma" id="botonInicioSesion" (click)="irALogin()">Ingresar</button>
             </div>
+
+            <!-- Contenedor visual: panel superposicion -->
             <div class="panel-superposicion superposicion-derecha">
+
+                <!-- Encabezado jerárquico (H2) de la sección -->
                 <h2 class="encabezado-panel">¡Hola, Amigo!</h2>
                 <p class="texto-panel">Ingresa tus datos personales y comienza esta aventura con nosotros.</p>
+                <!-- Acción interactiva: ir ARegistro -->
                 <button class="btn fantasma" id="botonRegistro" (click)="irARegistro()">Registrarse</button>
             </div>
         </div>
@@ -481,18 +598,24 @@
 
 <!-- =========== MODAL RECUPERACIÓN DE CONTRASEÑA (HU-22) =========== -->
 <div *ngIf="modalRecuperarAbierto" class="modal-backdrop-recuperar" (click)="cerrarModalRecuperar()">
+
+    <!-- Contenedor visual: modal card recuperar -->
     <div class="modal-card-recuperar" (click)="$event.stopPropagation()">
         <!-- Botón Cerrar -->
         <button type="button" class="btn-cerrar-modal" (click)="cerrarModalRecuperar()" aria-label="Cerrar modal">&times;</button>
 
         <!-- Cabecera del Modal -->
         <div class="modal-recuperar-header">
+
+            <!-- Contenedor visual: icono seguridad -->
             <div class="icono-seguridad">
                 <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
                     <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
                 </svg>
             </div>
+
+            <!-- Encabezado jerárquico (H2) de la sección -->
             <h2>Recuperación de Contraseña</h2>
         </div>
 
@@ -502,8 +625,10 @@
                 Ingresa tu usuario, DNI o correo personal de recuperación. Si existe una cuenta con correo registrado, te enviaremos un código de 6 dígitos.
             </p>
 
+            <!-- Contenedor visual: campo recuperar -->
             <div class="campo-recuperar">
                 <label for="idRecuperar">Usuario, DNI o correo personal</label>
+                <!-- Control de entrada de formulario (input) -->
                 <input id="idRecuperar" type="text" class="input-formulario" 
                        placeholder="Ej: 76543210@skillup.pe, 76543210 o tu.correo@gmail.com" 
                        [(ngModel)]="identificadorRecuperar" 
@@ -511,12 +636,16 @@
                        [disabled]="cargandoRecuperar" />
             </div>
 
+            <!-- Contenedor visual: mensaje error -->
             <div *ngIf="errorRecuperar" class="mensaje-error">
                 {{ errorRecuperar }}
             </div>
 
+            <!-- Contenedor visual: modal recuperar actions -->
             <div class="modal-recuperar-actions">
+                <!-- Acción interactiva: cerrar Modal Recuperar -->
                 <button type="button" class="btn btn-secundario" (click)="cerrarModalRecuperar()" [disabled]="cargandoRecuperar">Cancelar</button>
+                <!-- Acción interactiva: verificar Identificador Recuperar -->
                 <button type="button" class="btn" (click)="verificarIdentificadorRecuperar()" [disabled]="cargandoRecuperar || !identificadorRecuperar.trim()">
                     {{ cargandoRecuperar ? 'Enviando código...' : 'Enviar código al correo' }}
                 </button>
@@ -525,19 +654,26 @@
 
         <!-- PASO 2: Validación del Código OTP de 6 dígitos -->
         <div *ngIf="pasoRecuperar === 2" class="modal-recuperar-body">
+
+            <!-- Contenedor visual: alerta usuario encontrado -->
             <div *ngIf="mensajeInfoRecuperar" class="alerta-usuario-encontrado">
                 {{ mensajeInfoRecuperar }}
             </div>
 
+            <!-- Contenedor visual: campo recuperar -->
             <div class="campo-recuperar">
+
+                <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera" style="display:flex;justify-content:space-between;align-items:center;">
                     <label for="otpRecuperar">Código de verificación (6 dígitos)</label>
+                    <!-- Botón de control: btn secundario -->
                     <button type="button" class="btn-secundario" style="padding:4px 10px;font-size:0.75rem;border-radius:6px;cursor:pointer;"
                             (click)="reenviarCodigoRecuperar()"
                             [disabled]="cargandoRecuperar || segundosReenvio > 0">
                         {{ segundosReenvio > 0 ? 'Reenviar en ' + segundosReenvio + 's' : 'Reenviar código' }}
                     </button>
                 </div>
+                <!-- Control de entrada de formulario (input) -->
                 <input id="otpRecuperar" type="text" class="input-formulario"
                        maxlength="6" inputmode="numeric" autocomplete="one-time-code"
                        placeholder="Ej: 123456"
@@ -548,12 +684,16 @@
                        [disabled]="cargandoRecuperar" />
             </div>
 
+            <!-- Contenedor visual: mensaje error -->
             <div *ngIf="errorRecuperar" class="mensaje-error">
                 {{ errorRecuperar }}
             </div>
 
+            <!-- Contenedor visual: modal recuperar actions -->
             <div class="modal-recuperar-actions">
+                <!-- Acción interactiva: paso Recuperar = 1; error Recuperar = null -->
                 <button type="button" class="btn btn-secundario" (click)="pasoRecuperar = 1; errorRecuperar = null" [disabled]="cargandoRecuperar">Atrás</button>
+                <!-- Acción interactiva: validar Codigo Recuperar -->
                 <button type="button" class="btn" (click)="validarCodigoRecuperar()"
                         [disabled]="cargandoRecuperar || !codigoOtpRecuperar || codigoOtpRecuperar.trim().length !== 6">
                     {{ cargandoRecuperar ? 'Verificando...' : 'Verificar código' }}
@@ -563,6 +703,8 @@
 
         <!-- PASO 3: Nueva Contraseña (solo tras verificar el código) -->
         <div *ngIf="pasoRecuperar === 3" class="modal-recuperar-body">
+
+            <!-- Contenedor visual: alerta usuario encontrado -->
             <div class="alerta-usuario-encontrado">
                 ✓ Código verificado correctamente. Ahora define tu nueva contraseña.
             </div>
@@ -574,13 +716,17 @@
             <!-- Nueva Contraseña -->
             <div class="campo-recuperar">
                 <label>Nueva Contraseña <span class="campo-requerido">*</span></label>
+
+                <!-- Contenedor visual: campo contrasenia modal -->
                 <div class="campo-contrasenia-modal">
+                    <!-- Control de entrada de formulario (input) -->
                     <input class="input-formulario" [type]="mostrarNuevaClave ? 'text' : 'password'" 
                            placeholder="Crea tu contraseña segura" 
                            [(ngModel)]="nuevaContraseniaRecuperar"
                            (input)="recuperarPasswordTouched = true; errorRecuperar = null"
                            (blur)="recuperarPasswordTouched = true"
                            [class.input-error]="recuperarPasswordTouched && nuevaContraseniaRecuperar && !isRecuperarPasswordValid" />
+                    <!-- Acción interactiva: toggle Mostrar Nueva Clave -->
                     <button type="button" class="btn-toggle-ojito" (click)="toggleMostrarNuevaClave()" [attr.aria-label]="mostrarNuevaClave ? 'Ocultar contraseña' : 'Ver contraseña'">
                         <svg *ngIf="!mostrarNuevaClave" class="icono-ojo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -591,6 +737,8 @@
                         </svg>
                     </button>
                 </div>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="recuperarPasswordTouched && nuevaContraseniaRecuperar && !isRecuperarPasswordValid" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
@@ -600,18 +748,28 @@
 
                 <!-- Requisitos de seguridad en tiempo real -->
                 <div *ngIf="nuevaContraseniaRecuperar" class="requisitos-contrasenia">
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.minLength">
                         <span class="icono-check">{{ recuperarPasswordValidations.minLength ? '✓' : '•' }}</span> Mínimo 8 caracteres
                     </div>
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.hasUpper">
                         <span class="icono-check">{{ recuperarPasswordValidations.hasUpper ? '✓' : '•' }}</span> Al menos una mayúscula (A-Z)
                     </div>
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.hasLower">
                         <span class="icono-check">{{ recuperarPasswordValidations.hasLower ? '✓' : '•' }}</span> Al menos una minúscula (a-z)
                     </div>
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.hasNumber">
                         <span class="icono-check">{{ recuperarPasswordValidations.hasNumber ? '✓' : '•' }}</span> Al menos un número (0-9)
                     </div>
+
+                    <!-- Contenedor visual: requisito item -->
                     <div class="requisito-item" [class.cumplido]="recuperarPasswordValidations.hasSpecial">
                         <span class="icono-check">{{ recuperarPasswordValidations.hasSpecial ? '✓' : '•' }}</span> Al menos un carácter especial (&#64;, #, $, %, etc.)
                     </div>
@@ -621,7 +779,10 @@
             <!-- Confirmar Contraseña -->
             <div class="campo-recuperar">
                 <label>Confirmar Contraseña <span class="campo-requerido">*</span></label>
+
+                <!-- Contenedor visual: campo contrasenia modal -->
                 <div class="campo-contrasenia-modal">
+                    <!-- Control de entrada de formulario (input) -->
                     <input class="input-formulario" [type]="mostrarConfirmarClave ? 'text' : 'password'" 
                            placeholder="Repita la nueva contraseña" 
                            [(ngModel)]="confirmarContraseniaRecuperar"
@@ -629,6 +790,7 @@
                            (blur)="recuperarConfirmarTouched = true"
                            [class.input-error]="recuperarConfirmarTouched && confirmarContraseniaRecuperar && nuevaContraseniaRecuperar !== confirmarContraseniaRecuperar"
                            (keyup.enter)="confirmarCambioContrasenia()" />
+                    <!-- Acción interactiva: toggle Mostrar Confirmar Clave -->
                     <button type="button" class="btn-toggle-ojito" (click)="toggleMostrarConfirmarClave()" [attr.aria-label]="mostrarConfirmarClave ? 'Ocultar contraseña' : 'Ver contraseña'">
                         <svg *ngIf="!mostrarConfirmarClave" class="icono-ojo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -639,23 +801,31 @@
                         </svg>
                     </button>
                 </div>
+
+                <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="recuperarConfirmarTouched && confirmarContraseniaRecuperar && nuevaContraseniaRecuperar !== confirmarContraseniaRecuperar" class="mensaje-error-campo">
                     <svg class="icono-alerta" viewBox="0 0 20 20" fill="currentColor">
                         <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd" />
                     </svg>
                     <span>Las contraseñas no coinciden. Asegúrate de que sean idénticas.</span>
                 </div>
+
+                <!-- Contenedor visual: mensaje exito campo -->
                 <div *ngIf="confirmarContraseniaRecuperar && nuevaContraseniaRecuperar === confirmarContraseniaRecuperar" class="mensaje-exito-campo">
                     ✓ Las contraseñas coinciden perfectamente
                 </div>
             </div>
 
+            <!-- Contenedor visual: mensaje error -->
             <div *ngIf="errorRecuperar" class="mensaje-error">
                 {{ errorRecuperar }}
             </div>
 
+            <!-- Contenedor visual: modal recuperar actions -->
             <div class="modal-recuperar-actions">
+                <!-- Acción interactiva: paso Recuperar = 2; error Recuperar = null -->
                 <button type="button" class="btn btn-secundario" (click)="pasoRecuperar = 2; errorRecuperar = null" [disabled]="cargandoRecuperar">Atrás</button>
+                <!-- Acción interactiva: confirmar Cambio Contrasenia -->
                 <button type="button" class="btn" (click)="confirmarCambioContrasenia()" 
                         [disabled]="cargandoRecuperar || !isRecuperarPasswordValid || nuevaContraseniaRecuperar !== confirmarContraseniaRecuperar">
                     {{ cargandoRecuperar ? 'Guardando...' : 'Restablecer Clave' }}
@@ -665,17 +835,23 @@
 
         <!-- PASO 4: Éxito -->
         <div *ngIf="pasoRecuperar === 4" class="modal-recuperar-body exito-view">
+
+            <!-- Contenedor visual: icono exito -->
             <div class="icono-exito">
                 <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                     <polyline points="22 4 12 14.01 9 11.01"></polyline>
                 </svg>
             </div>
+            <!-- Encabezado jerárquico (H3) de la sección -->
             <h3>¡Actualización Exitosa!</h3>
             <p class="instruccion-modal">
                 {{ exitoRecuperar }}
             </p>
+
+            <!-- Contenedor visual: modal recuperar actions -->
             <div class="modal-recuperar-actions centrado">
+                <!-- Acción interactiva: cerrar Modal Recuperar -->
                 <button type="button" class="btn" (click)="cerrarModalRecuperar()">Iniciar Sesión</button>
             </div>
         </div>

@@ -1,5 +1,14 @@
+/**
+ * Archivo fuente TypeScript: app/components/brand-logo/brand-logo.component.ts
+ * Implementa la lógica y tipado del módulo brand logo component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, Input } from '@angular/core';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Brand Logo Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-brand-logo',
   standalone: true,
@@ -54,10 +63,18 @@ import { Component, Input } from '@angular/core';
 export class BrandLogoComponent {
   @Input() height: number = 36;
 
+  /**
+   * Icon height.
+   * @returns resultado de tipo {@code number}.
+   */
   get iconHeight(): number {
     return Math.round(this.height * 0.92);
   }
 
+  /**
+   * Font size.
+   * @returns resultado de tipo {@code number}.
+   */
   get fontSize(): number {
     return Math.round(this.height * 0.62);
   }

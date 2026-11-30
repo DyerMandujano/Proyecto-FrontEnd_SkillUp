@@ -1,37 +1,87 @@
+/**
+ * Archivo fuente TypeScript: app/services/accessibility-theme.service.ts
+ * Implementa la lógica y tipado del módulo accessibility theme service en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Injectable, Inject, PLATFORM_ID, signal, computed } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { catchError, of } from 'rxjs';
 import { environment } from '../../environments/environment';
 
+/**
+ * Servicio Angular encargado de gestionar la comunicación y lógica de App Theme.
+ * @module SkillUpFrontend
+ */
 export type AppTheme = 'light' | 'dark' | 'system' | 'colorblind';
+
+/**
+ * Servicio Angular encargado de gestionar la comunicación y lógica de Resolved Theme.
+ * @module SkillUpFrontend
+ */
 export type ResolvedTheme = 'light' | 'dark' | 'colorblind';
+
+/**
+ * Servicio Angular encargado de gestionar la comunicación y lógica de Font Scale.
+ * @module SkillUpFrontend
+ */
 export type FontScale = 0.85 | 1.0 | 1.25 | 1.50 | 1.75 | 2.0;
 
+/**
+ * Servicio Angular encargado de gestionar la comunicación y lógica de Theme Option.
+ * @module SkillUpFrontend
+ */
 export interface ThemeOption {
+  /** Estado interno o propiedad para id. */
   id: AppTheme;
+  /** Estado interno o propiedad para label. */
   label: string;
+  /** Estado interno o propiedad para icon. */
   icon: string;
+  /** Estado interno o propiedad para description. */
   description: string;
 }
 
+/**
+ * Servicio Angular encargado de gestionar la comunicación y lógica de Font Scale Option.
+ * @module SkillUpFrontend
+ */
 export interface FontScaleOption {
+  /** Estado interno o propiedad para scale. */
   scale: FontScale;
+  /** Estado interno o propiedad para percentage. */
   percentage: number;
+  /** Estado interno o propiedad para label. */
   label: string;
 }
 
+/**
+ * Servicio Angular encargado de gestionar la comunicación y lógica de Accessibility Preferences.
+ * @module SkillUpFrontend
+ */
 export interface AccessibilityPreferences {
+  /** Estado interno o propiedad para theme. */
   theme: AppTheme;
+  /** Estado interno o propiedad para font scale. */
   fontScale: FontScale;
+  /** Estado interno o propiedad para underline links. */
   underlineLinks: boolean;
+  /** Estado interno o propiedad para lexend font. */
   lexendFont: boolean;
+  /** Estado interno o propiedad para reduced motion. */
   reducedMotion: boolean;
+  /** Estado interno o propiedad para subtitles enabled. */
   subtitlesEnabled: boolean;
+  /** Estado interno o propiedad para transcription visible. */
   transcriptionVisible: boolean;
+  /** Estado interno o propiedad para focus mode. */
   focusMode: boolean;
 }
 
+/**
+ * Servicio Angular encargado de gestionar la comunicación y lógica de Accessibility Theme Service.
+ * @module SkillUpFrontend
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -40,7 +90,9 @@ export class AccessibilityThemeService {
   private readonly LEGACY_THEME_KEY = 'skillup_theme';
   private readonly LEGACY_FONT_KEY = 'skillup_font_scale';
 
+  /** Estado interno o propiedad para default theme. */
   private readonly DEFAULT_THEME: AppTheme = 'system';
+  /** Estado interno o propiedad para default font scale. */
   private readonly DEFAULT_FONT_SCALE: FontScale = 1.0;
 
   public readonly availableThemes: ThemeOption[] = [
@@ -104,9 +156,14 @@ export class AccessibilityThemeService {
     return Math.round(this.fontScale() * 100);
   });
 
+  /** Estado interno o propiedad para media query listener. */
   private mediaQueryListener?: (e: MediaQueryListEvent) => void;
+  /** Estado interno o propiedad para media query list. */
   private mediaQueryList?: MediaQueryList;
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     @Inject(PLATFORM_ID) private platformId: Object,
     private http: HttpClient
@@ -114,6 +171,9 @@ export class AccessibilityThemeService {
     this.initializeFromStorage();
   }
 
+  /**
+   * Initialize from storage.
+   */
   private initializeFromStorage(): void {
     if (!isPlatformBrowser(this.platformId)) return;
 
@@ -174,18 +234,29 @@ export class AccessibilityThemeService {
     }
   }
 
+  /**
+   * Asigna theme.
+   * @param newTheme parámetro de entrada (new theme).
+   */
   public setTheme(newTheme: AppTheme): void {
     this.theme.set(newTheme);
     this.applyThemeToDOM(newTheme, this.resolvedTheme());
     this.savePreferences();
   }
 
+  /**
+   * Asigna font scale.
+   * @param newScale parámetro de entrada (new scale).
+   */
   public setFontScale(newScale: FontScale): void {
     this.fontScale.set(newScale);
     this.applyFontScaleToDOM(newScale);
     this.savePreferences();
   }
 
+  /**
+   * Increase font scale.
+   */
   public increaseFontScale(): void {
     const scales: FontScale[] = [1.0, 1.25, 1.50, 1.75, 2.0];
     const currentIndex = scales.indexOf(this.fontScale());
@@ -194,6 +265,9 @@ export class AccessibilityThemeService {
     }
   }
 
+  /**
+   * Decrease font scale.
+   */
   public decreaseFontScale(): void {
     const scales: FontScale[] = [1.0, 1.25, 1.50, 1.75, 2.0];
     const currentIndex = scales.indexOf(this.fontScale());
@@ -202,44 +276,68 @@ export class AccessibilityThemeService {
     }
   }
 
+  /**
+   * Restablece font scale.
+   */
   public resetFontScale(): void {
     this.setFontScale(this.DEFAULT_FONT_SCALE);
   }
 
+  /**
+   * Alterna underline links.
+   */
   public toggleUnderlineLinks(): void {
     this.underlineLinks.set(!this.underlineLinks());
     this.applyUnderlineLinksToDOM(this.underlineLinks());
     this.savePreferences();
   }
 
+  /**
+   * Alterna lexend font.
+   */
   public toggleLexendFont(): void {
     this.lexendFont.set(!this.lexendFont());
     this.applyLexendFontToDOM(this.lexendFont());
     this.savePreferences();
   }
 
+  /**
+   * Alterna reduced motion.
+   */
   public toggleReducedMotion(): void {
     this.reducedMotion.set(!this.reducedMotion());
     this.applyReducedMotionToDOM(this.reducedMotion());
     this.savePreferences();
   }
 
+  /**
+   * Alterna subtitles.
+   */
   public toggleSubtitles(): void {
     this.subtitlesEnabled.set(!this.subtitlesEnabled());
     this.savePreferences();
   }
 
+  /**
+   * Alterna transcription.
+   */
   public toggleTranscription(): void {
     this.transcriptionVisible.set(!this.transcriptionVisible());
     this.savePreferences();
   }
 
+  /**
+   * Alterna focus mode.
+   */
   public toggleFocusMode(): void {
     this.focusMode.set(!this.focusMode());
     this.applyFocusModeToDOM(this.focusMode());
     this.savePreferences();
   }
 
+  /**
+   * Restablece all to defaults.
+   */
   public resetAllToDefaults(): void {
     this.theme.set(this.DEFAULT_THEME);
     this.fontScale.set(this.DEFAULT_FONT_SCALE);
@@ -253,6 +351,9 @@ export class AccessibilityThemeService {
     this.savePreferences();
   }
 
+  /**
+   * Apply all to dom.
+   */
   private applyAllToDOM(): void {
     this.applyThemeToDOM(this.theme(), this.resolvedTheme());
     this.applyFontScaleToDOM(this.fontScale());
@@ -262,6 +363,11 @@ export class AccessibilityThemeService {
     this.applyFocusModeToDOM(this.focusMode());
   }
 
+  /**
+   * Apply theme to dom.
+   * @param theme parámetro de entrada (theme).
+   * @param resolved parámetro de entrada (resolved).
+   */
   private applyThemeToDOM(theme: AppTheme, resolved: ResolvedTheme): void {
     if (!isPlatformBrowser(this.platformId) || typeof document === 'undefined') return;
     document.documentElement.setAttribute('data-theme', theme);
@@ -272,6 +378,10 @@ export class AccessibilityThemeService {
     }
   }
 
+  /**
+   * Apply font scale to dom.
+   * @param scale parámetro de entrada (scale).
+   */
   private applyFontScaleToDOM(scale: FontScale): void {
     if (!isPlatformBrowser(this.platformId) || typeof document === 'undefined') return;
     document.documentElement.style.setProperty('--sk-font-scale', scale.toString());
@@ -279,26 +389,45 @@ export class AccessibilityThemeService {
     document.documentElement.style.fontSize = `${16 * scale}px`;
   }
 
+  /**
+   * Apply underline links to dom.
+   * @param active parámetro de entrada (active).
+   */
   private applyUnderlineLinksToDOM(active: boolean): void {
     if (!isPlatformBrowser(this.platformId) || typeof document === 'undefined') return;
     document.documentElement.setAttribute('data-underline-links', active ? 'true' : 'false');
   }
 
+  /**
+   * Apply lexend font to dom.
+   * @param active parámetro de entrada (active).
+   */
   private applyLexendFontToDOM(active: boolean): void {
     if (!isPlatformBrowser(this.platformId) || typeof document === 'undefined') return;
     document.documentElement.setAttribute('data-font-family', active ? 'lexend' : 'inter');
   }
 
+  /**
+   * Apply reduced motion to dom.
+   * @param active parámetro de entrada (active).
+   */
   private applyReducedMotionToDOM(active: boolean): void {
     if (!isPlatformBrowser(this.platformId) || typeof document === 'undefined') return;
     document.documentElement.setAttribute('data-reduced-motion', active ? 'true' : 'false');
   }
 
+  /**
+   * Apply focus mode to dom.
+   * @param active parámetro de entrada (active).
+   */
   private applyFocusModeToDOM(active: boolean): void {
     if (!isPlatformBrowser(this.platformId) || typeof document === 'undefined') return;
     document.documentElement.setAttribute('data-focus-mode', active ? 'true' : 'false');
   }
 
+  /**
+   * Save preferences.
+   */
   private savePreferences(): void {
     if (!isPlatformBrowser(this.platformId)) return;
     try {
@@ -324,6 +453,10 @@ export class AccessibilityThemeService {
     }
   }
 
+  /**
+   * Sync preferences with backend async.
+   * @param prefs parámetro de entrada (prefs).
+   */
   private syncPreferencesWithBackendAsync(prefs: AccessibilityPreferences): void {
     try {
       const token = localStorage.getItem('token');

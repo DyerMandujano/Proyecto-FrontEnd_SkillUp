@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/interceptors/auth.interceptor.ts
+ * Implementa la lógica y tipado del módulo auth interceptor en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
@@ -5,6 +10,10 @@ import { catchError, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
 import { environment } from '../../environments/environment';
 
+/**
+ * Interceptor HTTP Angular que procesa solicitudes y respuestas para auth Interceptor.
+ * @module SkillUpFrontend
+ */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const authService = inject(AuthService);
   const router = inject(Router);

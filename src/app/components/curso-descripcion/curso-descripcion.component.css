@@ -12,6 +12,7 @@
   min-height: 100vh;
 }
 
+/* Estilos visuales para curso page wrapper */
 .curso-page-wrapper {
   background-color: var(--sk-bg-body);
   color: var(--sk-text-primary);
@@ -28,10 +29,12 @@
   backdrop-filter: blur(8px);
 }
 
+/* Estilos visuales para text primary accent */
 .text-primary-accent {
   color: #3b82f6 !important;
 }
 
+/* Estilos visuales para tracking tight */
 .tracking-tight {
   letter-spacing: -0.025em;
 }
@@ -45,6 +48,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para curso hero title */
 .curso-hero-title {
   font-size: 2.2rem;
   font-weight: 800;
@@ -53,6 +57,7 @@
   line-height: 1.25;
 }
 
+/* Estilos visuales para curso hero summary */
 .curso-hero-summary {
   font-size: 1.05rem;
   color: var(--sk-text-muted);
@@ -70,12 +75,14 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para pill badge blue */
 .pill-badge-blue {
   background-color: var(--sk-pill-bg);
   border: 1px solid var(--sk-pill-border);
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para pill badge slate */
 .pill-badge-slate {
   background-color: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -91,6 +98,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para media cover wrap */
 .media-cover-wrap {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -100,6 +108,7 @@
   border: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para media cover img */
 .media-cover-img {
   width: 100%;
   height: 100%;
@@ -107,6 +116,7 @@
   display: block;
 }
 
+/* Estilos visuales para thumb img */
 .thumb-img {
   width: 72px;
   height: 48px;
@@ -118,11 +128,13 @@
   transition: all 0.15s ease;
 }
 
+/* Estilos visuales para thumb img hover */
 .thumb-img:hover {
   opacity: 1;
   border-color: #3b82f6;
 }
 
+/* Estilos visuales para thumb img active thumb */
 .thumb-img.active-thumb {
   opacity: 1;
   border: 2px solid var(--sk-primary);
@@ -137,6 +149,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para card section title */
 .card-section-title {
   font-size: 1.25rem;
   font-weight: 700;
@@ -145,6 +158,7 @@
   align-items: center;
 }
 
+/* Estilos visuales para card section text */
 .card-section-text {
   color: var(--sk-text-secondary);
   font-size: 0.98rem;
@@ -158,6 +172,7 @@
   gap: 12px;
 }
 
+/* Estilos visuales para module item */
 .module-item {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -166,42 +181,50 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para module header */
 .module-header {
   background-color: #0e1729;
   border-bottom: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para lesson sublist */
 .lesson-sublist {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+/* Estilos visuales para lesson subitem */
 .lesson-subitem {
   border-top: 1px solid var(--sk-border);
   transition: background-color 0.15s ease;
 }
 
+/* Estilos visuales para lesson subitem first child */
 .lesson-subitem:first-child {
   border-top: none;
 }
 
+/* Estilos visuales para lesson subitem hover */
 .lesson-subitem:hover {
   background-color: var(--sk-bg-surface-hover);
 }
 
+/* Estilos visuales para empty syllabus */
 .empty-syllabus {
   background-color: var(--sk-bg-card);
   border: 1px dashed var(--sk-border);
   border-radius: 10px;
 }
 
+/* Estilos visuales para syllabus locked banner */
 .syllabus-locked-banner {
   background-color: var(--sk-bg-card);
   border: 1px dashed var(--sk-border);
   box-shadow: none !important;
 }
 
+/* Estilos visuales para review notice box */
 .review-notice-box {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -229,6 +252,7 @@
   top: 85px;
 }
 
+/* Estilos visuales para review form box */
 .review-form-box {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -236,25 +260,30 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para reviews scroll container */
 .reviews-scroll-container {
   max-height: 380px;
   overflow-y: auto;
   padding-right: 4px;
 }
 
+/* Estilos visuales para reviews scroll container webkit scrollbar */
 .reviews-scroll-container::-webkit-scrollbar {
   width: 6px;
 }
 
+/* Estilos visuales para reviews scroll container webkit scrollbar track */
 .reviews-scroll-container::-webkit-scrollbar-track {
   background: var(--sk-bg-body);
 }
 
+/* Estilos visuales para reviews scroll container webkit scrollbar thumb */
 .reviews-scroll-container::-webkit-scrollbar-thumb {
   background: var(--sk-border);
   border-radius: 3px;
 }
 
+/* Estilos visuales para review item card */
 .review-item-card {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -264,25 +293,31 @@
 
 /* RESPONSIVE */
 @media (max-width: 991px) {
+  /* Ajuste responsivo para curso hero title */
   .curso-hero-title {
     font-size: 1.8rem;
   }
 
+  /* Ajuste responsivo para curso hero card */
   .curso-hero-card {
     padding: 1.5rem;
   }
 
+  /* Ajuste responsivo para sticky sidebar */
   .sticky-sidebar {
     position: static;
   }
 }
 
+/* Reglas responsivas para condición de viewport (max-width: 576px) */
 @media (max-width: 576px) {
+  /* Ajuste responsivo para curso hero title */
   .curso-hero-title {
     font-size: 1.5rem;
   }
 
   .curso-hero-card,
+  /* Ajuste responsivo para curso content card */
   .curso-content-card {
     padding: 1.25rem;
   }

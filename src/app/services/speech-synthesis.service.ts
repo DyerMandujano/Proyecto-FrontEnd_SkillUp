@@ -1,6 +1,15 @@
+/**
+ * Archivo fuente TypeScript: app/services/speech-synthesis.service.ts
+ * Implementa la lógica y tipado del módulo speech synthesis service en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Injectable, Inject, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 
+/**
+ * Servicio Angular encargado de gestionar la comunicación y lógica de Speech Synthesis Service.
+ * @module SkillUpFrontend
+ */
 @Injectable({
   providedIn: 'root'
 })
@@ -9,9 +18,14 @@ export class SpeechSynthesisService {
   public readonly isPaused = signal<boolean>(false);
   public readonly isSupported = signal<boolean>(false);
 
+  /** Estado interno o propiedad para synth. */
   private synth: SpeechSynthesis | null = null;
+  /** Estado interno o propiedad para current utterance. */
   private currentUtterance: SpeechSynthesisUtterance | null = null;
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     if (isPlatformBrowser(this.platformId) && typeof window !== 'undefined' && 'speechSynthesis' in window) {
       this.synth = window.speechSynthesis;

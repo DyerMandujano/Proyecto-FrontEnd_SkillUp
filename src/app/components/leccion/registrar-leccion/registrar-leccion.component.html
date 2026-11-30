@@ -1,60 +1,93 @@
+<!-- Componente hijo incrustado: docente header -->
 <app-docente-header></app-docente-header>
 
+<!-- Contenedor visual: form container main -->
 <div class="form-container-main">
+
+  <!-- Contenedor visual: form card -->
   <div class="form-card">
+
+    <!-- Contenedor visual: form header -->
     <div class="form-header">
+
+      <!-- Encabezado jerárquico (H2) de la sección -->
       <h2>Crear Nueva Leccion</h2>
     </div>
+
+    <!-- Contenedor visual: form body -->
     <div class="form-body">
+      <!-- Formulario interactivo de captura de datos -->
       <form class="form-grid" (ngSubmit)="registrarSeccion()" #formLeccion="ngForm">
 
+        <!-- Contenedor visual: form group -->
         <div class="form-group">
           <label class="form-label">Nombre Leccion</label>
+          <!-- Control de entrada de formulario (nombreLeccion) -->
           <input type="text" class="form-control" name="nombreLeccion" [(ngModel)]="nuevaLeccion.nombreLeccion" required>
         </div>
         
+        <!-- Contenedor visual: form group -->
         <div class="form-group">
             <label class="form-label">Duracion (minutos)</label>
+            <!-- Control de entrada de formulario (duracion) -->
             <input type="number" class="form-control" name="duracion" [(ngModel)]="nuevaLeccion.duracion" required>
         </div>
 
+        <!-- Contenedor visual: form group -->
         <div class="form-group">
             <label class="form-label">Orden Leccion</label>
+            <!-- Control de entrada de formulario (ordenLeccion) -->
             <input type="number" class="form-control" name="ordenLeccion" [(ngModel)]="nuevaLeccion.ordenLeccion" required>
         </div>
 
+        <!-- Contenedor visual: form group full -->
         <div class="form-group-full material-section">
           <label class="form-label text-primary">Recursos y Materiales</label>
           
+          <!-- Contenedor visual: material row -->
           <div *ngFor="let material of nuevaLeccion.materiales; let i = index" class="material-row">
+
+            <!-- Contenedor visual: material col -->
             <div class="material-col">
+              <!-- Control de entrada de formulario (nombreArchivo{{i}}) -->
               <input type="text" class="form-control" placeholder="Nombre" [(ngModel)]="nuevaLeccion.materiales[i].nombreArchivo" name="nombreArchivo{{i}}">
             </div>
             
+            <!-- Contenedor visual: material col -->
             <div class="material-col">
+              <!-- Control de entrada de formulario (archivoMaterial{{i}}) -->
               <input type="file" class="form-control" (change)="onFileSelected($event, i)" name="archivoMaterial{{i}}" accept=".pdf,.doc,.docx,.xlsx,.xls,.png,.jpg,.jpeg">
             </div>
             
+            <!-- Contenedor visual: material col small -->
             <div class="material-col-small">
+              <!-- Acción interactiva: quitar Material -->
               <button type="button" class="btn btn-danger" (click)="quitarMaterial(i)" title="Eliminar material">
                 Eliminar
               </button>
             </div>
           </div>
 
+          <!-- Acción interactiva: agregar Material -->
           <button type="button" class="btn btn-secondary mt-2" (click)="agregarMaterial()">
             Añadir Material
           </button>
         </div>
 
+        <!-- Contenedor visual: form group full -->
         <div class="form-group-full">
           <label class="form-label">Link del Video de YouTube</label>
+          <!-- Control de entrada de formulario (urlVideo) -->
           <input type="text" class="form-control" name="urlVideo" [(ngModel)]="nuevaLeccion.urlVideo" (ngModelChange)="actualizarVistaPreviaVideo()" placeholder="Ej: https://www.youtube.com/watch?v=...">
         </div>
 
+        <!-- Contenedor visual: form group full -->
         <div class="form-group-full preview-section" *ngIf="videoUrlSegura">
           <label class="form-label text-primary">Vista Previa del Video</label>
+
+          <!-- Contenedor visual: video container -->
           <div class="video-container">
+            <!-- Reproductor multimedia embebido de lección -->
             <iframe [src]="videoUrlSegura" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
           </div>
         </div>
@@ -62,6 +95,8 @@
         
         <!-- Inclusión y Accesibilidad: Transcripción y Subtítulos (WCAG 1.2.8) -->
         <div class="form-group-full accessibility-section p-3 rounded border border-primary-subtle bg-dark-subtle mt-3 mb-3">
+
+          <!-- Contenedor visual: d flex -->
           <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
             <label class="form-label text-primary fw-bold mb-0 d-flex align-items-center gap-2">
               <i class="bi bi-file-text-fill"></i> Transcripción Textual Sincronizada (Accesibilidad Auditiva)
@@ -77,6 +112,7 @@
           <p class="text-secondary small mb-2">
             Introduce las marcas de tiempo en formato [MM:SS] o genera automáticamente la estructura sincronizada según la duración y el tema de la lección.
           </p>
+          <!-- Control de entrada de formulario (textarea) -->
           <textarea
             class="form-control mb-2 font-monospace"
             rows="6"
@@ -85,6 +121,7 @@
             placeholder="[00:00] Bienvenida e introducción&#10;[00:45] Explicación de conceptos clave&#10;[02:30] Demostración práctica"></textarea>
 
           <label class="form-label text-secondary small">Subir archivo opcional de subtítulos (.vtt, .srt, .txt):</label>
+          <!-- Control de entrada de formulario (input) -->
           <input
             type="file"
             class="form-control form-control-sm"
@@ -92,8 +129,11 @@
             accept=".vtt,.srt,.txt">
         </div>
 
+        <!-- Contenedor visual: form actions -->
         <div class="form-actions">
+          <!-- Acción interactiva: cancelar -->
           <button type="button" class="btn btn-secondary" (click)="cancelar()">Cancelar</button>
+          <!-- Botón de control: btn -->
           <button type="submit" class="btn btn-primary" [disabled]="!formLeccion.form.valid">Guardar Leccion</button>
         </div>
 

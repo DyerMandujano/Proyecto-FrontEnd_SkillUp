@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: server.ts
+ * Implementa la lógica y tipado del módulo server en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import {
   AngularNodeAppEngine,
   createNodeRequestHandler,

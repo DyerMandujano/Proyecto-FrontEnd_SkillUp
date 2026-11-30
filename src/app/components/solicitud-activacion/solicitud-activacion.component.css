@@ -12,6 +12,7 @@
   flex-direction: column;
 }
 
+/* Estilos visuales para page header */
 .page-header {
   background-color: var(--sk-bg-body);
   border-bottom: 1px solid var(--sk-border);
@@ -19,6 +20,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para header content */
 .header-content {
   max-width: 1200px;
   margin: 0 auto;
@@ -29,6 +31,7 @@
   gap: 1rem;
 }
 
+/* Estilos visuales para brand link */
 .brand-link {
   font-size: 1.4rem;
   font-weight: 800;
@@ -37,15 +40,18 @@
   letter-spacing: -0.5px;
 }
 
+/* Estilos visuales para brand link span */
 .brand-link span {
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para header actions */
 .header-actions {
   display: flex;
   gap: 0.75rem;
 }
 
+/* Estilos visuales para btn tracking */
 .btn-tracking {
   background-color: var(--sk-bg-card-secondary);
   color: var(--sk-accent);
@@ -62,11 +68,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn tracking hover */
 .btn-tracking:hover {
   background-color: var(--sk-primary-active);
   color: #93c5fd;
 }
 
+/* Estilos visuales para btn back */
 .btn-back {
   background-color: transparent;
   color: var(--sk-text-muted);
@@ -83,21 +91,25 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn back hover */
 .btn-back:hover {
   background-color: var(--sk-bg-card-secondary);
   color: #ffffff;
 }
 
+/* Estilos visuales para page body */
 .page-body {
   flex: 1;
   padding: 2.5rem 1.5rem;
 }
 
+/* Estilos visuales para form wrapper */
 .form-wrapper {
   max-width: 1100px;
   margin: 0 auto;
 }
 
+/* Estilos visuales para info banner */
 .info-banner {
   background: #17120e;
   border: 1px solid #7c2d12;
@@ -111,12 +123,14 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para banner icon */
 .banner-icon {
   font-size: 2rem;
   color: #f97316;
   line-height: 1;
 }
 
+/* Estilos visuales para banner text h3 */
 .banner-text h3 {
   margin: 0 0 0.35rem 0;
   font-size: 1.2rem;
@@ -124,6 +138,7 @@
   color: #fdba74;
 }
 
+/* Estilos visuales para banner text p */
 .banner-text p {
   margin: 0;
   font-size: 0.92rem;
@@ -131,6 +146,7 @@
   line-height: 1.5;
 }
 
+/* Estilos visuales para form grid */
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -138,12 +154,15 @@
   align-items: start;
 }
 
+/* Reglas responsivas para condición de viewport (max-width: 900px) */
 @media (max-width: 900px) {
+  /* Ajuste responsivo para form grid */
   .form-grid {
     grid-template-columns: 1fr;
   }
 }
 
+/* Estilos visuales para payment info card */
 .payment-info-card, .form-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -152,6 +171,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para payment info card h4 */
 .payment-info-card h4, .form-card h4 {
   margin: 0 0 0.25rem 0;
   font-size: 1.15rem;
@@ -162,16 +182,19 @@
   gap: 0.5rem;
 }
 
+/* Estilos visuales para payment info card h4 i */
 .payment-info-card h4 i, .form-card h4 i {
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para section subtitle */
 .section-subtitle {
   color: var(--sk-text-muted);
   font-size: 0.88rem;
   margin-bottom: 1.25rem;
 }
 
+/* Estilos visuales para methods selector */
 .methods-selector {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -179,6 +202,7 @@
   margin-bottom: 1.25rem;
 }
 
+/* Estilos visuales para method btn */
 .method-btn {
   padding: 0.75rem;
   border: 1px solid var(--sk-border);
@@ -196,16 +220,19 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para method btn i */
 .method-btn i {
   font-size: 1.4rem;
 }
 
+/* Estilos visuales para method btn active */
 .method-btn.active {
   border-color: var(--sk-primary);
   background-color: var(--sk-pill-bg);
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para method details */
 .method-details {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -214,6 +241,7 @@
   margin-bottom: 1.25rem;
 }
 
+/* Estilos visuales para yape box qr placeholder */
 .yape-box .qr-placeholder {
   display: flex;
   flex-direction: column;
@@ -226,6 +254,7 @@
   margin-bottom: 1rem;
 }
 
+/* Estilos visuales para qr tag */
 .qr-tag {
   font-weight: 700;
   color: #c084fc;
@@ -233,6 +262,7 @@
   margin-top: 0.35rem;
 }
 
+/* Estilos visuales para detail row */
 .detail-row {
   display: flex;
   justify-content: space-between;
@@ -242,30 +272,36 @@
   font-size: 0.88rem;
 }
 
+/* Estilos visuales para detail row last child */
 .detail-row:last-child {
   border-bottom: none;
 }
 
+/* Estilos visuales para detail row label */
 .detail-row .label {
   color: var(--sk-text-muted);
   font-weight: 500;
 }
 
+/* Estilos visuales para detail row value */
 .detail-row .value {
   color: var(--sk-text-primary);
   font-weight: 600;
 }
 
+/* Estilos visuales para detail row value highlight */
 .detail-row .value.highlight {
   color: #c084fc;
   font-size: 1.05rem;
   font-weight: 700;
 }
 
+/* Estilos visuales para bank item */
 .bank-item {
   padding-bottom: 0.5rem;
 }
 
+/* Estilos visuales para bank name */
 .bank-name {
   font-weight: 700;
   color: var(--sk-accent);
@@ -276,6 +312,7 @@
   gap: 0.4rem;
 }
 
+/* Estilos visuales para notice card */
 .notice-card {
   display: flex;
   align-items: flex-start;
@@ -288,16 +325,19 @@
   color: #34d399;
 }
 
+/* Estilos visuales para notice card i */
 .notice-card i {
   font-size: 1.25rem;
   line-height: 1;
 }
 
+/* Estilos visuales para notice card strong */
 .notice-card strong {
   display: block;
   margin-bottom: 0.2rem;
 }
 
+/* Estilos visuales para notice card p */
 .notice-card p {
   margin: 0;
   line-height: 1.4;
@@ -308,6 +348,7 @@
   margin-bottom: 1.2rem;
 }
 
+/* Estilos visuales para form label */
 .form-label {
   font-size: 0.88rem;
   font-weight: 600;
@@ -316,10 +357,12 @@
   display: block;
 }
 
+/* Estilos visuales para required */
 .required {
   color: #ef4444;
 }
 
+/* Estilos visuales para amount input group */
 .amount-input-group {
   display: flex;
   align-items: center;
@@ -329,6 +372,7 @@
   overflow: hidden;
 }
 
+/* Estilos visuales para currency symbol */
 .currency-symbol {
   padding: 0.6rem 0.9rem;
   font-weight: 700;
@@ -337,6 +381,7 @@
   font-size: 1rem;
 }
 
+/* Estilos visuales para readonly input */
 .readonly-input {
   background-color: var(--sk-bg-card) !important;
   border: none !important;
@@ -345,6 +390,7 @@
   font-size: 1.1rem;
 }
 
+/* Estilos visuales para fixed badge */
 .fixed-badge {
   padding: 0.35rem 0.65rem;
   margin-right: 0.5rem;
@@ -358,12 +404,14 @@
   gap: 0.25rem;
 }
 
+/* Estilos visuales para input icon wrapper */
 .input-icon-wrapper {
   position: relative;
   display: flex;
   align-items: center;
 }
 
+/* Estilos visuales para input icon wrapper i */
 .input-icon-wrapper i {
   position: absolute;
   left: 0.85rem;
@@ -371,6 +419,7 @@
   font-size: 1rem;
 }
 
+/* Estilos visuales para input icon wrapper input */
 .input-icon-wrapper input {
   padding-left: 2.3rem !important;
   border-radius: 8px !important;
@@ -379,6 +428,7 @@
   color: var(--sk-text-primary) !important;
 }
 
+/* Estilos visuales para helper text */
 .helper-text {
   display: block;
   font-size: 0.75rem;
@@ -386,6 +436,7 @@
   margin-top: 0.25rem;
 }
 
+/* Estilos visuales para upload dropzone */
 .upload-dropzone {
   border: 2px dashed var(--sk-pill-border);
   background-color: var(--sk-bg-card);
@@ -400,27 +451,32 @@
   gap: 0.35rem;
 }
 
+/* Estilos visuales para upload dropzone hover */
 .upload-dropzone:hover {
   background-color: var(--sk-pill-bg);
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para upload icon */
 .upload-icon {
   font-size: 2.2rem;
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para upload title */
 .upload-title {
   font-weight: 600;
   font-size: 0.9rem;
   color: #93c5fd;
 }
 
+/* Estilos visuales para upload sub */
 .upload-sub {
   font-size: 0.75rem;
   color: var(--sk-text-dim);
 }
 
+/* Estilos visuales para selected file card */
 .selected-file-card {
   display: flex;
   align-items: center;
@@ -431,17 +487,20 @@
   border-radius: 8px;
 }
 
+/* Estilos visuales para file info */
 .file-info {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
+/* Estilos visuales para file info i */
 .file-info i {
   font-size: 1.5rem;
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para file name */
 .file-name {
   display: block;
   font-weight: 600;
@@ -449,12 +508,14 @@
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para file size */
 .file-size {
   display: block;
   font-size: 0.75rem;
   color: var(--sk-text-muted);
 }
 
+/* Estilos visuales para btn remove file */
 .btn-remove-file {
   background: none;
   border: none;
@@ -465,10 +526,12 @@
   border-radius: 4px;
 }
 
+/* Estilos visuales para btn remove file hover */
 .btn-remove-file:hover {
   background-color: rgba(239, 68, 68, 0.12);
 }
 
+/* Estilos visuales para image preview container */
 .image-preview-container {
   margin-top: 0.75rem;
   text-align: center;
@@ -478,6 +541,7 @@
   border-radius: 8px;
 }
 
+/* Estilos visuales para img preview */
 .img-preview {
   max-height: 220px;
   max-width: 100%;
@@ -486,6 +550,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para form actions */
 .form-actions {
   display: flex;
   gap: 0.85rem;
@@ -493,6 +558,7 @@
   align-items: center;
 }
 
+/* Estilos visuales para btn submit */
 .btn-submit {
   flex: 1;
   background-color: var(--sk-primary);
@@ -510,16 +576,19 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn submit hover not disabled */
 .btn-submit:hover:not(:disabled) {
   background-color: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para btn submit disabled */
 .btn-submit:disabled {
   background-color: var(--sk-border);
   color: var(--sk-text-dim);
   cursor: not-allowed;
 }
 
+/* Estilos visuales para btn cancel */
 .btn-cancel {
   background-color: transparent;
   color: var(--sk-text-muted);
@@ -533,6 +602,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn cancel hover */
 .btn-cancel:hover {
   background-color: var(--sk-bg-card-secondary);
   color: #ffffff;

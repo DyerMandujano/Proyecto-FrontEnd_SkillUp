@@ -1,14 +1,32 @@
+/**
+ * Archivo fuente TypeScript: app/pipes/safe-url.pipe.ts
+ * Implementa la lógica y tipado del módulo safe url pipe en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Pipe, PipeTransform } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 
+/**
+ * Módulo TypeScript (class) que define Safe Url Pipe en la aplicación SkillUp.
+ * @module SkillUpFrontend
+ */
 @Pipe({
   name: 'safeUrl',
   standalone: true
 })
 export class SafeUrlPipe implements PipeTransform {
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   * @param sanitizer dependencia inyectada (sanitizer).
+   */
   constructor(private sanitizer: DomSanitizer) {}
 
+  /**
+   * Transform.
+   * @param url parámetro de entrada (url).
+   * @returns resultado de tipo {@code SafeResourceUrl | null}.
+   */
   transform(url: string | undefined): SafeResourceUrl | null {
     if (!url) return null;
 

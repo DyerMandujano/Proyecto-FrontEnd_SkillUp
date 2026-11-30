@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/home/home.component.ts
+ * Implementa la lógica y tipado del módulo home component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, Router } from '@angular/router';
@@ -7,17 +12,30 @@ import { Curso } from '../../models/curso.model';
 import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
 interface CursoDestacado {
+  /** Estado interno o propiedad para id curso. */
   idCurso: number;
+  /** Estado interno o propiedad para nombre curso. */
   nombreCurso: string;
+  /** Estado interno o propiedad para categoria. */
   categoria: string;
+  /** Estado interno o propiedad para descripcion. */
   descripcion: string;
+  /** Estado interno o propiedad para nivel. */
   nivel: string;
+  /** Estado interno o propiedad para duracion min. */
   duracionMin: number;
+  /** Estado interno o propiedad para estudiantes. */
   estudiantes: number;
+  /** Estado interno o propiedad para rating. */
   rating: number;
+  /** Estado interno o propiedad para imagen. */
   imagen: string;
 }
 
+/**
+ * Componente Angular responsable de la vista e interacción de Home Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -26,9 +44,13 @@ interface CursoDestacado {
   styleUrl: './home.component.css'
 })
 export class HomeComponent implements OnInit {
+  /** Estado interno o propiedad para menu abierto. */
   menuAbierto: boolean = false;
+  /** Estado interno o propiedad para texto busqueda. */
   textoBusqueda: string = '';
+  /** Estado interno o propiedad para cursos destacados. */
   cursosDestacados: CursoDestacado[] = [];
+  /** Estado interno o propiedad para cargando cursos. */
   cargandoCursos: boolean = true;
 
   // Cursos de respaldo destacados en caso de que el backend no tenga cursos cargados
@@ -79,19 +101,31 @@ export class HomeComponent implements OnInit {
     }
   ];
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private cursoService: CursoService,
     private router: Router
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.cargarCursos();
   }
 
+  /**
+   * Alterna menu.
+   */
   toggleMenu(): void {
     this.menuAbierto = !this.menuAbierto;
   }
 
+  /**
+   * Busca cursos.
+   */
   buscarCursos(): void {
     const el = document.getElementById('cursos-destacados');
     if (el) {
@@ -99,6 +133,9 @@ export class HomeComponent implements OnInit {
     }
   }
 
+  /**
+   * Carga cursos.
+   */
   cargarCursos(): void {
     this.cargandoCursos = true;
     this.cursoService.listarCursos().subscribe({
@@ -133,6 +170,11 @@ export class HomeComponent implements OnInit {
     });
   }
 
+  /**
+   * Obtiene nombre categoria.
+   * @param idCat parámetro de entrada (id cat).
+   * @returns resultado de tipo {@code string}.
+   */
   obtenerNombreCategoria(idCat: number): string {
     switch (idCat) {
       case 1: return 'Desarrollo Backend';
@@ -143,6 +185,11 @@ export class HomeComponent implements OnInit {
     }
   }
 
+  /**
+   * Maneja el evento image error.
+   * @param event parámetro de entrada (event).
+   * @param fallbackSrc parámetro de entrada (fallback src).
+   */
   onImageError(event: Event, fallbackSrc: string): void {
     const target = event.target as HTMLImageElement;
     if (target && target.src !== fallbackSrc) {

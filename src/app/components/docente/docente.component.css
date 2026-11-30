@@ -12,6 +12,7 @@
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para docente wrapper */
 .docente-wrapper {
   background-color: var(--sk-bg-body);
   color: var(--sk-text-primary);
@@ -26,18 +27,22 @@
   backdrop-filter: blur(8px);
 }
 
+/* Estilos visuales para tracking tight */
 .tracking-tight {
   letter-spacing: -0.025em;
 }
 
+/* Estilos visuales para tracking wider */
 .tracking-wider {
   letter-spacing: 0.05em;
 }
 
+/* Estilos visuales para text primary accent */
 .text-primary-accent {
   color: var(--sk-accent) !important;
 }
 
+/* Estilos visuales para border dark subtle */
 .border-dark-subtle {
   border-color: var(--sk-border) !important;
 }
@@ -68,11 +73,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn export excel hover */
 .btn-export-excel:hover {
   background-color: #10b981;
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para btn config dark */
 .btn-config-dark {
   background-color: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -84,12 +91,14 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn config dark hover */
 .btn-config-dark:hover {
   background-color: var(--sk-primary-active);
   border-color: var(--sk-primary);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para btn logout dark */
 .btn-logout-dark {
   background-color: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.35);
@@ -101,6 +110,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn logout dark hover */
 .btn-logout-dark:hover {
   background-color: #ef4444;
   color: var(--sk-text-primary);
@@ -115,11 +125,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para sidebar heading */
 .sidebar-heading {
   font-size: 0.75rem;
   padding: 4px 10px;
 }
 
+/* Estilos visuales para sidebar tab btn */
 .sidebar-tab-btn {
   background: transparent;
   border: none;
@@ -137,11 +149,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para sidebar tab btn hover */
 .sidebar-tab-btn:hover {
   background-color: var(--sk-bg-surface-hover);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para sidebar tab btn active */
 .sidebar-tab-btn.active {
   background-color: var(--sk-pill-bg);
   color: var(--sk-accent);
@@ -164,6 +178,7 @@
   border-collapse: collapse;
 }
 
+/* Estilos visuales para custom dark table thead th */
 .custom-dark-table thead th {
   background-color: var(--sk-bg-card);
   color: var(--sk-text-muted);
@@ -174,6 +189,7 @@
   border-bottom: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para custom dark table tbody td */
 .custom-dark-table tbody td {
   background-color: var(--sk-bg-surface);
   color: var(--sk-text-secondary);
@@ -182,6 +198,7 @@
   border-bottom: none;
 }
 
+/* Estilos visuales para custom dark table tbody tr hover td */
 .custom-dark-table tbody tr:hover td {
   background-color: var(--sk-bg-surface-hover);
 }
@@ -195,6 +212,7 @@
   border-radius: 6px;
 }
 
+/* Estilos visuales para badge status inactive */
 .badge-status-inactive {
   background-color: rgba(239, 68, 68, 0.15);
   color: #f87171;
@@ -203,6 +221,7 @@
   border-radius: 6px;
 }
 
+/* Estilos visuales para badge level */
 .badge-level {
   background-color: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -212,6 +231,7 @@
   border-radius: 5px;
 }
 
+/* Estilos visuales para badge tag */
 .badge-tag {
   background-color: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -221,6 +241,7 @@
   border-radius: 6px;
 }
 
+/* Estilos visuales para badge date */
 .badge-date {
   background-color: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -243,11 +264,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn action edit hover */
 .btn-action-edit:hover {
   background-color: #fbbf24;
   color: var(--sk-bg-body);
 }
 
+/* Estilos visuales para btn action delete */
 .btn-action-delete {
   background-color: rgba(239, 68, 68, 0.1);
   border: 1px solid rgba(239, 68, 68, 0.3);
@@ -260,11 +283,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn action delete hover */
 .btn-action-delete:hover {
   background-color: #ef4444;
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para btn action sections */
 .btn-action-sections {
   background-color: var(--sk-primary);
   border: 1px solid var(--sk-primary);
@@ -277,6 +302,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn action sections hover */
 .btn-action-sections:hover {
   background-color: var(--sk-primary-hover);
 }
@@ -288,6 +314,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para avatar student icon */
 .avatar-student-icon {
   width: 32px;
   height: 32px;
@@ -313,12 +340,14 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn dash tab hover */
 .btn-dash-tab:hover {
   background-color: var(--sk-primary-active);
   border-color: var(--sk-primary);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para btn dash tab active */
 .btn-dash-tab.active {
   background-color: var(--sk-primary);
   border-color: var(--sk-primary);
@@ -326,6 +355,7 @@
   font-weight: 700;
 }
 
+/* Estilos visuales para kpi metric card */
 .kpi-metric-card {
   background-color: var(--sk-bg-card);
   border: 1px solid var(--sk-border);
@@ -337,12 +367,14 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para kpi val */
 .kpi-val {
   font-size: 1.85rem;
   font-weight: 800;
   line-height: 1.2;
 }
 
+/* Estilos visuales para kpi lbl */
 .kpi-lbl {
   font-size: 0.82rem;
   margin-top: 4px;
@@ -357,11 +389,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para form control dark focus */
 .form-control-dark:focus {
   border-color: var(--sk-primary) !important;
   outline: none !important;
 }
 
+/* Estilos visuales para form control dark placeholder */
 .form-control-dark::placeholder {
   color: var(--sk-text-dim) !important;
 }
@@ -375,11 +409,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para danger box */
 .danger-box {
   background-color: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
+/* Estilos visuales para btn close */
 .btn-close {
   filter: invert(1) grayscale(100%) brightness(200%);
 }

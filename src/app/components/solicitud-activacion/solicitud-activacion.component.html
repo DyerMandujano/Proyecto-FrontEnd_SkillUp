@@ -1,16 +1,25 @@
+<!-- Contenedor visual: activacion page -->
 <div class="activacion-page">
   <!-- Top Navigation Header -->
   <header class="page-header">
+
+    <!-- Contenedor visual: header content -->
     <div class="header-content">
+
+      <!-- Contenedor visual: brand -->
       <div class="brand">
         <a routerLink="/" class="brand-link d-inline-flex align-items-center" aria-label="SkillUp Inicio">
+          <!-- Componente hijo incrustado: brand logo -->
           <app-brand-logo [height]="34"></app-brand-logo>
         </a>
       </div>
+
+      <!-- Contenedor visual: header actions -->
       <div class="header-actions">
         <a routerLink="/mis-solicitudes" class="btn-tracking">
           <i class="bi bi-clock-history"></i> Mis Solicitudes
         </a>
+        <!-- Acción interactiva: volver -->
         <button (click)="volver()" class="btn-back">
           <i class="bi bi-arrow-left"></i> Volver a Mis Cursos
         </button>
@@ -18,15 +27,23 @@
     </div>
   </header>
 
+  <!-- Contenido principal de la vista -->
   <main class="page-body">
+
+    <!-- Contenedor visual: form wrapper -->
     <div class="form-wrapper">
 
       <!-- Status banner -->
       <div class="info-banner">
+
+        <!-- Contenedor visual: banner icon -->
         <div class="banner-icon">
           <i class="bi bi-shield-exclamation"></i>
         </div>
+
+        <!-- Contenedor visual: banner text -->
         <div class="banner-text">
+          <!-- Encabezado jerárquico (H3) de la sección -->
           <h3>Solicitud de Activación de Cuenta</h3>
           <p>
             Tu cuenta fue deshabilitada temporalmente por haber alcanzado el límite de 2 intentos en la evaluación final. 
@@ -35,9 +52,11 @@
         </div>
       </div>
 
+      <!-- Contenedor visual: form grid -->
       <div class="form-grid">
         <!-- Columna Izquierda: Información de pago y cuentas -->
         <div class="payment-info-card">
+          <!-- Encabezado jerárquico (H4) de la sección -->
           <h4><i class="bi bi-wallet2"></i> Canales de Pago</h4>
           <p class="section-subtitle">Realiza el pago del monto predeterminado y adjunta la constancia.</p>
 
@@ -63,18 +82,26 @@
 
           <!-- Detalle de Yape -->
           <div *ngIf="metodoPago === 'Yape'" class="method-details yape-box">
+
+            <!-- Contenedor visual: qr placeholder -->
             <div class="qr-placeholder">
               <i class="bi bi-qr-code csp-s38"></i>
               <span class="qr-tag">Yape / Plin</span>
             </div>
+
+            <!-- Contenedor visual: detail row -->
             <div class="detail-row">
               <span class="label">Número de Celular:</span>
               <span class="value highlight">987 654 321</span>
             </div>
+
+            <!-- Contenedor visual: detail row -->
             <div class="detail-row">
               <span class="label">Titular:</span>
               <span class="value">SkillUp Educación Online S.A.C.</span>
             </div>
+
+            <!-- Contenedor visual: detail row -->
             <div class="detail-row">
               <span class="label">Concepto:</span>
               <span class="value">Reactivación de Cuenta - Evaluación</span>
@@ -83,34 +110,50 @@
 
           <!-- Detalle de Transferencia -->
           <div *ngIf="metodoPago === 'Transferencia'" class="method-details bank-box">
+
+            <!-- Contenedor visual: bank item -->
             <div class="bank-item">
+
+              <!-- Contenedor visual: bank name -->
               <div class="bank-name">
                 <i class="bi bi-building"></i> Banco de Crédito del Perú (BCP)
               </div>
+
+              <!-- Contenedor visual: detail row -->
               <div class="detail-row">
                 <span class="label">Cuenta Corriente Soles:</span>
                 <span class="value">191-98765432-0-15</span>
               </div>
+
+              <!-- Contenedor visual: detail row -->
               <div class="detail-row">
                 <span class="label">CCI Interbancario:</span>
                 <span class="value">002-191009876543201588</span>
               </div>
             </div>
 
+            <!-- Contenedor visual: bank item -->
             <div class="bank-item csp-s39">
+
+              <!-- Contenedor visual: bank name -->
               <div class="bank-name">
                 <i class="bi bi-building"></i> BBVA Continental
               </div>
+
+              <!-- Contenedor visual: detail row -->
               <div class="detail-row">
                 <span class="label">Cuenta Corriente:</span>
                 <span class="value">0011-0123-0100045678</span>
               </div>
+
+              <!-- Contenedor visual: detail row -->
               <div class="detail-row">
                 <span class="label">CCI Interbancario:</span>
                 <span class="value">011-12300010004567845</span>
               </div>
             </div>
 
+            <!-- Contenedor visual: detail row -->
             <div class="detail-row csp-s40">
               <span class="label">Titular:</span>
               <span class="value">SkillUp Educación Online S.A.C.</span>
@@ -129,9 +172,11 @@
 
         <!-- Columna Derecha: Formulario de Registro de Solicitud -->
         <div class="form-card">
+          <!-- Encabezado jerárquico (H4) de la sección -->
           <h4><i class="bi bi-file-earmark-text"></i> Datos del Comprobante</h4>
           <p class="section-subtitle">Ingresa la información del depósito o transferencia realizada.</p>
 
+          <!-- Formulario interactivo de captura de datos -->
           <form (ngSubmit)="enviarSolicitud()" #solicitudForm="ngForm">
 
             <!-- Monto predeterminado (readonly) -->
@@ -139,8 +184,11 @@
               <label for="montoInput" class="form-label">
                 Monto Predeterminado de Reactivación
               </label>
+
+              <!-- Contenedor visual: amount input group -->
               <div class="amount-input-group">
                 <span class="currency-symbol">S/</span>
+                <!-- Control de entrada de formulario (input) -->
                 <input 
                   type="text" 
                   id="montoInput" 
@@ -155,6 +203,7 @@
             <!-- Método de pago seleccionado -->
             <div class="form-group">
               <label class="form-label">Método de Pago Seleccionado</label>
+              <!-- Control de entrada de formulario (input) -->
               <input 
                 type="text" 
                 [value]="metodoPago === 'Yape' ? 'Yape / Plin' : 'Transferencia Bancaria'" 
@@ -167,8 +216,11 @@
               <label for="numOperacionInput" class="form-label">
                 Número de Operación <span class="required">*</span>
               </label>
+
+              <!-- Contenedor visual: input icon wrapper -->
               <div class="input-icon-wrapper">
                 <i class="bi bi-hash"></i>
+                <!-- Control de entrada de formulario (input) -->
                 <input 
                   type="text" 
                   id="numOperacionInput"
@@ -188,10 +240,12 @@
                 Comprobante de Pago (Imagen o PDF) <span class="required">*</span>
               </label>
 
+              <!-- Contenedor visual: upload dropzone -->
               <div *ngIf="!archivoComprobante" class="upload-dropzone" (click)="fileInput.click()">
                 <i class="bi bi-cloud-arrow-up-fill upload-icon"></i>
                 <span class="upload-title">Haz clic aquí para seleccionar tu comprobante</span>
                 <span class="upload-sub">Formatos permitidos: JPG, PNG, WEBP, PDF (Máx. 10MB)</span>
+                <!-- Control de entrada de formulario (input) -->
                 <input class="csp-s41" 
                   type="file" 
                   #fileInput 
@@ -201,13 +255,18 @@
 
               <!-- Archivo seleccionado -->
               <div *ngIf="archivoComprobante" class="selected-file-card">
+
+                <!-- Contenedor visual: file info -->
                 <div class="file-info">
                   <i class="bi" [ngClass]="previewUrl ? 'bi-file-earmark-image' : 'bi-file-earmark-pdf'"></i>
+
+                  <!-- Contenedor visual: file text -->
                   <div class="file-text">
                     <span class="file-name">{{ nombreArchivo }}</span>
                     <span class="file-size">{{ (archivoComprobante.size / 1024).toFixed(1) }} KB</span>
                   </div>
                 </div>
+                <!-- Acción interactiva: remover Archivo -->
                 <button type="button" class="btn-remove-file" (click)="removerArchivo()" title="Quitar archivo">
                   <i class="bi bi-trash-fill"></i>
                 </button>
@@ -222,6 +281,7 @@
             <!-- Observación -->
             <div class="form-group">
               <label for="observacionInput" class="form-label">Observación o Mensaje (Opcional)</label>
+              <!-- Control de entrada de formulario (textarea) -->
               <textarea 
                 id="observacionInput"
                 name="observacion"
@@ -242,6 +302,7 @@
                 {{ enviando ? 'Enviando solicitud...' : 'Enviar solicitud' }}
               </button>
 
+              <!-- Acción interactiva: volver -->
               <button type="button" class="btn-cancel" (click)="volver()">
                 Cancelar
               </button>

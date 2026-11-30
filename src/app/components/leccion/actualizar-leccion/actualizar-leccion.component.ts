@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/leccion/actualizar-leccion/actualizar-leccion.component.ts
+ * Implementa la lógica y tipado del módulo actualizar leccion component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -7,6 +12,10 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { DocenteHeaderComponent } from '../../docente-header/docente-header.component';
 import { SafeUrlPipe } from '../../../pipes/safe-url.pipe';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Actualizar Leccion Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-actualizar-leccion',
   standalone: true,
@@ -27,6 +36,9 @@ export class ActualizarLeccionComponent implements OnInit {
     materiales: []
   };
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private leccionService: LeccionService, 
     private route: ActivatedRoute,
@@ -34,6 +46,9 @@ export class ActualizarLeccionComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
@@ -57,6 +72,11 @@ export class ActualizarLeccionComponent implements OnInit {
     }
   }
 
+  /**
+   * Selecciona archivo.
+   * @param event parámetro de entrada (event).
+   * @param index parámetro de entrada (index).
+   */
   seleccionarArchivo(event: any, index: number): void {
     const file = event.target.files[0];
     if (file && this.leccion.materiales) {
@@ -73,12 +93,20 @@ export class ActualizarLeccionComponent implements OnInit {
     }
   }
 
+  /**
+   * Cambia archivo.
+   * @param index parámetro de entrada (index).
+   */
   cambiarArchivo(index: number): void {
     if (this.leccion.materiales && this.leccion.materiales[index]) {
       this.leccion.materiales[index]._cambiando = true;
     }
   }
 
+  /**
+   * Cancela cambio.
+   * @param index parámetro de entrada (index).
+   */
   cancelarCambio(index: number): void {
     if (this.leccion.materiales && this.leccion.materiales[index]) {
       const mat = this.leccion.materiales[index];
@@ -90,6 +118,11 @@ export class ActualizarLeccionComponent implements OnInit {
     }
   }
 
+  /**
+   * Obtiene nombre visual.
+   * @param url parámetro de entrada (url).
+   * @returns resultado de tipo {@code string}.
+   */
   obtenerNombreVisual(url: string | undefined): string {
     if (!url) return 'Archivo adjunto';
     const partes = url.replace(/\\/g, '/').split('/');
@@ -97,6 +130,11 @@ export class ActualizarLeccionComponent implements OnInit {
     return nombreCompleto.replace(/^\d+_/, '');
   }
 
+  /**
+   * Obtiene icono.
+   * @param url parámetro de entrada (url).
+   * @returns resultado de tipo {@code string}.
+   */
   obtenerIcono(url: string | undefined): string {
     if (!url) return 'bi bi-file-earmark-text text-secondary';
     const u = url.toLowerCase();
@@ -107,6 +145,11 @@ export class ActualizarLeccionComponent implements OnInit {
     return 'bi bi-file-earmark-text-fill text-secondary';
   }
 
+  /**
+   * Obtiene url completa.
+   * @param url parámetro de entrada (url).
+   * @returns resultado de tipo {@code string}.
+   */
   obtenerUrlCompleta(url: string | undefined): string {
     if (!url) return '#';
     const normalizada = url.replace(/\\/g, '/');
@@ -115,6 +158,9 @@ export class ActualizarLeccionComponent implements OnInit {
     return `/${normalizada}`;
   }
 
+  /**
+   * Actualiza seccion.
+   */
   actualizarSeccion(): void {
     // Validar si hay filas sin archivo físico ni urlMaterial guardada
     if (this.leccion.materiales) {
@@ -136,10 +182,16 @@ export class ActualizarLeccionComponent implements OnInit {
     });
   }
 
+  /**
+   * Cancela.
+   */
   cancelar(): void {
     this.regresarALista();
   }
 
+  /**
+   * Regresar alista.
+   */
   private regresarALista(): void {
     if (isPlatformBrowser(this.platformId)) {
       const idSeccionGuardado = localStorage.getItem('idSeccionActual');
@@ -151,6 +203,9 @@ export class ActualizarLeccionComponent implements OnInit {
     this.router.navigate(['/']);
   }
 
+  /**
+   * Agregar material.
+   */
   agregarMaterial(): void {
     if (!this.leccion.materiales) {
       this.leccion.materiales = [];
@@ -163,14 +218,23 @@ export class ActualizarLeccionComponent implements OnInit {
     });
   }
 
+  /**
+   * Quitar material.
+   * @param index parámetro de entrada (index).
+   */
   quitarMaterial(index: number): void {
     if (this.leccion.materiales) {
       this.leccion.materiales.splice(index, 1);
     }
   }
 
+  /** Estado interno o propiedad para archivo subtitulos. */
   archivoSubtitulos?: File;
 
+  /**
+   * Maneja el evento subtitulos selected.
+   * @param event parámetro de entrada (event).
+   */
   onSubtitulosSelected(event: any) {
     const file: File = event.target.files[0];
     if (file) {
@@ -186,6 +250,9 @@ export class ActualizarLeccionComponent implements OnInit {
     }
   }
 
+  /**
+   * Autogenerar marcas de tiempo.
+   */
   autogenerarMarcasDeTiempo() {
     const titulo = this.leccion.nombreLeccion || 'Lección';
     const duracion = this.leccion.duracion && this.leccion.duracion > 0 ? this.leccion.duracion : 8;

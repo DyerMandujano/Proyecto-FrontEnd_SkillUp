@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/autenticacion/autenticacion.component.ts
+ * Implementa la lógica y tipado del módulo autenticacion component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, AfterViewInit, Inject, PLATFORM_ID, OnDestroy } from '@angular/core'; 
 import { isPlatformBrowser, CommonModule } from '@angular/common'; 
 import { FormsModule } from '@angular/forms';
@@ -7,6 +12,10 @@ import { AuthService } from '../../services/auth.service';
 import { LoginRequest } from '../../models/login-request.model';
 import { RegistroRequest } from '../../models/registro-request.model';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Autenticacion Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-autenticacion',
   standalone: true,
@@ -40,86 +49,149 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     grado_academico: ''
   };
 
+  /** Estado interno o propiedad para Inicia sesión error. */
   loginError: string | null = null;
+  /** Estado interno o propiedad para registro exitoso. */
   registroExitoso: string | null = null;
+  /** Estado interno o propiedad para registro error. */
   registroError: string | null = null;
+  /** Estado interno o propiedad para dni error. */
   dniError: string | null = null;
+  /** Estado interno o propiedad para nombre error. */
   nombreError: string | null = null;
+  /** Estado interno o propiedad para apellido error. */
   apellidoError: string | null = null;
+  /** Estado interno o propiedad para username error. */
   usernameError: string | null = null;
+  /** Estado interno o propiedad para celular error. */
   celularError: string | null = null;
+  /** Estado interno o propiedad para correo recuperacion error. */
   correoRecuperacionError: string | null = null;
+  /** Estado interno o propiedad para fecha nacimiento error. */
   fechaNacimientoError: string | null = null;
+  /** Estado interno o propiedad para password mismatch error. */
   passwordMismatchError: string | null = null;
+  /** Estado interno o propiedad para genero error. */
   generoError: string | null = null;
+  /** Estado interno o propiedad para rol error. */
   rolError: string | null = null;
 
+  /** Estado interno o propiedad para nombre touched. */
   nombreTouched: boolean = false;
+  /** Estado interno o propiedad para apellido touched. */
   apellidoTouched: boolean = false;
+  /** Estado interno o propiedad para dni touched. */
   dniTouched: boolean = false;
+  /** Estado interno o propiedad para username touched. */
   usernameTouched: boolean = false;
+  /** Estado interno o propiedad para celular touched. */
   celularTouched: boolean = false;
+  /** Estado interno o propiedad para correo recuperacion touched. */
   correoRecuperacionTouched: boolean = false;
+  /** Estado interno o propiedad para password touched. */
   passwordTouched: boolean = false;
+  /** Estado interno o propiedad para Confirma password touched. */
   confirmarPasswordTouched: boolean = false;
+  /** Estado interno o propiedad para fecha nacimiento touched. */
   fechaNacimientoTouched: boolean = false;
+  /** Estado interno o propiedad para genero touched. */
   generoTouched: boolean = false;
+  /** Estado interno o propiedad para rol touched. */
   rolTouched: boolean = false;
 
+  /** Estado interno o propiedad para Muestra contrasenia. */
   mostrarContrasenia: boolean = false;
+  /** Estado interno o propiedad para Muestra confirmar contrasenia. */
   mostrarConfirmarContrasenia: boolean = false;
+  /** Estado interno o propiedad para Muestra login contrasenia. */
   mostrarLoginContrasenia: boolean = false;
 
   // --- SEGURIDAD: Bloqueo de 1 minuto tras 3 intentos fallidos (POR USUARIO) ---
   intentosPorUsuario: { [usuario: string]: number } = {};
+  /** Estado interno o propiedad para usuario bloqueado. */
   usuarioBloqueado: string = '';
+  /** Estado interno o propiedad para bloqueado por minuto. */
   bloqueadoPorMinuto: boolean = false;
+  /** Estado interno o propiedad para segundos restantes bloqueo. */
   segundosRestantesBloqueo: number = 60;
+  /** Estado interno o propiedad para intervalo bloqueo. */
   private intervaloBloqueo: any = null;
 
   // --- SEGURIDAD: CAPTCHA Anti-IA / Anti-Bot interactivo ---
   mostrarCaptcha: boolean = false;
+  /** Estado interno o propiedad para captcha texto. */
   captchaTexto: string = '';
+  /** Estado interno o propiedad para captcha ingresado. */
   captchaIngresado: string = '';
+  /** Estado interno o propiedad para captcha error. */
   captchaError: string | null = null;
+  /** Estado interno o propiedad para captcha valido. */
   captchaValido: boolean = false;
 
   // Mensaje de éxito al redirigir al login
   mensajeExitoLogin: string | null = null;
+  /** Estado interno o propiedad para cargando login. */
   cargandoLogin: boolean = false;
 
   // --- HU-22: Recuperación de Contraseña ---
   modalRecuperarAbierto: boolean = false;
+  /** Estado interno o propiedad para paso recuperar. */
   pasoRecuperar: number = 1;
+  /** Estado interno o propiedad para identificador recuperar. */
   identificadorRecuperar: string = '';
+  /** Estado interno o propiedad para codigo otp recuperar. */
   codigoOtpRecuperar: string = '';
+  /** Estado interno o propiedad para mensaje info recuperar. */
   mensajeInfoRecuperar: string | null = null;
+  /** Estado interno o propiedad para segundos reenvio. */
   segundosReenvio: number = 0;
+  /** Estado interno o propiedad para intervalo reenvio. */
   private intervaloReenvio: any = null;
+  /** Estado interno o propiedad para usuario encontrado. */
   usuarioEncontrado: string = '';
+  /** Estado interno o propiedad para nueva contrasenia recuperar. */
   nuevaContraseniaRecuperar: string = '';
+  /** Estado interno o propiedad para Confirma contrasenia recuperar. */
   confirmarContraseniaRecuperar: string = '';
+  /** Estado interno o propiedad para recuperar password touched. */
   recuperarPasswordTouched: boolean = false;
+  /** Estado interno o propiedad para recuperar confirmar touched. */
   recuperarConfirmarTouched: boolean = false;
+  /** Estado interno o propiedad para Muestra nueva clave. */
   mostrarNuevaClave: boolean = false;
+  /** Estado interno o propiedad para Muestra confirmar clave. */
   mostrarConfirmarClave: boolean = false;
+  /** Estado interno o propiedad para cargando recuperar. */
   cargandoRecuperar: boolean = false;
+  /** Estado interno o propiedad para error recuperar. */
   errorRecuperar: string | null = null;
+  /** Estado interno o propiedad para exito recuperar. */
   exitoRecuperar: string | null = null;
 
   // Fecha máxima para asegurar edad mínima (12 años)
   maxFechaNacimiento: string = '';
+  /** Estado interno o propiedad para min fecha nacimiento. */
   minFechaNacimiento: string = '1900-01-01';
 
+  /** Estado interno o propiedad para dni error timeout. */
   private dniErrorTimeout: any = null;
+  /** Estado interno o propiedad para registro error timeout. */
   private registroErrorTimeout: any = null;
+  /** Estado interno o propiedad para registro exitoso timeout. */
   private registroExitosoTimeout: any = null;
 
+  /**
+   * Verifica si es usuario actual bloqueado.
+   * @returns resultado de tipo {@code boolean}.
+   */
   get esUsuarioActualBloqueado(): boolean {
     const usuarioActual = (this.loginData.username || '').trim().toLowerCase();
     return this.bloqueadoPorMinuto && this.usuarioBloqueado === usuarioActual;
   }
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -133,6 +205,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.maxFechaNacimiento = `${anioMax}-${mes}-${dia}`;
   }
 
+  /**
+   * Ciclo de vida Angular: on destroy.
+   */
   ngOnDestroy(): void {
     if (this.dniErrorTimeout) clearTimeout(this.dniErrorTimeout);
     if (this.registroErrorTimeout) clearTimeout(this.registroErrorTimeout);
@@ -141,6 +216,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     if (this.intervaloReenvio) clearInterval(this.intervaloReenvio);
   }
 
+  /**
+   * Asigna dni error.
+   * @param mensaje parámetro de entrada (mensaje).
+   */
   setDniError(mensaje: string): void {
     this.dniError = mensaje;
     if (this.dniErrorTimeout) clearTimeout(this.dniErrorTimeout);
@@ -149,6 +228,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }, 15000);
   }
 
+  /**
+   * Asigna registro error.
+   * @param mensaje parámetro de entrada (mensaje).
+   */
   setRegistroError(mensaje: string): void {
     this.registroError = mensaje;
     if (this.registroErrorTimeout) clearTimeout(this.registroErrorTimeout);
@@ -166,6 +249,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Asigna registro exitoso.
+   * @param mensaje parámetro de entrada (mensaje).
+   */
   setRegistroExitoso(mensaje: string): void {
     this.registroExitoso = mensaje;
     if (this.registroExitosoTimeout) clearTimeout(this.registroExitosoTimeout);
@@ -174,6 +261,11 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }, 15000);
   }
 
+  /**
+   * Solo letras.
+   * @param event parámetro de entrada (event).
+   * @returns resultado de tipo {@code boolean}.
+   */
   soloLetras(event: KeyboardEvent): boolean {
     if (['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'Delete'].includes(event.key)) {
       return true;
@@ -186,6 +278,11 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     return true;
   }
 
+  /**
+   * Solo numeros.
+   * @param event parámetro de entrada (event).
+   * @returns resultado de tipo {@code boolean}.
+   */
   soloNumeros(event: KeyboardEvent): boolean {
     if (['Backspace', 'Tab', 'Enter', 'ArrowLeft', 'ArrowRight', 'Delete'].includes(event.key)) {
       return true;
@@ -198,11 +295,17 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     return true;
   }
 
+  /**
+   * Maneja el evento nombre input.
+   */
   onNombreInput(): void {
     this.nombreTouched = true;
     this.validarNombre();
   }
 
+  /**
+   * Valida nombre.
+   */
   validarNombre(): void {
     const nom = this.registerData.nombres ? this.registerData.nombres.trim() : '';
     if (!nom) {
@@ -216,11 +319,17 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Maneja el evento apellido input.
+   */
   onApellidoInput(): void {
     this.apellidoTouched = true;
     this.validarApellido();
   }
 
+  /**
+   * Valida apellido.
+   */
   validarApellido(): void {
     const ape = this.registerData.apellidos ? this.registerData.apellidos.trim() : '';
     if (!ape) {
@@ -234,6 +343,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Maneja el evento dni input.
+   */
   onDniInput(): void {
     this.dniTouched = true;
     if (this.registerData.dni) {
@@ -242,6 +354,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.validarDni();
   }
 
+  /**
+   * Valida dni.
+   */
   validarDni(): void {
     const dni = this.registerData.dni ? this.registerData.dni.trim() : '';
     if (!dni) {
@@ -253,6 +368,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Maneja el evento celular input.
+   */
   onCelularInput(): void {
     this.celularTouched = true;
     if (this.registerData.celular) {
@@ -261,6 +379,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.validarCelular();
   }
 
+  /**
+   * Valida celular.
+   */
   validarCelular(): void {
     const cel = this.registerData.celular ? this.registerData.celular.trim() : '';
     if (!cel) {
@@ -275,11 +396,17 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Maneja el evento correo recuperacion input.
+   */
   onCorreoRecuperacionInput(): void {
     this.correoRecuperacionTouched = true;
     this.validarCorreoRecuperacion();
   }
 
+  /**
+   * Valida correo recuperacion.
+   */
   validarCorreoRecuperacion(): void {
     const correo = this.registerData.correo_recuperacion ? this.registerData.correo_recuperacion.trim() : '';
     if (!correo) {
@@ -328,11 +455,17 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     return edad >= 12;
   }
 
+  /**
+   * Maneja el evento fecha nacimiento change.
+   */
   onFechaNacimientoChange(): void {
     this.fechaNacimientoTouched = true;
     this.validarFechaNacimiento();
   }
 
+  /**
+   * Valida fecha nacimiento.
+   */
   validarFechaNacimiento(): void {
     if (!this.registerData.fecha_nacimiento) {
       this.fechaNacimientoError = "Por favor selecciona tu fecha de nacimiento.";
@@ -343,6 +476,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Maneja el evento password input.
+   */
   onPasswordInput(): void {
     this.passwordTouched = true;
     if (this.registerData.confirmar_contrasenia) {
@@ -350,11 +486,17 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Maneja el evento confirmar password input.
+   */
   onConfirmarPasswordInput(): void {
     this.confirmarPasswordTouched = true;
     this.validarConfirmarPassword();
   }
 
+  /**
+   * Valida confirmar password.
+   */
   validarConfirmarPassword(): void {
     if (!this.registerData.confirmar_contrasenia) {
       this.passwordMismatchError = "Por favor confirma tu contraseña escribiéndola nuevamente.";
@@ -365,6 +507,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Valida genero.
+   */
   validarGenero(): void {
     this.generoTouched = true;
     if (!this.registerData.genero) {
@@ -374,6 +519,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Maneja el evento rol change.
+   * @param rol parámetro de entrada (rol).
+   */
   onRolChange(rol: string): void {
     this.registerData.rol = rol;
     this.rolError = null;
@@ -392,6 +541,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Valida rol.
+   */
   validarRol(): void {
     if (!this.registerData.rol) {
       this.rolTouched = true;
@@ -401,18 +553,30 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Alterna mostrar contrasenia.
+   */
   toggleMostrarContrasenia(): void {
     this.mostrarContrasenia = !this.mostrarContrasenia;
   }
 
+  /**
+   * Alterna mostrar confirmar contrasenia.
+   */
   toggleMostrarConfirmarContrasenia(): void {
     this.mostrarConfirmarContrasenia = !this.mostrarConfirmarContrasenia;
   }
 
+  /**
+   * Alterna mostrar login contrasenia.
+   */
   toggleMostrarLoginContrasenia(): void {
     this.mostrarLoginContrasenia = !this.mostrarLoginContrasenia;
   }
 
+  /**
+   * Password validations.
+   */
   get passwordValidations() {
     const pwd = this.registerData.contrasenia || '';
     return {
@@ -424,6 +588,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     };
   }
 
+  /**
+   * Recuperar password validations.
+   */
   get recuperarPasswordValidations() {
     const pwd = this.nuevaContraseniaRecuperar || '';
     return {
@@ -435,16 +602,27 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     };
   }
 
+  /**
+   * Verifica si recuperar password valid.
+   * @returns resultado de tipo {@code boolean}.
+   */
   get isRecuperarPasswordValid(): boolean {
     const v = this.recuperarPasswordValidations;
     return v.minLength && v.hasUpper && v.hasLower && v.hasNumber && v.hasSpecial;
   }
 
+  /**
+   * Verifica si password valid.
+   * @returns resultado de tipo {@code boolean}.
+   */
   get isPasswordValid(): boolean {
     const v = this.passwordValidations;
     return v.minLength && v.hasUpper && v.hasLower && v.hasNumber && v.hasSpecial;
   }
 
+  /**
+   * Activar bloqueo un minuto.
+   */
   activarBloqueoUnMinuto(): void {
     this.bloqueadoPorMinuto = true;
     this.segundosRestantesBloqueo = 60;
@@ -465,6 +643,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }, 1000);
   }
 
+  /**
+   * Genera captcha.
+   */
   generarCaptcha(): void {
     const caracteres = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
     let codigo = '';
@@ -477,6 +658,10 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.captchaValido = false;
   }
 
+  /**
+   * Valida captcha.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarCaptcha(): boolean {
     if (!this.captchaIngresado || this.captchaIngresado.trim() === '') {
       this.captchaError = 'Por favor ingresa el código de seguridad CAPTCHA.';
@@ -492,6 +677,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     return true;
   }
 
+  /**
+   * Maneja el evento captcha input.
+   */
   onCaptchaInput(): void {
     if (this.captchaIngresado && this.captchaIngresado.trim() === this.captchaTexto) {
       this.captchaValido = true;
@@ -501,6 +689,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Abre modal recuperar.
+   */
   abrirModalRecuperar(): void {
     this.modalRecuperarAbierto = true;
     this.pasoRecuperar = 1;
@@ -524,6 +715,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.exitoRecuperar = null;
   }
 
+  /**
+   * Cierra modal recuperar.
+   */
   cerrarModalRecuperar(): void {
     this.modalRecuperarAbierto = false;
     this.pasoRecuperar = 1;
@@ -538,20 +732,32 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.exitoRecuperar = null;
   }
 
+  /**
+   * Alterna mostrar nueva clave.
+   */
   toggleMostrarNuevaClave(): void {
     this.mostrarNuevaClave = !this.mostrarNuevaClave;
   }
 
+  /**
+   * Alterna mostrar confirmar clave.
+   */
   toggleMostrarConfirmarClave(): void {
     this.mostrarConfirmarClave = !this.mostrarConfirmarClave;
   }
 
+  /**
+   * Maneja el evento codigo otp input.
+   */
   onCodigoOtpInput(): void {
     if (this.codigoOtpRecuperar) {
       this.codigoOtpRecuperar = this.codigoOtpRecuperar.replace(/\D/g, '').slice(0, 6);
     }
   }
 
+  /**
+   * Verifica identificador recuperar.
+   */
   verificarIdentificadorRecuperar(): void {
     if (!this.identificadorRecuperar || !this.identificadorRecuperar.trim()) {
       this.errorRecuperar = 'Por favor ingresa tu usuario, DNI o correo personal.';
@@ -581,6 +787,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     });
   }
 
+  /**
+   * Reenvía codigo recuperar.
+   */
   reenviarCodigoRecuperar(): void {
     if (this.segundosReenvio > 0 || this.cargandoRecuperar) {
       return;
@@ -588,6 +797,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.verificarIdentificadorRecuperar();
   }
 
+  /**
+   * Valida codigo recuperar.
+   */
   validarCodigoRecuperar(): void {
     this.errorRecuperar = null;
     const codigo = (this.codigoOtpRecuperar || '').trim();
@@ -613,6 +825,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     });
   }
 
+  /**
+   * Inicia contador reenvio.
+   */
   private iniciarContadorReenvio(): void {
     if (this.intervaloReenvio) {
       clearInterval(this.intervaloReenvio);
@@ -627,6 +842,12 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }, 1000);
   }
 
+  /**
+   * Extraer mensaje error.
+   * @param err parámetro de entrada (err).
+   * @param fallback parámetro de entrada (fallback).
+   * @returns resultado de tipo {@code string}.
+   */
   private extraerMensajeError(err: any, fallback: string): string {
     if (typeof err?.error === 'string' && err.error.trim()) {
       return err.error;
@@ -640,6 +861,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     return fallback;
   }
 
+  /**
+   * Confirma cambio contrasenia.
+   */
   confirmarCambioContrasenia(): void {
     this.errorRecuperar = null;
 
@@ -699,6 +923,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     });
   }
 
+  /**
+   * Maneja el evento login username input.
+   */
   onLoginUsernameInput(): void {
     this.loginError = null;
     this.mensajeExitoLogin = null;
@@ -714,6 +941,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Limpia formulario login.
+   */
   limpiarFormularioLogin(): void {
     this.loginData.username = '';
     this.loginData.contrasenia = '';
@@ -730,6 +960,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Limpia formulario registro.
+   */
   limpiarFormularioRegistro(): void {
     this.registerData = {
       nombres: '',
@@ -784,6 +1017,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     }
   }
 
+  /**
+   * Ir alogin.
+   */
   irALogin(): void {
     if (isPlatformBrowser(this.platformId)) {
       document.getElementById('contenedorPrincipal')?.classList.remove('panel-derecho-activo');
@@ -792,6 +1028,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.limpiarFormularioLogin();
   }
 
+  /**
+   * Ir aregistro.
+   */
   irARegistro(): void {
     if (isPlatformBrowser(this.platformId)) {
       document.getElementById('contenedorPrincipal')?.classList.add('panel-derecho-activo');
@@ -800,6 +1039,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     this.limpiarFormularioRegistro();
   }
 
+  /**
+   * Maneja el evento login submit.
+   */
   onLoginSubmit() {
     this.loginError = null; 
     this.mensajeExitoLogin = null;
@@ -895,6 +1137,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     });
   }
 
+  /**
+   * Maneja el evento register submit.
+   */
   onRegisterSubmit() {
     this.nombreTouched = true;
     this.apellidoTouched = true;
@@ -1050,6 +1295,9 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
     });
   }
 
+  /**
+   * Ciclo de vida Angular: after view init.
+   */
   ngAfterViewInit(): void {
     if (isPlatformBrowser(this.platformId)) {
       const botonRegistro = document.getElementById('botonRegistro');

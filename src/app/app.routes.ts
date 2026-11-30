@@ -1,7 +1,16 @@
+/**
+ * Archivo fuente TypeScript: app/app.routes.ts
+ * Implementa la lógica y tipado del módulo app routes en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Routes } from '@angular/router';
 import { HomeComponent } from './components/home/home.component';
 import { RoleGuard } from './guards/role.guard';
 
+/**
+ * Módulo TypeScript (const) que define routes en la aplicación SkillUp.
+ * @module SkillUpFrontend
+ */
 export const routes: Routes = [
   // ==========================================
   // RUTAS PÚBLICAS (Sin autenticación requerida)

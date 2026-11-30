@@ -1,8 +1,17 @@
+/**
+ * Componente Angular responsable de la vista e interacción de Linea Transcripcion.
+ * @module SkillUpFrontend
+ */
 export interface LineaTranscripcion {
+  /** Estado interno o propiedad para id. */
   id: number;
+  /** Estado interno o propiedad para segundo inicio. */
   segundoInicio: number;
+  /** Estado interno o propiedad para segundo fin. */
   segundoFin: number;
+  /** Estado interno o propiedad para tiempo formateado. */
   tiempoFormateado: string;
+  /** Estado interno o propiedad para texto. */
   texto: string;
 }
 
@@ -23,6 +32,10 @@ import { environment } from '../../../environments/environment';
 import { renderAsync } from 'docx-preview';
 import { crearNodoDocx } from '../../utils/docx-csp';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Curso Detalle Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-curso-detalle',
   standalone: true,
@@ -33,52 +46,90 @@ import { crearNodoDocx } from '../../utils/docx-csp';
 export class CursoDetalleComponent implements OnInit, OnDestroy {
   public readonly a11y = inject(AccessibilityThemeService);
   private readonly cspNonce = inject(CSP_NONCE, { optional: true });
+  /** Estado interno o propiedad para lineas transcripcion. */
   lineasTranscripcion: LineaTranscripcion[] = [];
+  /** Estado interno o propiedad para linea activa id. */
   lineaActivaId: number = -1;
+  /** Estado interno o propiedad para tiempo actual segundos. */
   tiempoActualSegundos: number = 0;
+  /** Estado interno o propiedad para message listener. */
   private messageListener?: (event: MessageEvent) => void;
+  /** Estado interno o propiedad para timer ping. */
   private timerPing?: any;
+  /** Estado interno o propiedad para yt player. */
   private ytPlayer?: any;
+  /** Estado interno o propiedad para yt interval. */
   private ytInterval?: any;
 
+  /** Estado interno o propiedad para curso. */
   curso: Curso | null = null;
+  /** Estado interno o propiedad para secciones. */
   secciones: Seccion[] = [];
+  /** Estado interno o propiedad para lecciones por seccion. */
   leccionesPorSeccion: { [key: number]: Leccion[] } = {};
+  /** Estado interno o propiedad para current lesson. */
   currentLesson: Leccion | null = null;
+  /** Estado interno o propiedad para current seccion. */
   currentSeccion: Seccion | null = null;
   cursoId!: number;
+  /** Estado interno o propiedad para cargando. */
   cargando: boolean = true;
+  /** Estado interno o propiedad para error. */
   error: string = '';
+  /** Estado interno o propiedad para Verifica si browser. */
   isBrowser: boolean;
 
+  /** Estado interno o propiedad para expanded sections. */
   expandedSections: { [key: number]: boolean } = {};
+  /** Estado interno o propiedad para expanded resources. */
   expandedResources: { [key: number]: boolean } = {};
+  /** Estado interno o propiedad para completed lessons. */
   completedLessons: Set<number> = new Set();
 
+  /** Estado interno o propiedad para vista activa. */
   vistaActiva: 'video' | 'material' = 'video';
+  /** Estado interno o propiedad para material seleccionado url. */
   materialSeleccionadoUrl: SafeResourceUrl | null = null;
+  /** Estado interno o propiedad para material seleccionado raw url. */
   materialSeleccionadoRawUrl: string | null = null;
+  /** Estado interno o propiedad para material seleccionado nombre. */
   materialSeleccionadoNombre: string = '';
+  /** Estado interno o propiedad para tipo material actual. */
   tipoMaterialActual: 'pdf' | 'imagen' | 'word' | 'excel' | 'otro' = 'pdf';
+  /** Estado interno o propiedad para Verifica si es pdf. */
   esPdf: boolean = false;
+  /** Estado interno o propiedad para cargando material. */
   cargandoMaterial: boolean = false;
+  /** Estado interno o propiedad para error carga material. */
   errorCargaMaterial: boolean = false;
+  /** Estado interno o propiedad para docx render error. */
   docxRenderError: boolean = false;
 
   // Variables para hojas Excel
   excelWorkbook: any = null;
+  /** Estado interno o propiedad para excel sheet names. */
   excelSheetNames: string[] = [];
+  /** Estado interno o propiedad para hoja excel activa. */
   hojaExcelActiva: string = '';
+  /** Estado interno o propiedad para excel data. */
   excelData: any[][] = [];
 
+  /** Estado interno o propiedad para pestana activa. */
   pestanaActiva: string = 'descripcion';
 
+  /** Estado interno o propiedad para nueva pregunta. */
   nuevaPregunta: string = '';
+  /** Estado interno o propiedad para nueva nota. */
   nuevaNota: string = '';
 
+  /** Estado interno o propiedad para preguntas foro. */
   preguntasForo: { autor: string, texto: string, fecha: Date }[] = [];
+  /** Estado interno o propiedad para mis notas. */
   misNotas: { texto: string, fecha: Date }[] = [];
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -91,6 +142,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     this.isBrowser = isPlatformBrowser(this.platformId);
   }
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit() {
     this.cursoId = +this.route.snapshot.paramMap.get('id')!;
 
@@ -102,10 +156,17 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     this.iniciarEscuchaYouTube();
   }
 
+  /**
+   * Cambia pestana.
+   * @param pestana parámetro de entrada (pestana).
+   */
   cambiarPestana(pestana: string): void {
     this.pestanaActiva = pestana;
   }
 
+  /**
+   * Carga curso.
+   */
   cargarCurso() {
     this.cargando = true;
     this.cursoService.obtenerCursoPorId(this.cursoId).subscribe({
@@ -120,6 +181,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Regresar cursos.
+   */
   regresarCursos(): void {
     if (!this.isBrowser) return;
     const idEstudianteLS = localStorage.getItem('idEstudiante');
@@ -130,6 +194,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     this.router.navigate([`/visualizar-cursos/${idEstudiante}`]);
   }
 
+  /**
+   * Carga secciones.
+   */
   cargarSecciones() {
     this.seccionService.listarSeccionesActivasPorCurso(this.cursoId).subscribe({
       next: (secciones) => {
@@ -142,6 +209,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Carga lecciones por seccion.
+   */
   cargarLeccionesPorSeccion() {
     let seccionesCargadas = 0;
     if (this.secciones.length === 0) {
@@ -168,6 +238,11 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     });
   }
 
+  /**
+   * Selecciona leccion.
+   * @param leccion parámetro de entrada (leccion).
+   * @param seccion parámetro de entrada (seccion).
+   */
   seleccionarLeccion(leccion: Leccion, seccion: Seccion): void {
     this.currentLesson = leccion;
     this.currentSeccion = seccion;
@@ -178,6 +253,10 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Verifica si es ultima leccion.
+   * @returns resultado de tipo {@code boolean}.
+   */
   esUltimaLeccion(): boolean {
     if (!this.currentLesson || !this.secciones || !this.leccionesPorSeccion) return false;
     const ultimaSeccion = this.secciones[this.secciones.length - 1];
@@ -186,32 +265,61 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     return this.currentLesson.idLeccion === leccionesUltimaSeccion[leccionesUltimaSeccion.length - 1].idLeccion;
   }
 
+  /**
+   * Alterna section.
+   * @param sectionId parámetro de entrada (section id).
+   */
   toggleSection(sectionId: number): void {
     this.expandedSections[sectionId] = !this.expandedSections[sectionId];
   }
 
+  /**
+   * Alterna resources.
+   * @param lessonId parámetro de entrada (lesson id).
+   */
   toggleResources(lessonId: number): void {
     this.expandedResources[lessonId] = !this.expandedResources[lessonId];
   }
 
+  /**
+   * Verifica si section expanded.
+   * @param sectionId parámetro de entrada (section id).
+   * @returns resultado de tipo {@code boolean}.
+   */
   isSectionExpanded(sectionId: number): boolean {
     return this.expandedSections[sectionId];
   }
 
+  /**
+   * Are resources expanded.
+   * @param lessonId parámetro de entrada (lesson id).
+   * @returns resultado de tipo {@code boolean}.
+   */
   areResourcesExpanded(lessonId: number): boolean {
     return this.expandedResources[lessonId];
   }
 
+  /**
+   * Obtiene progress percentage.
+   * @returns resultado de tipo {@code number}.
+   */
   getProgressPercentage(): number {
     const totalLessons = Object.values(this.leccionesPorSeccion).reduce((total, lecciones) => total + lecciones.length, 0);
     return totalLessons > 0 ? (this.completedLessons.size / totalLessons) * 100 : 0;
   }
 
+  /**
+   * Obtiene progress text.
+   * @returns resultado de tipo {@code string}.
+   */
   getProgressText(): string {
     const totalLessons = Object.values(this.leccionesPorSeccion).reduce((total, lecciones) => total + lecciones.length, 0);
     return `${this.completedLessons.size} de ${totalLessons} lecciones completadas`;
   }
 
+  /**
+   * Siguiente leccion.
+   */
   siguienteLeccion(): void {
     if (this.currentLesson && this.currentSeccion) {
       const currentSeccionLecciones = this.leccionesPorSeccion[this.currentSeccion.idSeccion];
@@ -232,6 +340,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Anterior leccion.
+   */
   anteriorLeccion(): void {
     if (this.currentLesson && this.currentSeccion) {
       const currentSeccionLecciones = this.leccionesPorSeccion[this.currentSeccion.idSeccion];
@@ -252,19 +363,37 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Obtiene lecciones by seccion.
+   * @param seccionId parámetro de entrada (seccion id).
+   * @returns resultado de tipo {@code Leccion[]}.
+   */
   getLeccionesBySeccion(seccionId: number): Leccion[] {
     return this.leccionesPorSeccion[seccionId] || [];
   }
 
+  /**
+   * Verifica si lesson completed.
+   * @param lessonId parámetro de entrada (lesson id).
+   * @returns resultado de tipo {@code boolean}.
+   */
   isLessonCompleted(lessonId: number): boolean {
     return this.completedLessons.has(lessonId);
   }
 
+  /**
+   * Ir aevaluacion.
+   */
   irAEvaluacion(): void {
     if (!this.currentSeccion) return;
     this.router.navigate(['/evaluacion/seccion', this.currentSeccion.idSeccion]);
   }
 
+  /**
+   * Obtiene icono material.
+   * @param url parámetro de entrada (url).
+   * @returns resultado de tipo {@code string}.
+   */
   getIconoMaterial(url: string | undefined): string {
     if (!url) return 'bi-file-earmark-text text-secondary';
     const u = url.split('?')[0].toLowerCase();
@@ -275,6 +404,11 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     return 'bi-file-earmark-text-fill text-secondary';
   }
 
+  /**
+   * Extraer nombre de url.
+   * @param url parámetro de entrada (url).
+   * @returns resultado de tipo {@code string}.
+   */
   extraerNombreDeUrl(url: string): string {
     if (!url) return 'Recurso de aprendizaje';
     const partes = url.replace(/\\/g, '/').split('/');
@@ -286,6 +420,11 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Ver material en pantalla.
+   * @param urlRuta parámetro de entrada (url ruta).
+   * @param nombreArchivo parámetro de entrada (nombre archivo).
+   */
   verMaterialEnPantalla(urlRuta: string | undefined, nombreArchivo?: string): void {
     if (!urlRuta) {
       this.materialSeleccionadoUrl = null;
@@ -354,6 +493,10 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     this.vistaActiva = 'material';
   }
 
+  /**
+   * Carga excel.
+   * @param url parámetro de entrada (url).
+   */
   cargarExcel(url: string): void {
     if (!this.isBrowser) {
       this.cargandoMaterial = false;
@@ -383,6 +526,10 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
       });
   }
 
+  /**
+   * Selecciona hoja excel.
+   * @param sheetName parámetro de entrada (sheet name).
+   */
   seleccionarHojaExcel(sheetName: string): void {
     this.hojaExcelActiva = sheetName;
     if (!this.excelWorkbook) return;
@@ -404,6 +551,11 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     this.excelData = rows;
   }
 
+  /**
+   * Extraer valor celda excel.
+   * @param value parámetro de entrada (value).
+   * @returns resultado de tipo {@code string}.
+   */
   private extraerValorCeldaExcel(value: any): string {
     if (value === null || value === undefined) return '';
     if (value instanceof Date) return value.toLocaleDateString();
@@ -422,6 +574,10 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     return String(value);
   }
 
+  /**
+   * Carga docx.
+   * @param url parámetro de entrada (url).
+   */
   cargarDocx(url: string): void {
     if (!this.isBrowser) {
       this.cargandoMaterial = false;
@@ -460,6 +616,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
       });
   }
 
+  /**
+   * Volver al video.
+   */
   volverAlVideo(): void {
     this.vistaActiva = 'video';
     this.materialSeleccionadoUrl = null;
@@ -470,6 +629,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     this.excelSheetNames = [];
   }
 
+  /**
+   * Descarga material.
+   */
   descargarMaterial(): void {
     if (this.materialSeleccionadoRawUrl) {
       const url = this.materialSeleccionadoRawUrl;
@@ -511,6 +673,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Envía pregunta.
+   */
   enviarPregunta(): void {
     if (this.nuevaPregunta.trim().length > 0) {
       this.preguntasForo.unshift({
@@ -522,6 +687,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Guarda nota.
+   */
   guardarNota(): void {
     if (this.nuevaNota.trim().length > 0) {
       this.misNotas.unshift({
@@ -532,6 +700,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Ciclo de vida Angular: on destroy.
+   */
   ngOnDestroy(): void {
     if (this.timerPing) {
       clearInterval(this.timerPing);
@@ -544,25 +715,48 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Transcripcion actual.
+   * @returns resultado de tipo {@code string}.
+   */
   get transcripcionActual(): string {
     return this.lineasTranscripcion.map(l => `[${l.tiempoFormateado}] ${l.texto}`).join('\n');
   }
 
+  /**
+   * Linea activa texto.
+   * @returns resultado de tipo {@code string}.
+   */
   get lineaActivaTexto(): string {
     const linea = this.lineasTranscripcion.find(l => l.id === this.lineaActivaId);
     return linea ? linea.texto : (this.lineasTranscripcion.length > 0 ? this.lineasTranscripcion[0].texto : '');
   }
 
+  /**
+   * Tiempo formateado actual.
+   * @returns resultado de tipo {@code string}.
+   */
   get tiempoFormateadoActual(): string {
     const mins = Math.floor(this.tiempoActualSegundos / 60);
     const secs = this.tiempoActualSegundos % 60;
     return (mins < 10 ? '0' : '') + mins + ':' + (secs < 10 ? '0' : '') + secs;
   }
 
+  /**
+   * Track by linea.
+   * @param index parámetro de entrada (index).
+   * @param linea parámetro de entrada (linea).
+   * @returns resultado de tipo {@code number}.
+   */
   trackByLinea(index: number, linea: LineaTranscripcion): number {
     return linea.id;
   }
 
+  /**
+   * Carga lineas transcripcion.
+   * @param leccion parámetro de entrada (leccion).
+   * @param seccion parámetro de entrada (seccion).
+   */
   cargarLineasTranscripcion(leccion: Leccion, seccion?: Seccion | null): void {
     this.lineasTranscripcion = [];
     this.lineaActivaId = -1;
@@ -582,6 +776,11 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     this.actualizarTiempoActual(0);
   }
 
+  /**
+   * Parsear texto transcripcion.
+   * @param texto parámetro de entrada (texto).
+   * @returns resultado de tipo {@code LineaTranscripcion[]}.
+   */
   private parsearTextoTranscripcion(texto: string): LineaTranscripcion[] {
     const lineas: LineaTranscripcion[] = [];
     const rawLines = texto.split('\n');
@@ -615,6 +814,12 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     return lineas;
   }
 
+  /**
+   * Genera transcripcion para leccion.
+   * @param leccion parámetro de entrada (leccion).
+   * @param seccion parámetro de entrada (seccion).
+   * @returns resultado de tipo {@code LineaTranscripcion[]}.
+   */
   private generarTranscripcionParaLeccion(leccion: Leccion, seccion?: Seccion | null): LineaTranscripcion[] {
     const titulo = leccion.nombreLeccion || 'Lección';
     const modulo = seccion?.nombreSeccion || 'Módulo Principal';
@@ -656,6 +861,10 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     return lineas;
   }
 
+  /**
+   * Actualiza tiempo actual.
+   * @param segundos parámetro de entrada (segundos).
+   */
   actualizarTiempoActual(segundos: number): void {
     this.tiempoActualSegundos = Math.floor(segundos);
     const activa = this.lineasTranscripcion.find(l => segundos >= l.segundoInicio && segundos < l.segundoFin);
@@ -670,6 +879,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Inicia escucha you tube.
+   */
   iniciarEscuchaYouTube(): void {
     if (!this.isBrowser) return;
 
@@ -742,6 +954,10 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }, 600);
   }
 
+  /**
+   * Saltar atiempo.
+   * @param segundo parámetro de entrada (segundo).
+   */
   saltarATiempo(segundo: number): void {
     if (!this.isBrowser) return;
 
@@ -778,6 +994,10 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     this.actualizarTiempoActual(segundo);
   }
 
+  /**
+   * Maneja el evento html5 time update.
+   * @param event parámetro de entrada (event).
+   */
   onHtml5TimeUpdate(event: Event): void {
     const video = event.target as HTMLVideoElement;
     if (video) {
@@ -785,6 +1005,9 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     }
   }
 
+  /**
+   * Descarga transcripcion.
+   */
   descargarTranscripcion(): void {
     if (!this.isBrowser) return;
     const titulo = this.currentLesson?.nombreLeccion || 'leccion';
@@ -812,6 +1035,10 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
     window.URL.revokeObjectURL(url);
   }
 
+  /**
+   * Verifica si es video directo.
+   * @returns resultado de tipo {@code boolean}.
+   */
   esVideoDirecto(): boolean {
     if (!this.currentLesson || !this.currentLesson.urlVideo) return false;
     const url = this.currentLesson.urlVideo.toLowerCase();

@@ -11,10 +11,12 @@
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para tracking wider */
 .tracking-wider {
   letter-spacing: 0.05em;
 }
 
+/* Estilos visuales para dark card */
 .dark-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -23,11 +25,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom dark table */
 .custom-dark-table {
   width: 100%;
   border-collapse: collapse;
 }
 
+/* Estilos visuales para custom dark table th */
 .custom-dark-table th {
   background-color: var(--sk-bg-card);
   color: var(--sk-text-muted);
@@ -39,6 +43,7 @@
   border-bottom: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para custom dark table td */
 .custom-dark-table td {
   background-color: var(--sk-bg-surface);
   color: var(--sk-text-secondary);
@@ -47,6 +52,7 @@
   border-bottom: none;
 }
 
+/* Estilos visuales para custom dark table tbody tr hover td */
 .custom-dark-table tbody tr:hover td {
   background-color: var(--sk-bg-surface-hover);
 }

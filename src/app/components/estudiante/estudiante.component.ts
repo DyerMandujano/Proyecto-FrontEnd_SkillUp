@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/estudiante/estudiante.component.ts
+ * Implementa la lógica y tipado del módulo estudiante component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common'; 
 import { FormsModule } from '@angular/forms';
@@ -13,6 +18,10 @@ import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
 declare var bootstrap: any; 
 
+/**
+ * Componente Angular responsable de la vista e interacción de Estudiante Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-estudiante',
   standalone: true,
@@ -22,31 +31,55 @@ declare var bootstrap: any;
 })
 export class EstudianteComponent implements OnInit {
 
+  /** Estado interno o propiedad para current user. */
   currentUser: LoginResponse | null = null;
+  /** Estado interno o propiedad para profile data. */
   profileData: Persona | null = null;
   
+  /** Estado interno o propiedad para success message. */
   successMessage: string | null = null;
+  /** Estado interno o propiedad para error message. */
   errorMessage: string | null = null;
 
+  /** Estado interno o propiedad para confirm username. */
   confirmUsername: string = '';
+  /** Estado interno o propiedad para max fecha nacimiento. */
   maxFechaNacimiento: string = '';
+  /** Estado interno o propiedad para min fecha nacimiento. */
   minFechaNacimiento: string = '1900-01-01';
+  /** Estado interno o propiedad para fecha nacimiento error. */
   fechaNacimientoError: string | null = null;
+  /** Estado interno o propiedad para fecha nacimiento touched. */
   fechaNacimientoTouched: boolean = false;
+  /** Estado interno o propiedad para nombres error. */
   nombresError: string | null = null;
+  /** Estado interno o propiedad para apellidos error. */
   apellidosError: string | null = null;
+  /** Estado interno o propiedad para guardando perfil. */
   guardandoPerfil: boolean = false;
 
+  /** Estado interno o propiedad para nueva password. */
   nuevaPassword: string = '';
+  /** Estado interno o propiedad para Confirma nueva password. */
   confirmarNuevaPassword: string = '';
+  /** Estado interno o propiedad para Muestra nueva password. */
   mostrarNuevaPassword: boolean = false;
+  /** Estado interno o propiedad para Muestra confirmar password. */
   mostrarConfirmarPassword: boolean = false;
+  /** Estado interno o propiedad para guardando password. */
   guardandoPassword: boolean = false;
+  /** Estado interno o propiedad para password success. */
   passwordSuccess: string | null = null;
+  /** Estado interno o propiedad para password error. */
   passwordError: string | null = null;
+  /** Estado interno o propiedad para eliminando cuenta. */
   eliminandoCuenta: boolean = false;
+  /** Estado interno o propiedad para config modal. */
   configModal: any; 
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private authService: AuthService,
     private usuarioService: UsuarioService,
@@ -55,6 +88,10 @@ export class EstudianteComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object
   ) { }
 
+  /**
+   * Primer nombre.
+   * @returns resultado de tipo {@code string}.
+   */
   public get primerNombre(): string {
     if (this.currentUser && this.currentUser.nombreCompleto) {
       return this.currentUser.nombreCompleto.split(' ')[0];
@@ -62,6 +99,9 @@ export class EstudianteComponent implements OnInit {
     return '...';
   }
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.calcularMaxFechaNacimiento();
     this.currentUser = this.authService.getCurrentUser(); 
@@ -81,6 +121,9 @@ export class EstudianteComponent implements OnInit {
     }
   }
   
+  /**
+   * Ir amis certificados.
+   */
   irAMisCertificados(): void {
     const idEstudiante = Number(localStorage.getItem('idEstudiante'));
 
@@ -91,6 +134,9 @@ export class EstudianteComponent implements OnInit {
     this.router.navigate(['/certificados/estudiante', idEstudiante]);
   }
 
+  /**
+   * Calcula max fecha nacimiento.
+   */
   calcularMaxFechaNacimiento(): void {
     const hoy = new Date();
     const anioMax = hoy.getFullYear() - 12;
@@ -99,6 +145,11 @@ export class EstudianteComponent implements OnInit {
     this.maxFechaNacimiento = `${anioMax}-${mes}-${dia}`;
   }
 
+  /**
+   * Verifica si es mayor de edad.
+   * @param fechaStr parámetro de entrada (fecha str).
+   * @returns resultado de tipo {@code boolean}.
+   */
   esMayorDeEdad(fechaStr: string | undefined | null): boolean {
     if (!fechaStr) return false;
     const partes = fechaStr.split('-');
@@ -116,6 +167,10 @@ export class EstudianteComponent implements OnInit {
     return edad >= 12;
   }
 
+  /**
+   * Valida fecha nacimiento.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarFechaNacimiento(): boolean {
     const fecha = this.profileData?.fechaDeNacimiento;
     if (!fecha) {
@@ -135,11 +190,18 @@ export class EstudianteComponent implements OnInit {
     return true;
   }
 
+  /**
+   * Maneja el evento fecha nacimiento change.
+   */
   onFechaNacimientoChange(): void {
     this.fechaNacimientoTouched = true;
     this.validarFechaNacimiento();
   }
 
+  /**
+   * Valida nombres.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarNombres(): boolean {
     const nom = (this.profileData?.nombres || '').trim();
     if (!nom) {
@@ -158,6 +220,10 @@ export class EstudianteComponent implements OnInit {
     return true;
   }
 
+  /**
+   * Valida apellidos.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarApellidos(): boolean {
     const ape = (this.profileData?.apellidos || '').trim();
     if (!ape) {
@@ -176,6 +242,9 @@ export class EstudianteComponent implements OnInit {
     return true;
   }
 
+  /**
+   * Pass validations.
+   */
   get passValidations() {
     const p = this.nuevaPassword || '';
     return {
@@ -188,16 +257,26 @@ export class EstudianteComponent implements OnInit {
     };
   }
 
+  /**
+   * Verifica si password cambio valida.
+   * @returns resultado de tipo {@code boolean}.
+   */
   get isPasswordCambioValida(): boolean {
     const v = this.passValidations;
     return v.minLength && v.hasUpper && v.hasLower && v.hasNumber && v.hasSpecial && v.match;
   }
 
+  /**
+   * Valida password cambio.
+   */
   validarPasswordCambio(): void {
     this.passwordError = null;
     this.passwordSuccess = null;
   }
 
+  /**
+   * Maneja el evento cambiar password.
+   */
   onCambiarPassword(): void {
     if (!this.isPasswordCambioValida || !this.currentUser) return;
     this.guardandoPassword = true;
@@ -221,6 +300,10 @@ export class EstudianteComponent implements OnInit {
     });
   }
 
+  /**
+   * Carga profile data.
+   * @param idPersona parámetro de entrada (id persona).
+   */
   loadProfileData(idPersona: number): void {
     this.usuarioService.obtenerPerfil(idPersona).subscribe({
       next: (data: Persona) => { 
@@ -246,6 +329,9 @@ export class EstudianteComponent implements OnInit {
     });
   }
 
+  /**
+   * Maneja el evento update profile.
+   */
   onUpdateProfile(): void {
     if (!this.profileData) return;
     this.errorMessage = null;
@@ -297,6 +383,9 @@ export class EstudianteComponent implements OnInit {
     });
   }
 
+  /**
+   * Maneja el evento delete account.
+   */
   onDeleteAccount(): void {
     if (!this.currentUser) return;
     if (this.confirmUsername !== this.currentUser.username) {
@@ -317,6 +406,9 @@ export class EstudianteComponent implements OnInit {
     });
   }
 
+  /**
+   * Maneja el evento logout.
+   */
   onLogout(): void {
     this.authService.logout();
     this.router.navigate(['/login']);

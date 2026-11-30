@@ -10,6 +10,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para card header */
 .card-header {
   background-color: var(--sk-bg-card) !important;
   color: #ffffff !important;
@@ -17,11 +18,13 @@
   font-weight: 700;
 }
 
+/* Estilos visuales para form label */
 .form-label {
   color: var(--sk-text-secondary) !important;
   font-weight: 600;
 }
 
+/* Estilos visuales para form control */
 .form-control, .form-select {
   border: 1px solid var(--sk-border) !important;
   background-color: var(--sk-bg-card) !important;
@@ -30,15 +33,18 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para form control placeholder */
 .form-control::placeholder {
   color: var(--sk-text-dim) !important;
 }
 
+/* Estilos visuales para form control focus */
 .form-control:focus, .form-select:focus {
   border-color: var(--sk-primary) !important;
   outline: none !important;
 }
 
+/* Estilos visuales para btn primary */
 .btn-primary {
   background-color: var(--sk-primary) !important;
   color: #ffffff !important;
@@ -48,10 +54,12 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn primary hover */
 .btn-primary:hover {
   background-color: var(--sk-primary-hover) !important;
 }
 
+/* Estilos visuales para btn secondary */
 .btn-secondary {
   background-color: var(--sk-bg-card-secondary) !important;
   color: var(--sk-text-secondary) !important;
@@ -60,21 +68,25 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para sidebar */
 .sidebar {
   background-color: var(--sk-bg-card) !important;
   border-right: 1px solid var(--sk-border) !important;
   height: 100vh;
 }
 
+/* Estilos visuales para nav link */
 .nav-link {
   color: var(--sk-text-muted) !important;
 }
 
+/* Estilos visuales para nav link active */
 .nav-link.active {
   background-color: var(--sk-primary-active) !important;
   color: var(--sk-accent) !important;
 }
 
+/* Estilos visuales para text success */
 .text-success {
   color: #34d399 !important;
 }

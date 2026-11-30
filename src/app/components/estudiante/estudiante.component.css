@@ -10,6 +10,7 @@
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para dashboard navbar */
 .dashboard-navbar {
   background-color: var(--sk-bg-body);
   border-bottom: 1px solid var(--sk-border);
@@ -21,12 +22,14 @@
   gap: 1rem;
 }
 
+/* Estilos visuales para nav brand */
 .nav-brand {
   display: flex;
   align-items: center;
   gap: 0.65rem;
 }
 
+/* Estilos visuales para brand text */
 .brand-text {
   font-size: 1.3rem;
   font-weight: 800;
@@ -35,6 +38,7 @@
   text-decoration: none;
 }
 
+/* Estilos visuales para nav actions */
 .nav-actions {
   display: flex;
   align-items: center;
@@ -42,6 +46,7 @@
   flex-wrap: wrap;
 }
 
+/* Estilos visuales para btn profile */
 .btn-profile {
   background-color: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -59,12 +64,14 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn profile hover */
 .btn-profile:hover {
   background-color: var(--sk-primary-active);
   border-color: var(--sk-primary);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para btn logout */
 .btn-logout {
   background-color: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.3);
@@ -81,18 +88,21 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn logout hover */
 .btn-logout:hover {
   background-color: #ef4444;
   border-color: #ef4444;
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para dashboard content */
 .dashboard-content {
   padding: 2.5rem 1.5rem;
   max-width: 1200px;
   margin: 0 auto;
 }
 
+/* Estilos visuales para welcome section h2 */
 .welcome-section h2 {
   color: var(--sk-text-primary);
   font-weight: 800;
@@ -100,11 +110,13 @@
   margin-bottom: 0.35rem;
 }
 
+/* Estilos visuales para welcome section p */
 .welcome-section p {
   color: var(--sk-text-muted);
   font-size: 0.98rem;
 }
 
+/* Estilos visuales para section title */
 .section-title {
   font-weight: 700;
   color: var(--sk-text-primary);
@@ -112,6 +124,7 @@
   font-size: 1.25rem;
 }
 
+/* Estilos visuales para courses grid */
 .courses-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -119,6 +132,7 @@
   margin-top: 1rem;
 }
 
+/* Estilos visuales para course card */
 .course-card {
   border: 1px solid var(--sk-border);
   background-color: var(--sk-bg-surface);
@@ -130,22 +144,26 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para course card hover */
 .course-card:hover {
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para card image */
 .card-image {
   position: relative;
   overflow: hidden;
   background-color: var(--sk-bg-card-secondary);
 }
 
+/* Estilos visuales para card image img */
 .card-image img {
   width: 100%;
   height: 180px;
   object-fit: cover;
 }
 
+/* Estilos visuales para card badge */
 .card-badge {
   position: absolute;
   top: 10px;
@@ -159,12 +177,14 @@
   border-radius: 6px;
 }
 
+/* Estilos visuales para badge enrolled */
 .badge-enrolled {
   background-color: rgba(16, 185, 129, 0.15);
   border: 1px solid rgba(16, 185, 129, 0.35);
   color: #34d399;
 }
 
+/* Estilos visuales para card content */
 .card-content {
   padding: 1.25rem;
   display: flex;
@@ -172,6 +192,7 @@
   flex: 1;
 }
 
+/* Estilos visuales para card title */
 .card-title {
   font-size: 1.05rem;
   font-weight: 700;
@@ -180,6 +201,7 @@
   line-height: 1.35;
 }
 
+/* Estilos visuales para card description */
 .card-description {
   font-size: 0.86rem;
   color: var(--sk-text-muted);
@@ -192,6 +214,7 @@
   flex: 1;
 }
 
+/* Estilos visuales para card meta */
 .card-meta {
   display: flex;
   gap: 1rem;
@@ -200,6 +223,7 @@
   margin-bottom: 1rem;
 }
 
+/* Estilos visuales para btn continue */
 .btn-continue {
   width: 100%;
   background-color: var(--sk-primary);
@@ -214,10 +238,12 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn continue hover */
 .btn-continue:hover {
   background-color: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para empty state */
 .empty-state {
   text-align: center;
   padding: 3.5rem 1rem;
@@ -227,6 +253,7 @@
   color: var(--sk-text-muted);
 }
 
+/* Estilos visuales para btn explore */
 .btn-explore {
   background-color: var(--sk-primary);
   color: var(--sk-text-primary);
@@ -239,6 +266,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para btn explore hover */
 .btn-explore:hover {
   background-color: var(--sk-primary-hover);
   color: var(--sk-text-primary);
@@ -259,6 +287,7 @@
   padding: 1rem;
 }
 
+/* Estilos visuales para perfil modal card */
 .perfil-modal-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -270,6 +299,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para perfil header */
 .perfil-header {
   display: flex;
   justify-content: space-between;
@@ -277,6 +307,7 @@
   margin-bottom: 1.5rem;
 }
 
+/* Estilos visuales para perfil header h3 */
 .perfil-header h3 {
   margin: 0;
   font-weight: 700;
@@ -284,6 +315,7 @@
   font-size: 1.25rem;
 }
 
+/* Estilos visuales para btn close perfil */
 .btn-close-perfil {
   background: none;
   border: none;
@@ -293,16 +325,19 @@
   transition: color 0.15s;
 }
 
+/* Estilos visuales para btn close perfil hover */
 .btn-close-perfil:hover {
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para perfil info p */
 .perfil-info p {
   margin: 0.65rem 0;
   color: var(--sk-text-secondary);
   font-size: 0.92rem;
 }
 
+/* Estilos visuales para perfil info strong */
 .perfil-info strong {
   color: var(--sk-text-primary);
 }
@@ -316,33 +351,40 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para modal header */
 .modal-header {
   background-color: var(--sk-bg-card) !important;
   border-bottom: 1px solid var(--sk-border) !important;
 }
 
+/* Estilos visuales para modal title */
 .modal-title {
   color: var(--sk-text-primary) !important;
   font-weight: 700;
 }
 
+/* Estilos visuales para btn close */
 .btn-close {
   filter: invert(1) grayscale(100%) brightness(200%);
 }
 
+/* Estilos visuales para text primary accent */
 .text-primary-accent {
   color: var(--sk-accent) !important;
 }
 
+/* Estilos visuales para bg modal dark */
 .bg-modal-dark {
   background-color: var(--sk-bg-surface) !important;
   border: 1px solid var(--sk-border) !important;
 }
 
+/* Estilos visuales para border dark subtle */
 .border-dark-subtle {
   border-color: var(--sk-border) !important;
 }
 
+/* Estilos visuales para form control dark */
 .form-control-dark {
   background-color: var(--sk-bg-card) !important;
   border: 1px solid var(--sk-border) !important;
@@ -351,11 +393,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para form control dark focus */
 .form-control-dark:focus {
   border-color: var(--sk-primary) !important;
   outline: none !important;
 }
 
+/* Estilos visuales para danger box */
 .danger-box {
   background-color: rgba(239, 68, 68, 0.08);
   border: 1px solid rgba(239, 68, 68, 0.3);

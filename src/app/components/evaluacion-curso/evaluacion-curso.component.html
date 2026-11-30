@@ -1,7 +1,11 @@
+﻿<!-- Contenedor visual: container quiz -->
 ﻿<div class="container-quiz">
     <!-- Barra superior de navegación y estado -->
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+
+        <!-- Contenedor visual: d flex -->
         <div class="d-flex align-items-center gap-2">
+            <!-- Acción interactiva: volver Al Curso -->
             <button type="button" (click)="volverAlCurso()" class="btn-volver">
                 ← Volver al Curso
             </button>
@@ -16,6 +20,8 @@
                 <span class="badge-shortcut d-none d-sm-inline">Alt + L</span>
             </button>
         </div>
+
+        <!-- Contenedor visual: d flex -->
         <div class="d-flex align-items-center gap-2">
             <span class="badge-intentos" [ngClass]="{
                 'intentos-verde': intentosRestantes === 2,
@@ -35,6 +41,8 @@
 
     <!-- Título y detalles de la evaluación -->
     <h1 *ngIf="evaluacion.length > 0">{{ evaluacion[0].titulo }}</h1>
+
+    <!-- Encabezado jerárquico (H1) de la sección -->
     <h1 *ngIf="evaluacion.length === 0">Evaluación de Curso</h1>
 
     <p class="subtitle">
@@ -43,8 +51,11 @@
 
     <!-- Alerta crítica de cuenta deshabilitada -->
     <div *ngIf="cuentaDeshabilitada" class="alert-box alert-critica">
+
+        <!-- Contenedor visual: alert icon -->
         <div class="alert-icon">🚫</div>
         <div>
+            <!-- Encabezado jerárquico (H4) de la sección -->
             <h4 class="alert-title">Cuenta Deshabilitada</h4>
             <p class="alert-desc">
                 Su cuenta ha sido deshabilitada por límite de intentos al rendir la evaluación final.
@@ -54,8 +65,11 @@
 
     <!-- Alerta de evaluación ya aprobada -->
     <div *ngIf="evaluacionAprobada && !cuentaDeshabilitada" class="alert-box alert-exito">
+
+        <!-- Contenedor visual: alert icon -->
         <div class="alert-icon">🎉</div>
         <div>
+            <!-- Encabezado jerárquico (H4) de la sección -->
             <h4 class="alert-title">¡Evaluación Aprobada!</h4>
             <p class="alert-desc">
                 Has contestado todas las respuestas correctamente. Ya puedes descargar tu certificado oficial en el botón inferior.
@@ -68,7 +82,10 @@
         'panel-aprobado': resultadoEvaluacion.aprobado,
         'panel-reprobado': !resultadoEvaluacion.aprobado
     }">
+
+        <!-- Contenedor visual: resultado header -->
         <div class="resultado-header">
+            <!-- Encabezado jerárquico (H3) de la sección -->
             <h3>Resultado de la Evaluación</h3>
             <span class="contador-badge" [ngClass]="{
                 'contador-verde': resultadoEvaluacion.aprobado,
@@ -78,15 +95,22 @@
             </span>
         </div>
 
+        <!-- Contenedor visual: metricas grid -->
         <div class="metricas-grid">
+
+            <!-- Contenedor visual: metrica card -->
             <div class="metrica-card metrica-correctas">
                 <span class="metrica-label">Respuestas Correctas</span>
                 <span class="metrica-valor">{{ resultadoEvaluacion.correctas }}</span>
             </div>
+
+            <!-- Contenedor visual: metrica card -->
             <div class="metrica-card metrica-incorrectas">
                 <span class="metrica-label">Respuestas Incorrectas</span>
                 <span class="metrica-valor">{{ resultadoEvaluacion.incorrectas }}</span>
             </div>
+
+            <!-- Contenedor visual: metrica card -->
             <div class="metrica-card metrica-intentos">
                 <span class="metrica-label">Intentos Restantes</span>
                 <span class="metrica-valor">{{ resultadoEvaluacion.intentosRestantes }} / 2</span>
@@ -98,6 +122,7 @@
         </p>
     </div>
 
+    <!-- Contenedor visual: progress info -->
     <div class="progress-info mb-4">
         <span>Total de preguntas: <strong>{{ evaluaciones.length }}</strong></span>
         <span class="ms-3 text-muted">&bull; Requisito de certificación: <strong>100% de respuestas correctas</strong></span>
@@ -106,6 +131,7 @@
     <!-- Formulario con las preguntas -->
     <form (ngSubmit)="enviarRespuestas()">
 
+        <!-- Iteración de elementos de lista (let item of evaluaciones; let i = i) -->
         <div *ngFor="let item of evaluaciones; let i = index" 
              class="pregunta"
              [ngClass]="{
@@ -113,7 +139,10 @@
                  'pregunta-incorrecta': detallesPorPregunta[item.idPregunta] && !detallesPorPregunta[item.idPregunta].esCorrecta
              }">
 
+            <!-- Contenedor visual: pregunta header -->
             <div class="pregunta-header">
+
+                <!-- Contenedor visual: pregunta titulo -->
                 <div class="pregunta-titulo">
                     <span class="numero-pregunta">{{ i + 1 }}</span>
                     <span>{{ item.enunciado }}</span>
@@ -132,6 +161,7 @@
 
             <!-- Opción 1 -->
             <div class="form-check" *ngIf="item.opcion1">
+                <!-- Control de entrada de formulario (input) -->
                 <input 
                     class="form-check-input"
                     type="radio"
@@ -151,6 +181,7 @@
 
             <!-- Opción 2 -->
             <div class="form-check" *ngIf="item.opcion2">
+                <!-- Control de entrada de formulario (input) -->
                 <input 
                     class="form-check-input"
                     type="radio"
@@ -170,6 +201,7 @@
 
             <!-- Opción 3 -->
             <div class="form-check" *ngIf="item.opcion3">
+                <!-- Control de entrada de formulario (input) -->
                 <input 
                     class="form-check-input"
                     type="radio"

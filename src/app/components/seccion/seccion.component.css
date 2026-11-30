@@ -9,32 +9,38 @@
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para sidebar */
 .sidebar {
   background-color: var(--sk-bg-card);
   border-right: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para text custom */
 .text-custom {
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para btn sidebar */
 .btn-sidebar {
   color: var(--sk-text-muted);
   border-radius: 8px;
   padding: 10px 14px;
 }
 
+/* Estilos visuales para btn sidebar active */
 .btn-sidebar.active {
   background-color: var(--sk-primary-active) !important;
   color: var(--sk-accent) !important;
   border-left: 3px solid var(--sk-primary);
 }
 
+/* Estilos visuales para main content */
 .main-content {
   background-color: var(--sk-bg-body);
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para custom btn primary */
 .custom-btn-primary {
   background-color: var(--sk-primary);
   color: #ffffff;
@@ -44,10 +50,12 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom btn primary hover */
 .custom-btn-primary:hover {
   background-color: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para custom btn info */
 .custom-btn-info {
   background-color: var(--sk-bg-card-secondary);
   color: var(--sk-accent);
@@ -56,6 +64,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom btn warning */
 .custom-btn-warning {
   background-color: #f59e0b;
   color: var(--sk-bg-body);
@@ -65,6 +74,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom btn danger */
 .custom-btn-danger {
   background-color: #ef4444;
   color: #ffffff;
@@ -73,6 +83,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom btn success */
 .custom-btn-success {
   background-color: #10b981;
   color: #ffffff;
@@ -81,22 +92,26 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom table */
 .custom-table {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
   border-radius: 10px;
 }
 
+/* Estilos visuales para custom table th */
 .custom-table th, .custom-table td {
   border: 1px solid var(--sk-border);
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para custom table thead */
 .custom-table thead {
   background-color: var(--sk-bg-card);
   color: var(--sk-text-muted);
 }
 
+/* Estilos visuales para custom alert info */
 .custom-alert-info {
   background-color: var(--sk-bg-card);
   color: var(--sk-text-muted);
@@ -105,25 +120,30 @@
   padding: 1.5rem;
 }
 
+/* Estilos visuales para custom badge */
 .custom-badge {
   border-radius: 6px;
   font-weight: 600;
 }
 
+/* Estilos visuales para bg custom success */
 .bg-custom-success {
   background-color: #10b981;
   color: #ffffff;
 }
 
+/* Estilos visuales para bg custom danger */
 .bg-custom-danger {
   background-color: #ef4444;
   color: #ffffff;
 }
 
+/* Estilos visuales para bg custom dark */
 .bg-custom-dark {
   background-color: var(--sk-bg-card);
 }
 
+/* Estilos visuales para custom list item */
 .custom-list-item {
   border: 1px solid var(--sk-border);
   border-radius: 8px;
@@ -131,6 +151,7 @@
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para custom input */
 .custom-input {
   border: 1px solid var(--sk-border);
   border-radius: 8px;
@@ -139,11 +160,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom input focus */
 .custom-input:focus {
   border-color: var(--sk-primary);
   outline: none;
 }
 
+/* Estilos visuales para metric card */
 .metric-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -152,6 +175,7 @@
   text-align: center;
 }
 
+/* Estilos visuales para course performance */
 .course-performance, .activity-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -159,18 +183,22 @@
   padding: 1.5rem;
 }
 
+/* Estilos visuales para text custom muted */
 .text-custom-muted {
   color: var(--sk-text-muted) !important;
 }
 
+/* Estilos visuales para text custom success */
 .text-custom-success {
   color: #34d399 !important;
 }
 
+/* Estilos visuales para text custom primary */
 .text-custom-primary {
   color: var(--sk-accent) !important;
 }
 
+/* Estilos visuales para custom progress */
 .custom-progress {
   border-radius: 4px;
   background-color: var(--sk-border);

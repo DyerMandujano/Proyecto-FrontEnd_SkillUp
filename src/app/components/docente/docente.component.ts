@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/docente/docente.component.ts
+ * Implementa la lógica y tipado del módulo docente component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import {
   Component,
   OnInit,
@@ -30,6 +35,10 @@ const COLORES_GRAFICOS = [
   '#f44336', '#3f51b5', '#00bcd4', '#ff5722'
 ];
 
+/**
+ * Componente Angular responsable de la vista e interacción de Docente Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-docente',
   standalone: true,
@@ -41,64 +50,115 @@ const COLORES_GRAFICOS = [
 export class DocenteComponent implements OnInit, AfterViewInit {
   @ViewChild('miGrafico', { static: false }) canvasRef!: ElementRef;
 
+  /** Estado interno o propiedad para dashboard activo. */
   dashboardActivo: number = 1;
+  /** Estado interno o propiedad para chart instance. */
   chartInstance: Chart | null = null;
+  /** Estado interno o propiedad para datos tabla agrupados. */
   datosTablaAgrupados: any[] = [];
+  /** Estado interno o propiedad para resumen detalle. */
   resumenDetalle: any = {};
+  /** Estado interno o propiedad para cargando datos. */
   cargandoDatos: boolean = false;
+  /** Estado interno o propiedad para hay datos reales. */
   hayDatosReales: boolean = false;
+  /** Estado interno o propiedad para fecha actual. */
   fechaActual: Date = new Date();
 
+  /** Estado interno o propiedad para filtro anio. */
   filtroAnio: string = 'todos';
+  /** Estado interno o propiedad para filtro curso. */
   filtroCurso: string = 'todos';
+  /** Estado interno o propiedad para cursos nombre. */
   cursosNombre: string[] = [];
 
+  /** Estado interno o propiedad para filtro anio deshabilitado. */
   filtroAnioDeshabilitado: boolean = false;
+  /** Estado interno o propiedad para filtro curso deshabilitado. */
   filtroCursoDeshabilitado: boolean = false;
 
+  /** Estado interno o propiedad para chart evolucion. */
   private chartEvolucion: Chart | null = null;
+  /** Estado interno o propiedad para chart distribucion. */
   private chartDistribucion: Chart | null = null;
 
   idDocente!: number;
+  /** Estado interno o propiedad para cursos. */
   cursos: Curso[] = [];
+  /** Estado interno o propiedad para nombre del docente. */
   nombreDelDocente: string = '';
+  /** Estado interno o propiedad para certificados. */
   certificados: CertificadoDocente[] = [];
+  /** Estado interno o propiedad para current user. */
   currentUser: LoginResponse | null = null;
+  /** Estado interno o propiedad para profile data. */
   profileData: Persona | null = null;
+  /** Estado interno o propiedad para max fecha nacimiento. */
   maxFechaNacimiento: string = '';
+  /** Estado interno o propiedad para min fecha nacimiento. */
   minFechaNacimiento: string = '1900-01-01';
+  /** Estado interno o propiedad para fecha nacimiento error. */
   fechaNacimientoError: string | null = null;
+  /** Estado interno o propiedad para fecha nacimiento touched. */
   fechaNacimientoTouched: boolean = false;
+  /** Estado interno o propiedad para nombres error. */
   nombresError: string | null = null;
+  /** Estado interno o propiedad para apellidos error. */
   apellidosError: string | null = null;
+  /** Estado interno o propiedad para guardando perfil. */
   guardandoPerfil: boolean = false;
 
+  /** Estado interno o propiedad para nueva password. */
   nuevaPassword: string = '';
+  /** Estado interno o propiedad para Confirma nueva password. */
   confirmarNuevaPassword: string = '';
+  /** Estado interno o propiedad para Muestra nueva password. */
   mostrarNuevaPassword: boolean = false;
+  /** Estado interno o propiedad para Muestra confirmar password. */
   mostrarConfirmarPassword: boolean = false;
+  /** Estado interno o propiedad para guardando password. */
   guardandoPassword: boolean = false;
+  /** Estado interno o propiedad para password success. */
   passwordSuccess: string | null = null;
+  /** Estado interno o propiedad para password error. */
   passwordError: string | null = null;
+  /** Estado interno o propiedad para eliminando cuenta. */
   eliminandoCuenta: boolean = false;
+  /** Estado interno o propiedad para success message. */
   successMessage: string | null = null;
+  /** Estado interno o propiedad para error message. */
   errorMessage: string | null = null;
+  /** Estado interno o propiedad para confirm username. */
   confirmUsername: string = '';
+  /** Estado interno o propiedad para config modal. */
   configModal: any;
   private reseñas: any[] = [];
 
+  /** Estado interno o propiedad para datos certificados. */
   private datosCertificados: any[] = [];
+  /** Estado interno o propiedad para datos ranking. */
   private datosRanking: any[] = [];
+  /** Estado interno o propiedad para datos tendencia cert. */
   private datosTendenciaCert: any[] = [];
+  /** Estado interno o propiedad para datos tendencia mat. */
   private datosTendenciaMat: any[] = [];
+  /** Estado interno o propiedad para datos estudiantes. */
   private datosEstudiantes: any[] = [];
 
+  /** Estado interno o propiedad para datos certificados filtrados. */
   private datosCertificadosFiltrados: any[] = [];
+  /** Estado interno o propiedad para datos ranking filtrados. */
   private datosRankingFiltrados: any[] = [];
+  /** Estado interno o propiedad para datos tendencia cert filtrados. */
   private datosTendenciaCertFiltrados: any[] = [];
+  /** Estado interno o propiedad para datos tendencia mat filtrados. */
   private datosTendenciaMatFiltrados: any[] = [];
+  /** Estado interno o propiedad para datos estudiantes filtrados. */
   private datosEstudiantesFiltrados: any[] = [];
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private docenteSessionService: DocenteSessionService,
     private cursoService: CursoService,
@@ -113,6 +173,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.calcularMaxFechaNacimiento();
     this.currentUser = this.authService.getCurrentUser();
@@ -147,6 +210,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Ciclo de vida Angular: after view init.
+   */
   ngAfterViewInit(): void {
     setTimeout(() => {
       if (this.idDocente > 0) {
@@ -155,12 +221,20 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }, 500);
   }
 
+  /**
+   * Cambia dashboard.
+   * @param numero parámetro de entrada (numero).
+   */
   cambiarDashboard(numero: number): void {
     this.dashboardActivo = numero;
     this.actualizarEstadoFiltros(numero);
     this.cargarDashboard(numero);
   }
 
+  /**
+   * Actualiza estado filtros.
+   * @param dashboard parámetro de entrada (dashboard).
+   */
   private actualizarEstadoFiltros(dashboard: number): void {
     switch (dashboard) {
       case 1:
@@ -180,6 +254,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Destruir grafico.
+   */
   private destruirGrafico(): void {
     if (this.chartInstance) {
       this.chartInstance.destroy();
@@ -187,6 +264,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Destruir graficos adicionales.
+   */
   private destruirGraficosAdicionales(): void {
     if (this.chartEvolucion) {
       this.chartEvolucion.destroy();
@@ -198,6 +278,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Limpia canvas.
+   */
   private limpiarCanvas(): void {
     if (!this.canvasRef?.nativeElement) return;
     const ctx = this.canvasRef.nativeElement.getContext('2d');
@@ -212,11 +295,21 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     ctx.fillText('No hay datos disponibles', width / 2, height / 2);
   }
 
+  /**
+   * Muestra mensaje sin datos.
+   * @param mensaje parámetro de entrada (mensaje).
+   */
   private mostrarMensajeSinDatos(mensaje: string): void {
     this.errorMessage = mensaje;
     setTimeout(() => (this.errorMessage = null), 5000);
   }
 
+  /**
+   * Normalizar datos.
+   * @param data parámetro de entrada (data).
+   * @param tipo parámetro de entrada (tipo).
+   * @returns resultado de tipo {@code any[]}.
+   */
   private normalizarDatos(data: any[], tipo: string): any[] {
     if (!data || !data.length) return [];
     if (data[0] && typeof data[0] === 'object' && !Array.isArray(data[0])) {
@@ -236,6 +329,10 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Carga dashboard.
+   * @param numero parámetro de entrada (numero).
+   */
   cargarDashboard(numero: number): void {
     this.destruirGrafico();
     this.destruirGraficosAdicionales();
@@ -369,6 +466,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Muestra grafico pie.
+   */
   private mostrarGraficoPie(): void {
     if (!this.canvasRef?.nativeElement || !this.datosCertificadosFiltrados.length) {
       this.limpiarCanvas();
@@ -405,6 +505,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Muestra grafico barras.
+   */
   private mostrarGraficoBarras(): void {
     if (!this.canvasRef?.nativeElement || !this.datosRankingFiltrados.length) {
       this.limpiarCanvas();
@@ -448,6 +551,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Muestra grafico linea certificados.
+   */
   private mostrarGraficoLineaCertificados(): void {
     if (!this.canvasRef?.nativeElement || !this.datosTendenciaCertFiltrados.length) {
       this.limpiarCanvas();
@@ -492,6 +598,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Muestra grafico linea matriculas.
+   */
   private mostrarGraficoLineaMatriculas(): void {
     if (!this.canvasRef?.nativeElement || !this.datosTendenciaMatFiltrados.length) {
       this.limpiarCanvas();
@@ -536,6 +645,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Muestra grafico radar.
+   */
   private mostrarGraficoRadar(): void {
     if (!this.canvasRef?.nativeElement || !this.datosTablaAgrupados.length) {
       this.limpiarCanvas();
@@ -624,6 +736,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Aplicar filtros.
+   */
   aplicarFiltros(): void {
     this.destruirGrafico();
 
@@ -700,6 +815,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Resetear filtros.
+   */
   resetearFiltros(): void {
     this.filtroAnio = 'todos';
     this.filtroCurso = 'todos';
@@ -733,6 +851,10 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Crea grafico evolucion anual.
+   * @param datosEvolucion parámetro de entrada (datos evolucion).
+   */
   private crearGraficoEvolucionAnual(datosEvolucion: any): void {
     const canvas = document.getElementById('graficoEvolucionAnual') as HTMLCanvasElement;
     if (!canvas) return;
@@ -771,6 +893,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Crea grafico distribucion.
+   */
   private crearGraficoDistribucion(): void {
     const canvas = document.getElementById('graficoDistribucion') as HTMLCanvasElement;
     if (!canvas) return;
@@ -801,6 +926,10 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Procesar datos detalle.
+   * @param datos parámetro de entrada (datos).
+   */
   procesarDatosDetalle(datos: any[]): void {
     if (!datos.length) {
       this.datosTablaAgrupados = [];
@@ -880,6 +1009,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }, 100);
   }
 
+  /**
+   * Carga cursos.
+   */
   loadCursos(): void {
     if (this.idDocente && this.idDocente > 0) {
       this.cursoService.listarCursosPorDocente(this.idDocente).subscribe((data: Curso[]) => {
@@ -888,6 +1020,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Carga certificados.
+   */
   loadCertificados(): void {
     if (this.idDocente && this.idDocente > 0) {
       this.certificadoService.listarCertificadosPorDocente(this.idDocente).subscribe(
@@ -896,6 +1031,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }
   }
 
+  /**
+   * Calcula max fecha nacimiento.
+   */
   calcularMaxFechaNacimiento(): void {
     const hoy = new Date();
     const anioMax = hoy.getFullYear() - 12;
@@ -904,6 +1042,11 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     this.maxFechaNacimiento = `${anioMax}-${mes}-${dia}`;
   }
 
+  /**
+   * Verifica si es mayor de edad.
+   * @param fechaStr parámetro de entrada (fecha str).
+   * @returns resultado de tipo {@code boolean}.
+   */
   esMayorDeEdad(fechaStr: string | undefined | null): boolean {
     if (!fechaStr) return false;
     const partes = fechaStr.split('-');
@@ -921,6 +1064,10 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     return edad >= 12;
   }
 
+  /**
+   * Valida fecha nacimiento.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarFechaNacimiento(): boolean {
     const fecha = this.profileData?.fechaDeNacimiento;
     if (!fecha) {
@@ -940,11 +1087,18 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     return true;
   }
 
+  /**
+   * Maneja el evento fecha nacimiento change.
+   */
   onFechaNacimientoChange(): void {
     this.fechaNacimientoTouched = true;
     this.validarFechaNacimiento();
   }
 
+  /**
+   * Valida nombres.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarNombres(): boolean {
     const nom = (this.profileData?.nombres || '').trim();
     if (!nom) {
@@ -963,6 +1117,10 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     return true;
   }
 
+  /**
+   * Valida apellidos.
+   * @returns resultado de tipo {@code boolean}.
+   */
   validarApellidos(): boolean {
     const ape = (this.profileData?.apellidos || '').trim();
     if (!ape) {
@@ -981,6 +1139,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     return true;
   }
 
+  /**
+   * Pass validations.
+   */
   get passValidations() {
     const p = this.nuevaPassword || '';
     return {
@@ -993,16 +1154,26 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     };
   }
 
+  /**
+   * Verifica si password cambio valida.
+   * @returns resultado de tipo {@code boolean}.
+   */
   get isPasswordCambioValida(): boolean {
     const v = this.passValidations;
     return v.minLength && v.hasUpper && v.hasLower && v.hasNumber && v.hasSpecial && v.match;
   }
 
+  /**
+   * Valida password cambio.
+   */
   validarPasswordCambio(): void {
     this.passwordError = null;
     this.passwordSuccess = null;
   }
 
+  /**
+   * Maneja el evento cambiar password.
+   */
   onCambiarPassword(): void {
     if (!this.isPasswordCambioValida || !this.currentUser) return;
     this.guardandoPassword = true;
@@ -1026,6 +1197,10 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Carga profile data.
+   * @param idPersona parámetro de entrada (id persona).
+   */
   loadProfileData(idPersona: number): void {
     this.usuarioService.obtenerPerfil(idPersona).subscribe({
       next: (data: Persona) => {
@@ -1073,12 +1248,19 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     }));
   }
 
+  /**
+   * Obtiene calificacion promedio global.
+   * @returns resultado de tipo {@code string}.
+   */
   private obtenerCalificacionPromedioGlobal(): string {
     if (!this.reseñas.length) return 'N/A';
     const suma = this.reseñas.reduce((acc, r) => acc + r.calificacionPromedio, 0);
     return (suma / this.reseñas.length).toFixed(1);
   }
 
+  /**
+   * Maneja el evento update profile.
+   */
   onUpdateProfile(): void {
     if (!this.profileData) return;
     this.errorMessage = null;
@@ -1126,6 +1308,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Maneja el evento logout.
+   */
   onLogout(): void {
     localStorage.removeItem('nombreDelDocente');
     this.docenteSessionService.clearNombreDocente();
@@ -1133,6 +1318,9 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     this.router.navigate(['/']);
   }
 
+  /**
+   * Maneja el evento delete account.
+   */
   onDeleteAccount(): void {
     if (!this.currentUser) return;
     if (this.confirmUsername !== this.currentUser.username) {
@@ -1153,23 +1341,41 @@ export class DocenteComponent implements OnInit, AfterViewInit {
     });
   }
 
+  /**
+   * Navegar registrar curso.
+   */
   navegarRegistrarCurso(): void {
     this.router.navigate([`/docente/${this.idDocente}/registrar-curso`]);
   }
 
+  /**
+   * Navegar actualizar curso.
+   * @param idCurso parámetro de entrada (id curso).
+   */
   navegarActualizarCurso(idCurso: number): void {
     this.router.navigate(['/actualizar-curso', idCurso]);
   }
 
+  /**
+   * Navegar seccion.
+   * @param idCurso parámetro de entrada (id curso).
+   */
   navegarSeccion(idCurso: number): void {
     localStorage.setItem('idDocente', this.idDocente.toString());
     this.router.navigate(['/seccion/curso', idCurso]);
   }
 
+  /**
+   * Exporta excel.
+   */
   exportarExcel(): void {
     this.excelService.exportAsExcelFile(this.certificados, 'Certificados_Docente');
   }
 
+  /**
+   * Elimina curso.
+   * @param idCurso parámetro de entrada (id curso).
+   */
   eliminarCurso(idCurso: number): void {
     if (confirm('Seguro que deseas eliminar este curso?')) {
       this.cursoService.eliminarCurso(idCurso).subscribe({

@@ -8,26 +8,31 @@
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para sidebar */
 .sidebar {
   background-color: var(--sk-bg-card);
   border-right: 1px solid var(--sk-border);
 }
 
+/* Estilos visuales para btn sidebar */
 .btn-sidebar {
   color: var(--sk-text-muted);
   border-radius: 8px;
 }
 
+/* Estilos visuales para btn sidebar active */
 .btn-sidebar.active {
   background-color: var(--sk-primary-active) !important;
   color: var(--sk-accent) !important;
   border-left: 3px solid var(--sk-primary);
 }
 
+/* Estilos visuales para main content */
 .main-content {
   background-color: var(--sk-bg-body);
 }
 
+/* Estilos visuales para custom card */
 .custom-card {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -35,6 +40,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom card header */
 .custom-card-header {
   background-color: var(--sk-bg-card);
   color: #ffffff;
@@ -44,15 +50,18 @@
   font-weight: 700;
 }
 
+/* Estilos visuales para custom card body */
 .custom-card-body {
   padding: 1.5rem;
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para text custom */
 .text-custom {
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para custom input */
 .custom-input {
   border: 1px solid var(--sk-border);
   border-radius: 8px;
@@ -61,11 +70,13 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom input focus */
 .custom-input:focus {
   border-color: var(--sk-primary);
   outline: none;
 }
 
+/* Estilos visuales para custom btn primary */
 .custom-btn-primary {
   background-color: var(--sk-primary);
   color: #ffffff;
@@ -75,10 +86,12 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para custom btn primary hover */
 .custom-btn-primary:hover {
   background-color: var(--sk-primary-hover);
 }
 
+/* Estilos visuales para custom btn secondary */
 .custom-btn-secondary {
   background-color: var(--sk-bg-card-secondary);
   color: var(--sk-text-secondary);

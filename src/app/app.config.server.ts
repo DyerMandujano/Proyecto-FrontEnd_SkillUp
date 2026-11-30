@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/app.config.server.ts
+ * Implementa la lógica y tipado del módulo app config server en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { mergeApplicationConfig, ApplicationConfig } from '@angular/core';
 import { provideServerRendering } from '@angular/platform-server';
 import { provideServerRouting } from '@angular/ssr';
@@ -11,4 +16,8 @@ const serverConfig: ApplicationConfig = {
   ]
 };
 
+/**
+ * Módulo TypeScript (const) que define config en la aplicación SkillUp.
+ * @module SkillUpFrontend
+ */
 export const config = mergeApplicationConfig(appConfig, serverConfig);

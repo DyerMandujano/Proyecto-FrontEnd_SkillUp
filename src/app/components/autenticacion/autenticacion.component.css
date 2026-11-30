@@ -16,6 +16,7 @@
   box-sizing: border-box;
 }
 
+/* Estilos visuales para contenedor Principal */
 .contenedorPrincipal {
   background-color: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -29,6 +30,7 @@
   box-shadow: none !important;
 }
 
+/* Estilos visuales para contenedor formulario */
 .contenedor-formulario {
   position: absolute;
   top: 0;
@@ -36,12 +38,14 @@
   transition: all 0.6s ease-in-out;
 }
 
+/* Estilos visuales para contenedor inicio sesion */
 .contenedor-inicio-sesion {
   left: 0;
   width: 50%;
   z-index: 2;
 }
 
+/* Estilos visuales para contenedor registro */
 .contenedor-registro {
   left: 0;
   width: 50%;
@@ -49,6 +53,7 @@
   z-index: 1;
 }
 
+/* Estilos visuales para form */
 form {
   background-color: var(--sk-bg-surface);
   display: flex;
@@ -61,6 +66,7 @@ form {
   box-sizing: border-box;
 }
 
+/* Estilos visuales para contenedor registro form */
 .contenedor-registro form {
   display: flex;
   flex-direction: column;
@@ -71,14 +77,17 @@ form {
   overflow-y: auto;
 }
 
+/* Estilos visuales para contenedor registro form webkit scrollbar */
 .contenedor-registro form::-webkit-scrollbar {
   width: 6px;
 }
+/* Estilos visuales para contenedor registro form webkit scrollbar thumb */
 .contenedor-registro form::-webkit-scrollbar-thumb {
   background-color: var(--sk-border);
   border-radius: 6px;
 }
 
+/* Estilos visuales para encabezado formulario */
 .encabezado-formulario {
   display: flex;
   flex-direction: column;
@@ -87,6 +96,7 @@ form {
   margin-bottom: 18px;
 }
 
+/* Estilos visuales para encabezado formulario h1 */
 .encabezado-formulario h1 {
   font-weight: 800;
   margin: 0 0 6px;
@@ -95,6 +105,7 @@ form {
   letter-spacing: -0.02em;
 }
 
+/* Estilos visuales para subtitulo formulario */
 .subtitulo-formulario {
   font-size: 0.85rem;
   color: var(--sk-text-muted);
@@ -112,6 +123,7 @@ form {
   text-align: left;
 }
 
+/* Estilos visuales para campo cabecera */
 .campo-cabecera {
   display: flex;
   justify-content: flex-start;
@@ -120,6 +132,7 @@ form {
   width: 100%;
 }
 
+/* Estilos visuales para campo etiqueta */
 .campo-etiqueta {
   font-size: 0.82rem;
   font-weight: 600;
@@ -127,11 +140,13 @@ form {
   margin: 0;
 }
 
+/* Estilos visuales para campo requerido */
 .campo-requerido {
   color: #ef4444;
   font-weight: bold;
 }
 
+/* Estilos visuales para opcional tag */
 .opcional-tag {
   font-size: 0.72rem;
   font-weight: 500;
@@ -141,6 +156,7 @@ form {
 
 /* Inputs y Selects */
 input.input-formulario,
+/* Estilos visuales para select input formulario */
 select.input-formulario {
   background-color: var(--sk-bg-card) !important;
   border: 1px solid var(--sk-border) !important;
@@ -155,6 +171,7 @@ select.input-formulario {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para input input formulario placeholder */
 input.input-formulario::placeholder {
   color: var(--sk-text-dim) !important;
   opacity: 1;
@@ -162,6 +179,7 @@ input.input-formulario::placeholder {
 }
 
 input.input-formulario:focus,
+/* Estilos visuales para select input formulario focus */
 select.input-formulario:focus {
   outline: none !important;
   border-color: var(--sk-primary) !important;
@@ -169,15 +187,18 @@ select.input-formulario:focus {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para input type="date" input formulario */
 input[type="date"].input-formulario {
   color-scheme: dark;
   padding-right: 12px;
 }
 
+/* Estilos visuales para host context data theme="light" input type="date" input formulario */
 :host-context([data-theme="light"]) input[type="date"].input-formulario {
   color-scheme: light;
 }
 
+/* Estilos visuales para input type="date" input formulario webkit calendar picker indicator */
 input[type="date"].input-formulario::-webkit-calendar-picker-indicator {
   cursor: pointer;
   opacity: 0.95;
@@ -185,23 +206,27 @@ input[type="date"].input-formulario::-webkit-calendar-picker-indicator {
   border-radius: 6px;
 }
 
+/* Estilos visuales para input type="date" input formulario webkit calendar picker indicator hover */
 input[type="date"].input-formulario::-webkit-calendar-picker-indicator:hover {
   opacity: 1;
   background-color: rgba(56, 189, 248, 0.15);
 }
 
+/* Estilos visuales para input separado */
 .input-separado {
   margin-bottom: 8px !important;
 }
 
 /* Validaciones y Errores */
 input.input-formulario.input-error,
+/* Estilos visuales para select input formulario input error */
 select.input-formulario.input-error {
   border-color: #ef4444 !important;
   background-color: rgba(239, 68, 68, 0.08) !important;
   box-shadow: none !important;
 }
 
+/* Estilos visuales para mensaje error campo */
 .mensaje-error-campo {
   display: flex;
   align-items: center;
@@ -219,12 +244,14 @@ select.input-formulario.input-error {
   animation: animacionFadeIn 0.25s ease-in-out;
 }
 
+/* Estilos visuales para icono alerta */
 .icono-alerta {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
 }
 
+/* Estilos visuales para indicacion campo */
 .indicacion-campo {
   font-size: 0.72rem;
   color: var(--sk-text-dim);
@@ -233,6 +260,7 @@ select.input-formulario.input-error {
   margin-left: 2px;
 }
 
+/* Estilos visuales para mensaje exito campo */
 .mensaje-exito-campo {
   color: #34d399;
   background-color: rgba(16, 185, 129, 0.12);
@@ -254,10 +282,12 @@ select.input-formulario.input-error {
   align-items: center;
 }
 
+/* Estilos visuales para campo password input input formulario */
 .campo-password input.input-formulario {
   padding-right: 42px !important;
 }
 
+/* Estilos visuales para btn toggle ojito */
 .btn-toggle-ojito {
   position: absolute;
   right: 8px;
@@ -273,10 +303,12 @@ select.input-formulario.input-error {
   transition: color 0.15s;
 }
 
+/* Estilos visuales para btn toggle ojito hover */
 .btn-toggle-ojito:hover {
   color: var(--sk-accent);
 }
 
+/* Estilos visuales para icono ojo */
 .icono-ojo {
   width: 18px;
   height: 18px;
@@ -299,6 +331,7 @@ select.input-formulario.input-error {
   animation: animacionFadeIn 0.25s ease-in-out;
 }
 
+/* Estilos visuales para requisito item */
 .requisito-item {
   display: flex;
   align-items: center;
@@ -307,11 +340,13 @@ select.input-formulario.input-error {
   transition: color 0.15s ease;
 }
 
+/* Estilos visuales para requisito item cumplido */
 .requisito-item.cumplido {
   color: #34d399;
   font-weight: 600;
 }
 
+/* Estilos visuales para requisito item icono check */
 .requisito-item .icono-check {
   font-weight: bold;
   display: inline-block;
@@ -327,6 +362,7 @@ select.input-formulario.input-error {
   margin-top: 4px;
 }
 
+/* Estilos visuales para radio opcion */
 .radio-opcion {
   flex: 1;
   display: flex;
@@ -341,11 +377,13 @@ select.input-formulario.input-error {
   transition: all 0.15s ease;
 }
 
+/* Estilos visuales para radio opcion hover */
 .radio-opcion:hover {
   border-color: var(--sk-border-light);
   background: var(--sk-bg-card-secondary);
 }
 
+/* Estilos visuales para radio opcion input type="radio" */
 .radio-opcion input[type="radio"] {
   cursor: pointer;
   accent-color: var(--sk-primary);
@@ -353,6 +391,7 @@ select.input-formulario.input-error {
   height: 16px;
 }
 
+/* Estilos visuales para radio texto */
 .radio-texto {
   font-size: 0.84rem;
   font-weight: 600;
@@ -377,6 +416,7 @@ select.input-formulario.input-error {
   animation: animacionFadeIn 0.3s ease-in-out;
 }
 
+/* Estilos visuales para mensaje exito */
 .mensaje-exito {
   display: flex;
   align-items: center;
@@ -414,6 +454,7 @@ select.input-formulario.input-error {
   animation: animacionFadeIn 0.3s ease-out;
 }
 
+/* Estilos visuales para alerta bloqueo temporal icono reloj */
 .alerta-bloqueo-temporal .icono-reloj {
   width: 20px !important;
   height: 20px !important;
@@ -447,31 +488,37 @@ button.btn {
   margin-top: 10px;
 }
 
+/* Estilos visuales para button btn hover not disabled */
 button.btn:hover:not(:disabled) {
   background-color: var(--sk-primary-hover);
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para button btn disabled */
 button.btn:disabled {
   background-color: var(--sk-border);
   color: var(--sk-text-dim);
   cursor: not-allowed;
 }
 
+/* Estilos visuales para btn registro */
 .btn-registro {
   width: 100%;
   margin-top: 8px;
 }
 
+/* Estilos visuales para btn login */
 .btn-login {
   width: 100%;
   margin-top: 6px;
 }
 
+/* Estilos visuales para contenedor olvido contrasenia */
 .contenedor-olvido-contrasenia {
   margin: 12px 0 6px 0;
 }
 
+/* Estilos visuales para enlace olvido contrasenia */
 .enlace-olvido-contrasenia {
   font-size: 0.82rem;
   color: var(--sk-accent);
@@ -481,11 +528,13 @@ button.btn:disabled {
   transition: color 0.15s;
 }
 
+/* Estilos visuales para enlace olvido contrasenia hover */
 .enlace-olvido-contrasenia:hover {
   color: var(--sk-accent-cyan);
   text-decoration: underline;
 }
 
+/* Estilos visuales para enlace deshabilitado */
 .enlace-deshabilitado {
   font-size: 0.78rem;
   color: var(--sk-text-dim);
@@ -508,6 +557,7 @@ button.btn:disabled {
   z-index: 100;
 }
 
+/* Estilos visuales para superposicion */
 .superposicion {
   background: var(--sk-pill-bg);
   border-left: 1px solid var(--sk-pill-border);
@@ -520,6 +570,7 @@ button.btn:disabled {
   transition: transform 0.6s ease-in-out;
 }
 
+/* Estilos visuales para panel superposicion */
 .panel-superposicion {
   position: absolute;
   display: flex;
@@ -536,15 +587,18 @@ button.btn:disabled {
   box-sizing: border-box;
 }
 
+/* Estilos visuales para superposicion izquierda */
 .superposicion-izquierda {
   transform: translateX(-20%);
 }
 
+/* Estilos visuales para superposicion derecha */
 .superposicion-derecha {
   right: 0;
   transform: translateX(0);
 }
 
+/* Estilos visuales para panel superposicion h1 */
 .panel-superposicion h1 {
   font-size: 1.85rem;
   font-weight: 800;
@@ -552,6 +606,7 @@ button.btn:disabled {
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para panel superposicion p */
 .panel-superposicion p {
   font-size: 0.92rem;
   line-height: 1.6;
@@ -559,6 +614,7 @@ button.btn:disabled {
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para button transparente */
 button.transparente {
   background-color: transparent !important;
   border: 1.5px solid var(--sk-accent) !important;
@@ -566,6 +622,7 @@ button.transparente {
   box-shadow: none !important;
 }
 
+/* Estilos visuales para button transparente hover */
 button.transparente:hover {
   background-color: var(--sk-primary) !important;
   border-color: var(--sk-primary) !important;
@@ -577,10 +634,12 @@ button.transparente:hover {
   transform: translateX(100%);
 }
 
+/* Estilos visuales para contenedor Principal panel derecho activo contenedor superposicion */
 .contenedorPrincipal.panel-derecho-activo .contenedor-superposicion {
   transform: translateX(-100%);
 }
 
+/* Estilos visuales para contenedor Principal panel derecho activo contenedor registro */
 .contenedorPrincipal.panel-derecho-activo .contenedor-registro {
   transform: translateX(100%);
   opacity: 1;
@@ -588,14 +647,17 @@ button.transparente:hover {
   animation: mostrar 0.6s;
 }
 
+/* Estilos visuales para contenedor Principal panel derecho activo superposicion */
 .contenedorPrincipal.panel-derecho-activo .superposicion {
   transform: translateX(50%);
 }
 
+/* Estilos visuales para contenedor Principal panel derecho activo superposicion izquierda */
 .contenedorPrincipal.panel-derecho-activo .superposicion-izquierda {
   transform: translateX(0);
 }
 
+/* Estilos visuales para contenedor Principal panel derecho activo superposicion derecha */
 .contenedorPrincipal.panel-derecho-activo .superposicion-derecha {
   transform: translateX(20%);
 }
@@ -623,6 +685,7 @@ button.transparente:hover {
   box-sizing: border-box;
 }
 
+/* Estilos visuales para etiqueta captcha */
 .etiqueta-captcha {
   font-size: 0.8rem;
   font-weight: 600;
@@ -632,6 +695,7 @@ button.transparente:hover {
   text-align: left;
 }
 
+/* Estilos visuales para captcha contenedor */
 .captcha-contenedor {
   display: flex;
   align-items: center;
@@ -640,6 +704,7 @@ button.transparente:hover {
   margin-bottom: 8px;
 }
 
+/* Estilos visuales para canvas captcha */
 .canvas-captcha {
   position: relative;
   background-color: var(--sk-bg-card-secondary);
@@ -652,6 +717,7 @@ button.transparente:hover {
   display: inline-block;
 }
 
+/* Estilos visuales para texto captcha */
 .texto-captcha {
   font-family: 'Courier New', Courier, monospace;
   font-size: 1.35rem;
@@ -662,6 +728,7 @@ button.transparente:hover {
   transform: skew(-6deg);
 }
 
+/* Estilos visuales para linea ruido 1 */
 .linea-ruido-1 {
   position: absolute;
   top: 35%;
@@ -672,6 +739,7 @@ button.transparente:hover {
   transform: rotate(4deg);
 }
 
+/* Estilos visuales para linea ruido 2 */
 .linea-ruido-2 {
   position: absolute;
   top: 65%;
@@ -682,6 +750,7 @@ button.transparente:hover {
   transform: rotate(-6deg);
 }
 
+/* Estilos visuales para btn recargar captcha */
 .btn-recargar-captcha {
   background: var(--sk-bg-card-secondary);
   border: 1px solid var(--sk-border);
@@ -695,17 +764,20 @@ button.transparente:hover {
   transition: all 0.15s;
 }
 
+/* Estilos visuales para btn recargar captcha hover not disabled */
 .btn-recargar-captcha:hover:not(:disabled) {
   background: var(--sk-primary-active);
   color: var(--sk-accent);
   border-color: var(--sk-primary);
 }
 
+/* Estilos visuales para icono refresco */
 .icono-refresco {
   width: 18px;
   height: 18px;
 }
 
+/* Estilos visuales para input captcha */
 .input-captcha {
   text-align: center;
   font-weight: 700;
@@ -713,6 +785,7 @@ button.transparente:hover {
   font-size: 1rem;
 }
 
+/* Estilos visuales para error captcha */
 .error-captcha {
   font-size: 0.78rem;
   color: #fca5a5;
@@ -742,6 +815,7 @@ button.transparente:hover {
   to { opacity: 1; }
 }
 
+/* Estilos visuales para modal card recuperar */
 .modal-card-recuperar {
   background: var(--sk-bg-surface);
   border: 1px solid var(--sk-border);
@@ -759,6 +833,7 @@ button.transparente:hover {
   to { transform: translateY(0); opacity: 1; }
 }
 
+/* Estilos visuales para btn cerrar modal */
 .btn-cerrar-modal {
   position: absolute;
   top: 14px;
@@ -772,15 +847,18 @@ button.transparente:hover {
   transition: color 0.15s ease;
 }
 
+/* Estilos visuales para btn cerrar modal hover */
 .btn-cerrar-modal:hover {
   color: var(--sk-text-primary);
 }
 
+/* Estilos visuales para modal recuperar header */
 .modal-recuperar-header {
   text-align: center;
   margin-bottom: 20px;
 }
 
+/* Estilos visuales para icono seguridad */
 .icono-seguridad {
   display: inline-flex;
   padding: 12px;
@@ -791,6 +869,7 @@ button.transparente:hover {
   margin-bottom: 12px;
 }
 
+/* Estilos visuales para modal recuperar header h2 */
 .modal-recuperar-header h2 {
   font-size: 1.35rem;
   color: var(--sk-text-primary);
@@ -798,12 +877,14 @@ button.transparente:hover {
   margin: 0;
 }
 
+/* Estilos visuales para modal recuperar body */
 .modal-recuperar-body {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
+/* Estilos visuales para instruccion modal */
 .instruccion-modal {
   font-size: 0.9rem;
   color: var(--sk-text-muted);
@@ -812,6 +893,7 @@ button.transparente:hover {
   text-align: center;
 }
 
+/* Estilos visuales para alerta usuario encontrado */
 .alerta-usuario-encontrado {
   background-color: rgba(16, 185, 129, 0.12);
   color: #34d399;
@@ -822,6 +904,7 @@ button.transparente:hover {
   text-align: center;
 }
 
+/* Estilos visuales para campo recuperar */
 .campo-recuperar {
   display: flex;
   flex-direction: column;
@@ -829,17 +912,20 @@ button.transparente:hover {
   text-align: left;
 }
 
+/* Estilos visuales para campo recuperar label */
 .campo-recuperar label {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--sk-text-secondary);
 }
 
+/* Estilos visuales para campo recuperar input formulario */
 .campo-recuperar .input-formulario {
   width: 100%;
   margin: 0;
 }
 
+/* Estilos visuales para campo contrasenia modal */
 .campo-contrasenia-modal {
   position: relative;
   display: flex;
@@ -847,11 +933,13 @@ button.transparente:hover {
   width: 100%;
 }
 
+/* Estilos visuales para campo contrasenia modal input formulario */
 .campo-contrasenia-modal .input-formulario {
   width: 100%;
   padding-right: 42px;
 }
 
+/* Estilos visuales para campo contrasenia modal btn toggle ojito */
 .campo-contrasenia-modal .btn-toggle-ojito {
   position: absolute;
   right: 8px;
@@ -865,6 +953,7 @@ button.transparente:hover {
   padding: 4px;
 }
 
+/* Estilos visuales para modal recuperar actions */
 .modal-recuperar-actions {
   display: flex;
   justify-content: flex-end;
@@ -872,27 +961,32 @@ button.transparente:hover {
   margin-top: 10px;
 }
 
+/* Estilos visuales para modal recuperar actions centrado */
 .modal-recuperar-actions.centrado {
   justify-content: center;
 }
 
+/* Estilos visuales para btn secundario */
 .btn-secundario {
   background-color: var(--sk-bg-card-secondary) !important;
   color: var(--sk-text-secondary) !important;
   border: 1px solid var(--sk-border) !important;
 }
 
+/* Estilos visuales para btn secundario hover */
 .btn-secundario:hover {
   background-color: var(--sk-primary-active) !important;
   color: #ffffff !important;
 }
 
+/* Estilos visuales para exito view */
 .exito-view {
   text-align: center;
   align-items: center;
   padding: 10px 0;
 }
 
+/* Estilos visuales para icono exito */
 .icono-exito {
   display: inline-flex;
   padding: 12px;
@@ -902,6 +996,7 @@ button.transparente:hover {
   margin-bottom: 8px;
 }
 
+/* Estilos visuales para exito view h3 */
 .exito-view h3 {
   color: #34d399;
   margin: 0 0 6px 0;
@@ -913,20 +1008,24 @@ button.transparente:hover {
    RESPONSIVE DESIGN (Móvil & Tablet)
    ======================================================== */
 @media (max-width: 768px) {
+  /* Ajuste responsivo para host */
   :host {
     padding: 12px;
   }
 
+  /* Ajuste responsivo para contenedor Principal */
   .contenedorPrincipal {
     min-height: auto;
     flex-direction: column;
     border-radius: 14px;
   }
 
+  /* Ajuste responsivo para contenedor superposicion */
   .contenedor-superposicion {
     display: none;
   }
 
+  /* Ajuste responsivo para contenedor formulario */
   .contenedor-formulario {
     position: relative;
     width: 100%;
@@ -934,28 +1033,34 @@ button.transparente:hover {
     transform: none !important;
   }
 
+  /* Ajuste responsivo para contenedor inicio sesion */
   .contenedor-inicio-sesion {
     display: flex;
   }
 
+  /* Ajuste responsivo para contenedor registro */
   .contenedor-registro {
     display: none;
   }
 
+  /* Ajuste responsivo para contenedor Principal panel derecho activo contenedor inicio sesion */
   .contenedorPrincipal.panel-derecho-activo .contenedor-inicio-sesion {
     display: none;
   }
 
+  /* Ajuste responsivo para contenedor Principal panel derecho activo contenedor registro */
   .contenedorPrincipal.panel-derecho-activo .contenedor-registro {
     display: flex;
     opacity: 1;
     z-index: 2;
   }
 
+  /* Ajuste responsivo para form */
   form {
     padding: 24px 18px;
   }
 
+  /* Ajuste responsivo para contenedor registro form */
   .contenedor-registro form {
     padding: 24px 18px;
   }

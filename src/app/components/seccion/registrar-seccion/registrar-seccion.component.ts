@@ -1,3 +1,8 @@
+/**
+ * Archivo fuente TypeScript: app/components/seccion/registrar-seccion/registrar-seccion.component.ts
+ * Implementa la lógica y tipado del módulo registrar seccion component en SkillUp.
+ * Proyecto: SkillUp Frontend (Angular 19)
+ */
 import { Component, OnInit } from '@angular/core';
 import { Seccion } from '../../../models/seccion.model';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -6,6 +11,10 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { DocenteHeaderComponent } from '../../docente-header/docente-header.component';
 
+/**
+ * Componente Angular responsable de la vista e interacción de Registrar Seccion Component.
+ * @module SkillUpFrontend
+ */
 @Component({
   selector: 'app-registrar-seccion',
   imports: [CommonModule, FormsModule, DocenteHeaderComponent],
@@ -23,17 +32,26 @@ export class RegistrarSeccionComponent implements OnInit {
     estado: 1
   };
 
+  /**
+   * Inicializa la instancia inyectando las dependencias requeridas por Angular.
+   */
   constructor(
     private route: ActivatedRoute,
     private seccionService: SeccionService,
     private router: Router
   ) {}
 
+  /**
+   * Ciclo de vida Angular: on init.
+   */
   ngOnInit(): void {
     this.idCurso = Number(this.route.snapshot.paramMap.get('id'));
     this.nuevaSeccion.idCurso = this.idCurso;
   }
 
+  /**
+   * Registra seccion.
+   */
   registrarSeccion() {
     this.seccionService.insertarSeccion(this.nuevaSeccion).subscribe({
       next: (mensaje) => {
@@ -46,6 +64,9 @@ export class RegistrarSeccionComponent implements OnInit {
     });
   }
 
+  /**
+   * Cancela.
+   */
   cancelar() {
     this.router.navigate(['/seccion/curso', this.idCurso]);
   }

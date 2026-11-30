@@ -1,31 +1,56 @@
+<!-- Componente hijo incrustado: docente header -->
 <app-docente-header></app-docente-header>
 
+<!-- Contenedor visual: main container -->
 <div class="main-container">
+
+  <!-- Contenedor visual: row container -->
   <div class="row-container">
+    <!-- Barra de navegación -->
     <nav class="sidebar">
       <h5 class="sidebar-title">Panel Docente</h5>
+
+      <!-- Contenedor visual: nav menu -->
       <div class="nav-menu">
+        <!-- Botón de control: nav item -->
         <button class="nav-item active">Cursos Dictados</button>
+        <!-- Botón de control: nav item -->
         <button class="nav-item">Comunicacion</button>
+        <!-- Botón de control: nav item -->
         <button class="nav-item">Rendimiento</button>
       </div>
     </nav>
 
+    <!-- Contenido principal de la vista -->
     <main class="content">
+
+      <!-- Contenedor visual: tab content -->
       <div class="tab-content">
+
+        <!-- Contenedor visual: tab pane -->
         <div class="tab-pane fade show active">
+          <!-- Encabezado jerárquico (H4) de la sección -->
           <h4 class="section-title">Lecciones del Curso</h4>
+
+          <!-- Contenedor visual: actions -->
           <div class="actions">
+            <!-- Acción interactiva: navegar Registrar Leccion -->
             <button class="btn btn-primary" (click)="navegarRegistrarLeccion()">Ingresar Nueva Leccion</button>
+            <!-- Acción interactiva: volver ASecciones -->
             <button class="btn btn-secondary" (click)="volverASecciones()">Volver al Panel de Secciones</button>
           </div>
           
+          <!-- Contenedor visual: table container -->
           <div class="table-container">
+
+            <!-- Contenedor visual: alert info -->
             <div *ngIf="lecciones.length === 0" class="alert-info">
               Actualmente el curso no cuenta con Lecciones.
             </div>
 
+            <!-- Tabla estructurada de registros -->
             <table *ngIf="lecciones.length > 0" class="table table-dark custom-table align-middle">
+              <!-- Encabezado de columnas de la tabla -->
               <thead>
                 <tr>
                   <th>Id Leccion</th>
@@ -36,6 +61,7 @@
                   <th>Acciones</th>
                 </tr>
               </thead>
+              <!-- Cuerpo de filas de datos de la tabla -->
               <tbody>
                 <tr *ngFor="let leccion of lecciones">
                   <td>{{leccion.idLeccion}}</td>
@@ -48,8 +74,12 @@
                     </span>
                   </td>
                   <td>
+
+                    <!-- Contenedor visual: action buttons -->
                     <div class="action-buttons">
+                      <!-- Acción interactiva: navegar Actualizar Leccion -->
                       <button class="btn btn-warning" (click)="navegarActualizarLeccion(leccion.idLeccion)">Actualizar</button>
+                      <!-- Acción interactiva: eliminar Leccion -->
                       <button class="btn btn-danger" (click)="eliminarLeccion(leccion.idLeccion)">Eliminar</button>
                     </div>
                   </td>
