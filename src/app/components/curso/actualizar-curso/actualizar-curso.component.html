@@ -1,6 +1,6 @@
 <app-docente-header></app-docente-header>
 
-<div class="container-fluid py-4 min-vh-100" style="background-color: #080c14;">
+<div class="container-fluid py-4 min-vh-100 csp-s3">
   <div class="row">
     <nav class="col-md-3 col-lg-2 sidebar d-md-block p-3">
       <h5 class="fw-bold mb-4 text-white">Panel Docente</h5>
@@ -60,13 +60,13 @@
                     <div>
                       <div class="d-flex gap-2 align-items-center">
                         <input type="text" class="form-control form-control-dark" name="imagenCurso1" [(ngModel)]="curso.imagenCurso1" placeholder="Imagen principal" required>
-                        <input class="form-control form-control-dark" type="file" accept="image/*" (change)="onFileSelected($event, 1)" style="max-width: 140px;">
+                        <input class="form-control form-control-dark csp-s4" type="file" accept="image/*" (change)="onFileSelected($event, 1)">
                       </div>
                       <div *ngIf="subiendoImagen1" class="text-primary small mt-1">
                         <span class="spinner-border spinner-border-sm me-1"></span>Subiendo imagen principal...
                       </div>
                       <div *ngIf="curso.imagenCurso1 && !subiendoImagen1" class="d-flex align-items-center gap-2 mt-1">
-                        <img [src]="obtenerUrlImagen(curso.imagenCurso1)" (error)="manejarErrorImagen($event)" style="width: 45px; height: 35px; object-fit: cover; border: 1px solid #1e293b; border-radius: 4px;" alt="Vista previa 1">
+                        <img class="csp-s5" [src]="obtenerUrlImagen(curso.imagenCurso1)" (error)="manejarErrorImagen($event)" alt="Vista previa 1">
                         <small class="text-secondary text-truncate">{{ curso.imagenCurso1 }}</small>
                       </div>
                     </div>
@@ -74,13 +74,13 @@
                     <div>
                       <div class="d-flex gap-2 align-items-center">
                         <input type="text" class="form-control form-control-dark" name="imagenCurso2" [(ngModel)]="curso.imagenCurso2" placeholder="Imagen secundaria">
-                        <input class="form-control form-control-dark" type="file" accept="image/*" (change)="onFileSelected($event, 2)" style="max-width: 140px;">
+                        <input class="form-control form-control-dark csp-s4" type="file" accept="image/*" (change)="onFileSelected($event, 2)">
                       </div>
                       <div *ngIf="subiendoImagen2" class="text-primary small mt-1">
                         <span class="spinner-border spinner-border-sm me-1"></span>Subiendo imagen secundaria...
                       </div>
                       <div *ngIf="curso.imagenCurso2 && !subiendoImagen2" class="d-flex align-items-center gap-2 mt-1">
-                        <img [src]="obtenerUrlImagen(curso.imagenCurso2)" (error)="manejarErrorImagen($event)" style="width: 45px; height: 35px; object-fit: cover; border: 1px solid #1e293b; border-radius: 4px;" alt="Vista previa 2">
+                        <img class="csp-s5" [src]="obtenerUrlImagen(curso.imagenCurso2)" (error)="manejarErrorImagen($event)" alt="Vista previa 2">
                         <small class="text-secondary text-truncate">{{ curso.imagenCurso2 }}</small>
                       </div>
                     </div>

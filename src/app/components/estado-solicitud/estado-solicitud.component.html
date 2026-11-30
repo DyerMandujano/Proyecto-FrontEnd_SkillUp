@@ -79,7 +79,7 @@
 
       <!-- Estado vacío -->
       <div *ngIf="!cargando && solicitudes.length === 0 && !error" class="empty-card">
-        <i class="bi bi-inbox" style="font-size: 3rem; color: #9E9E9E;"></i>
+        <i class="bi bi-inbox csp-s28"></i>
         <h4>No tienes solicitudes registradas</h4>
         <p>Aún no has registrado ninguna solicitud de activación de cuenta o comprobante de pago.</p>
         <a routerLink="/solicitud-activacion" class="btn btn-primary mt-2">
@@ -158,16 +158,16 @@
 
             <!-- Mensaje de Aprobación -->
             <div *ngIf="s.estado === 'Aprobado'" class="approval-box">
-              <i class="bi bi-shield-check text-success" style="font-size: 1.4rem;"></i>
+              <i class="bi bi-shield-check text-success csp-s29"></i>
               <div>
                 <strong class="text-success">¡Tu cuenta ha sido activada!</strong>
-                <p class="mb-0 text-muted" style="font-size: 0.88rem;">Tus 2 intentos de evaluación han sido restablecidos. Ya puedes acceder nuevamente a tus cursos.</p>
+                <p class="mb-0 text-muted csp-s30">Tus 2 intentos de evaluación han sido restablecidos. Ya puedes acceder nuevamente a tus cursos.</p>
               </div>
             </div>
 
             <!-- Mensaje de Pendiente -->
             <div *ngIf="s.estado === 'Pendiente'" class="pending-notice">
-              <i class="bi bi-info-circle text-warning" style="font-size: 1.2rem;"></i>
+              <i class="bi bi-info-circle text-warning csp-s31"></i>
               <span>El administrador validará los datos enviados. La respuesta la obtendrás en un plazo máximo de 24 horas.</span>
             </div>
 

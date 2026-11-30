@@ -2,7 +2,8 @@ import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
-import Swal from 'sweetalert2';
+// Versión sin CSS incrustado (la CSP bloquea esos <style>); la hoja se carga en angular.json
+import Swal from 'sweetalert2/dist/sweetalert2.esm.js';
 
 import { AuthService } from '../../services/auth.service';
 import { SolicitudPagoService } from '../../services/solicitud-pago.service';

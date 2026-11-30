@@ -64,7 +64,7 @@
           <!-- Detalle de Yape -->
           <div *ngIf="metodoPago === 'Yape'" class="method-details yape-box">
             <div class="qr-placeholder">
-              <i class="bi bi-qr-code" style="font-size: 4rem; color: #7B1FA2;"></i>
+              <i class="bi bi-qr-code csp-s38"></i>
               <span class="qr-tag">Yape / Plin</span>
             </div>
             <div class="detail-row">
@@ -97,7 +97,7 @@
               </div>
             </div>
 
-            <div class="bank-item" style="margin-top: 1rem;">
+            <div class="bank-item csp-s39">
               <div class="bank-name">
                 <i class="bi bi-building"></i> BBVA Continental
               </div>
@@ -111,7 +111,7 @@
               </div>
             </div>
 
-            <div class="detail-row" style="margin-top: 0.8rem;">
+            <div class="detail-row csp-s40">
               <span class="label">Titular:</span>
               <span class="value">SkillUp Educación Online S.A.C.</span>
             </div>
@@ -192,12 +192,11 @@
                 <i class="bi bi-cloud-arrow-up-fill upload-icon"></i>
                 <span class="upload-title">Haz clic aquí para seleccionar tu comprobante</span>
                 <span class="upload-sub">Formatos permitidos: JPG, PNG, WEBP, PDF (Máx. 10MB)</span>
-                <input 
+                <input class="csp-s41" 
                   type="file" 
                   #fileInput 
                   (change)="onFileSelected($event)" 
-                  accept="image/jpeg,image/png,image/webp,application/pdf" 
-                  style="display: none;">
+                  accept="image/jpeg,image/png,image/webp,application/pdf">
               </div>
 
               <!-- Archivo seleccionado -->

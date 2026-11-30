@@ -944,3 +944,46 @@ button, a, input, select, textarea {
     display: block !important;
   }
 }
+
+/* Estilos que antes eran atributos style="..." (la CSP no permite estilos en linea) */
+.csp-s1:not(#_):not(#__) { display: none; width: 100%; }
+.csp-s2:not(#_):not(#__) { margin-top: 8px; }
+.csp-s3:not(#_):not(#__) { background-color: #080c14; }
+.csp-s4:not(#_):not(#__) { max-width: 140px; }
+.csp-s5:not(#_):not(#__) { width: 45px; height: 35px; object-fit: cover; border: 1px solid #1e293b; border-radius: 4px; }
+.csp-s6:not(#_):not(#__) { min-width: 250px; }
+.csp-s7:not(#_):not(#__) { cursor: pointer; }
+.csp-s8:not(#_):not(#__) { font-size: 0.82rem; }
+.csp-s9:not(#_):not(#__) { min-height: 480px; position: relative; }
+.csp-s10:not(#_):not(#__) { background: #000; }
+.csp-s11:not(#_):not(#__) { font-size: 4rem; }
+.csp-s12:not(#_):not(#__) { min-height: 480px; }
+.csp-s13:not(#_):not(#__) { height: 600px; }
+.csp-s14:not(#_):not(#__) { border: none; background: #080c14; }
+.csp-s15:not(#_):not(#__) { min-height: 480px; background: #080c14; }
+.csp-s16:not(#_):not(#__) { max-height: 520px; object-fit: contain; }
+.csp-s17:not(#_):not(#__) { max-height: 420px; overflow: auto; border: 1px solid #1e293b; border-radius: 6px; }
+.csp-s18:not(#_):not(#__) { font-size: 0.85rem; }
+.csp-s19:not(#_):not(#__) { min-height: 480px; max-height: 600px; overflow-y: auto; }
+.csp-s20:not(#_):not(#__) { font-size: 4rem !important; }
+.csp-s21:not(#_):not(#__) { max-width: 500px; font-size: 0.9rem; }
+.csp-s22:not(#_):not(#__) { font-size: 0.75rem; }
+.csp-s23:not(#_):not(#__) { font-size: 0.72rem; }
+.csp-s24:not(#_):not(#__) { width: 100%; min-height: 300px; max-height: 400px; }
+.csp-s25:not(#_):not(#__) { min-width: 140px; }
+.csp-s26:not(#_):not(#__) { height: 6px; background-color: #1e293b; }
+.csp-s27:not(#_):not(#__) { max-height: 280px; width: 100%; }
+.csp-s28:not(#_):not(#__) { font-size: 3rem; color: #9E9E9E; }
+.csp-s29:not(#_):not(#__) { font-size: 1.4rem; }
+.csp-s30:not(#_):not(#__) { font-size: 0.88rem; }
+.csp-s31:not(#_):not(#__) { font-size: 1.2rem; }
+.csp-s32:not(#_):not(#__) { max-width: 580px; font-size: 0.95rem; }
+.csp-s33:not(#_):not(#__) { width: 50%; }
+.csp-s34:not(#_):not(#__) { color: #2563eb; }
+.csp-s35:not(#_):not(#__) { border-radius: 0; background-color: #616161; color: #FFFFFF; border: none; }
+.csp-s36:not(#_):not(#__) { background-color: #0b111e; border: 1px dashed #1e293b; border-radius: 10px; }
+.csp-s37:not(#_):not(#__) { background-color: #0b111e; border: 1px dashed #1e293b; border-radius: 8px; }
+.csp-s38:not(#_):not(#__) { font-size: 4rem; color: #7B1FA2; }
+.csp-s39:not(#_):not(#__) { margin-top: 1rem; }
+.csp-s40:not(#_):not(#__) { margin-top: 0.8rem; }
+.csp-s41:not(#_):not(#__) { display: none; }

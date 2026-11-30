@@ -4,7 +4,8 @@ import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { jsPDF } from 'jspdf';
-import Swal from 'sweetalert2';
+// Versión sin CSS incrustado (la CSP bloquea esos <style>); la hoja se carga en angular.json
+import Swal from 'sweetalert2/dist/sweetalert2.esm.js';
 
 import { EvaluacionCurso, EvaluacionEstado, EvaluacionResultado, DetallePreguntaResultado } from '../../models/evaluacionCurso';
 import { Evaluacion } from '../../models/evaluacion';

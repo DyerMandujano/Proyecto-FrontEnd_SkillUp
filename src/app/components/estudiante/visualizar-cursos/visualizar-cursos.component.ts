@@ -16,7 +16,8 @@ import { UsuarioService } from '../../../services/usuario.service';
 import { CursoService } from '../../../services/curso.service';
 import { SolicitudPagoService } from '../../../services/solicitud-pago.service';
 import { BrandLogoComponent } from '../../brand-logo/brand-logo.component';
-import Swal from 'sweetalert2';
+// Versión sin CSS incrustado (la CSP bloquea esos <style>); la hoja se carga en angular.json
+import Swal from 'sweetalert2/dist/sweetalert2.esm.js';
 
 declare var bootstrap: any;
 

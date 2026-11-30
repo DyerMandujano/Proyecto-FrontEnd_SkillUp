@@ -6,7 +6,7 @@ export interface LineaTranscripcion {
   texto: string;
 }
 
-import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID, inject } from '@angular/core';
+import { Component, OnInit, OnDestroy, Inject, PLATFORM_ID, inject, CSP_NONCE } from '@angular/core';
 import { AccessibilityThemeService } from '../../services/accessibility-theme.service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -22,6 +22,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { environment } from '../../../environments/environment';
 import * as XLSX from 'xlsx';
 import { renderAsync } from 'docx-preview';
+import { crearNodoDocx } from '../../utils/docx-csp';
 
 @Component({
   selector: 'app-curso-detalle',
@@ -32,6 +33,7 @@ import { renderAsync } from 'docx-preview';
 })
 export class CursoDetalleComponent implements OnInit, OnDestroy {
   public readonly a11y = inject(AccessibilityThemeService);
+  private readonly cspNonce = inject(CSP_NONCE, { optional: true });
   lineasTranscripcion: LineaTranscripcion[] = [];
   lineaActivaId: number = -1;
   tiempoActualSegundos: number = 0;
@@ -410,7 +412,8 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
               className: 'docx-rendered',
               inWrapper: true,
               ignoreWidth: false,
-              ignoreHeight: false
+              ignoreHeight: false,
+              h: crearNodoDocx(this.cspNonce) as any
             }).catch((err: any) => {
               console.warn('Fallo renderizado DOCX nativo, mostrando tarjeta de descarga:', err);
               this.docxRenderError = true;

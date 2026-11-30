@@ -96,7 +96,7 @@
                           </button>
                           
                           @if (areResourcesExpanded(leccion.idLeccion)) {
-                            <ul class="list-unstyled ps-2 mt-2 mb-0 border-start border-dark-subtle" style="font-size: 0.82rem;">
+                            <ul class="list-unstyled ps-2 mt-2 mb-0 border-start border-dark-subtle csp-s8">
                               @for (material of leccion.materiales; track material.idMaterial) {
                                 <li class="my-1">
                                   <a 
@@ -157,13 +157,13 @@
         </div>
 
         <!-- Cuerpo del Reproductor -->
-        <div class="player-body bg-black" style="min-height: 480px; position: relative;">
+        <div class="player-body bg-black csp-s9">
           
           @if (vistaActiva === 'video') {
             @if (currentLesson && currentLesson.urlVideo) {
               @if (esVideoDirecto()) {
                 <div class="ratio ratio-16x9">
-                  <video id="html5-player-video" controls class="w-100 rounded" preload="metadata" style="background: #000;" (timeupdate)="onHtml5TimeUpdate($event)">
+                  <video id="html5-player-video" controls class="w-100 rounded csp-s10" preload="metadata" (timeupdate)="onHtml5TimeUpdate($event)">
                     <source [src]="currentLesson.urlVideo" type="video/mp4">
                     <track
                       *ngIf="a11y.subtitlesEnabled()"
@@ -186,7 +186,7 @@
               }
             } @else {
               <div class="empty-player-state d-flex flex-column justify-content-center align-items-center text-center p-5">
-                <i class="bi bi-play-circle text-secondary" style="font-size: 4rem;"></i>
+                <i class="bi bi-play-circle text-secondary csp-s11"></i>
                 <p class="text-secondary mt-3 fs-6">Selecciona una lección del panel izquierdo para comenzar a aprender.</p>
               </div>
             }
@@ -195,7 +195,7 @@
           @if (vistaActiva === 'material') {
             <!-- 1. Cargando -->
             @if (cargandoMaterial) {
-              <div class="d-flex flex-column justify-content-center align-items-center p-5 text-secondary" style="min-height: 480px;">
+              <div class="d-flex flex-column justify-content-center align-items-center p-5 text-secondary csp-s12">
                 <div class="spinner-border text-primary mb-3" role="status">
                   <span class="visually-hidden">Cargando recurso...</span>
                 </div>
@@ -203,24 +203,23 @@
               </div>
             } @else if (tipoMaterialActual === 'pdf' && materialSeleccionadoUrl) {
               <!-- 2. Visor PDF -->
-              <div class="w-100" style="height: 600px;">
-                <iframe 
+              <div class="w-100 csp-s13">
+                <iframe class="csp-s14" 
                   [src]="materialSeleccionadoUrl" 
                   width="100%" 
-                  height="100%" 
-                  style="border: none; background: #080c14;">
+                  height="100%">
                   Tu navegador no soporta la previsualización directa de este PDF.
                 </iframe>
               </div>
             } @else if (tipoMaterialActual === 'imagen' && materialSeleccionadoRawUrl) {
               <!-- 3. Visor de Imagen -->
-              <div class="d-flex justify-content-center align-items-center p-4" style="min-height: 480px; background: #080c14;">
+              <div class="d-flex justify-content-center align-items-center p-4 csp-s15">
                 <img [src]="materialSeleccionadoRawUrl" [alt]="materialSeleccionadoNombre" 
-                     class="img-fluid rounded border border-dark-subtle" style="max-height: 520px; object-fit: contain;">
+                     class="img-fluid rounded border border-dark-subtle csp-s16">
               </div>
             } @else if (tipoMaterialActual === 'excel' && !errorCargaMaterial) {
               <!-- 4. Visor Excel interactivo -->
-              <div class="p-3 bg-dark-subtle-box" style="min-height: 480px;">
+              <div class="p-3 bg-dark-subtle-box csp-s12">
                 <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-dark-subtle">
                   <div>
                     <h6 class="mb-0 fw-bold text-success"><i class="bi bi-file-earmark-excel-fill me-1"></i>{{ materialSeleccionadoNombre }}</h6>
@@ -240,8 +239,8 @@
                   </li>
                 </ul>
 
-                <div class="table-responsive" style="max-height: 420px; overflow: auto; border: 1px solid #1e293b; border-radius: 6px;">
-                  <table class="table table-dark table-sm table-bordered table-hover mb-0" style="font-size: 0.85rem;">
+                <div class="table-responsive csp-s17">
+                  <table class="table table-dark table-sm table-bordered table-hover mb-0 csp-s18">
                     <tbody>
                       <tr *ngFor="let fila of excelData; let rIdx = index">
                         <td *ngFor="let celda of fila" [class.fw-bold]="rIdx === 0" [class.text-primary-accent]="rIdx === 0">
@@ -257,7 +256,7 @@
               </div>
             } @else if (tipoMaterialActual === 'word' && !docxRenderError && !errorCargaMaterial) {
               <!-- 5. Visor Word con docx-preview -->
-              <div class="p-3 bg-dark-subtle-box" style="min-height: 480px; max-height: 600px; overflow-y: auto;">
+              <div class="p-3 bg-dark-subtle-box csp-s19">
                 <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-dark-subtle">
                   <div>
                     <h6 class="mb-0 fw-bold text-primary-accent"><i class="bi bi-file-earmark-word-fill me-1"></i>{{ materialSeleccionadoNombre }}</h6>
@@ -271,10 +270,10 @@
               </div>
             } @else {
               <!-- 6. Descarga directa -->
-              <div class="d-flex flex-column justify-content-center align-items-center p-5 text-center" style="min-height: 480px; background: #080c14;">
-                <i class="bi fs-1 text-primary-accent mb-2" [class]="getIconoMaterial(materialSeleccionadoRawUrl || '')" style="font-size: 4rem !important;"></i>
+              <div class="d-flex flex-column justify-content-center align-items-center p-5 text-center csp-s15">
+                <i class="bi fs-1 text-primary-accent mb-2 csp-s20" [class]="getIconoMaterial(materialSeleccionadoRawUrl || '')"></i>
                 <h5 class="mt-2 fw-bold text-white">{{ materialSeleccionadoNombre }}</h5>
-                <p class="text-secondary mb-4" style="max-width: 500px; font-size: 0.9rem;">
+                <p class="text-secondary mb-4 csp-s21">
                   Este recurso de apoyo está disponible para descarga. Puedes guardarlo en tu equipo para abrirlo con el programa correspondiente.
                 </p>
                 <button class="btn btn-primary px-4 py-2" (click)="descargarMaterial()">
@@ -418,7 +417,7 @@
                     <div class="forum-item p-3 rounded-2">
                       <div class="d-flex justify-content-between align-items-center mb-1">
                         <span class="text-primary-accent fw-bold small"><i class="bi bi-person-circle me-1"></i> {{ pregunta.autor }}</span>
-                        <span class="text-muted small" style="font-size: 0.75rem;">{{ pregunta.fecha | date:'shortTime' }}</span>
+                        <span class="text-muted small csp-s22">{{ pregunta.fecha | date:'shortTime' }}</span>
                       </div>
                       <p class="mb-0 text-light small">{{ pregunta.texto }}</p>
                     </div>
@@ -455,7 +454,7 @@
                   <h6 class="text-primary-accent fw-semibold small mb-1">Tus notas:</h6>
                   @for (nota of misNotas; track $index) {
                     <div class="forum-item p-3 rounded-2 position-relative">
-                      <span class="position-absolute top-0 end-0 mt-2 me-2 text-muted" style="font-size: 0.72rem;">
+                      <span class="position-absolute top-0 end-0 mt-2 me-2 text-muted csp-s23">
                         <i class="bi bi-clock me-1"></i>{{ nota.fecha | date:'short' }}
                       </span>
                       <p class="mb-0 text-light small pe-4">{{ nota.texto }}</p>

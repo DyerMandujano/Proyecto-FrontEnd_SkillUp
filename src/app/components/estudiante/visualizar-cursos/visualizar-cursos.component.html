@@ -75,7 +75,7 @@
           <i class="bi bi-lock-fill"></i>
         </div>
         <h5 class="text-danger fw-bold mt-2">Cursos Matriculados Bloqueados</h5>
-        <p class="text-secondary mx-auto mb-3" style="max-width: 580px; font-size: 0.95rem;">
+        <p class="text-secondary mx-auto mb-3 csp-s32">
           No tienes acceso para visualizar ni ingresar a tus cursos matriculados debido al bloqueo por límite de intentos. 
           Para desbloquearlos, envía tu comprobante de pago o espera la confirmación de la revisión de tu solicitud.
         </p>
@@ -102,7 +102,7 @@
               Nivel: {{ curso.nivel }} &bull; {{ curso.duracionMin }} min
             </p>
             <div class="progress progress-bar-wrapper mb-3">
-              <div class="progress-bar bg-primary" style="width: 50%;"></div>
+              <div class="progress-bar bg-primary csp-s33"></div>
             </div>
             <a [routerLink]="['/curso', curso.idCurso, 'lecciones']" class="btn-continue text-decoration-none text-center d-block">
               Continuar Curso
