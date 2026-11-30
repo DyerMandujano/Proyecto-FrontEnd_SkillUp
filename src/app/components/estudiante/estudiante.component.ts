@@ -75,7 +75,7 @@ export class EstudianteComponent implements OnInit {
 
     if (isPlatformBrowser(this.platformId)) {
       const modalElement = document.getElementById('configModal');
-      if (modalElement) {
+      if (modalElement && typeof bootstrap !== 'undefined') {
         this.configModal = new bootstrap.Modal(modalElement);
       }
     }

@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 
 @Injectable({
@@ -7,23 +6,25 @@ import { saveAs } from 'file-saver';
 })
 export class ExportExcelService {
 
-  exportAsExcelFile(json: any[], excelFileName: string): void {
-    const worksheet = XLSX.utils.json_to_sheet(json);
+  async exportAsExcelFile(json: Record<string, any>[], excelFileName: string): Promise<void> {
+    const excelModule: any = await import('exceljs');
+    const Workbook = excelModule.Workbook || excelModule.default?.Workbook;
+    const workbook = new Workbook();
+    const worksheet = workbook.addWorksheet('data');
 
-    const workbook = {
-      Sheets: { 'data': worksheet },
-      SheetNames: ['data']
-    };
+    if (Array.isArray(json) && json.length > 0) {
+      const headers = Object.keys(json[0]);
+      worksheet.addRow(headers);
+      for (const item of json) {
+        worksheet.addRow(headers.map((key) => item?.[key] ?? ''));
+      }
+    }
 
-    const excelBuffer: any = XLSX.write(workbook, {
-      bookType: 'xlsx',
-      type: 'array'
-    });
-
+    const excelBuffer = await workbook.xlsx.writeBuffer();
     this.saveExcelFile(excelBuffer, excelFileName);
   }
 
-  private saveExcelFile(buffer: any, fileName: string): void {
+  private saveExcelFile(buffer: BlobPart, fileName: string): void {
     const data: Blob = new Blob([buffer], {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     });

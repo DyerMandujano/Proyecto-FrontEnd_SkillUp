@@ -20,7 +20,6 @@ import { SafeUrlPipe } from '../../pipes/safe-url.pipe';
 import { FormsModule } from '@angular/forms';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { environment } from '../../../environments/environment';
-import * as XLSX from 'xlsx';
 import { renderAsync } from 'docx-preview';
 import { crearNodoDocx } from '../../utils/docx-csp';
 
@@ -365,10 +364,13 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
         if (!res.ok) throw new Error('Error al descargar el archivo Excel');
         return res.arrayBuffer();
       })
-      .then(buffer => {
-        const workbook = XLSX.read(buffer, { type: 'array' });
+      .then(async buffer => {
+        const excelModule: any = await import('exceljs');
+        const Workbook = excelModule.Workbook || excelModule.default?.Workbook;
+        const workbook = new Workbook();
+        await workbook.xlsx.load(buffer);
         this.excelWorkbook = workbook;
-        this.excelSheetNames = workbook.SheetNames || [];
+        this.excelSheetNames = (workbook.worksheets || []).map((ws: any) => ws.name);
         if (this.excelSheetNames.length > 0) {
           this.seleccionarHojaExcel(this.excelSheetNames[0]);
         }
@@ -384,12 +386,40 @@ export class CursoDetalleComponent implements OnInit, OnDestroy {
   seleccionarHojaExcel(sheetName: string): void {
     this.hojaExcelActiva = sheetName;
     if (!this.excelWorkbook) return;
-    const sheet = this.excelWorkbook.Sheets[sheetName];
-    if (sheet) {
-      this.excelData = (XLSX.utils.sheet_to_json(sheet, { header: 1, defval: '' }) as any[][]) || [];
-    } else {
+    const sheet = this.excelWorkbook.getWorksheet(sheetName);
+    if (!sheet) {
       this.excelData = [];
+      return;
     }
+
+    const rows: any[][] = [];
+    const maxCols = Math.max(sheet.columnCount || 0, 1);
+    sheet.eachRow({ includeEmpty: false }, (row: any) => {
+      const fila: any[] = [];
+      for (let col = 1; col <= maxCols; col++) {
+        fila.push(this.extraerValorCeldaExcel(row.getCell(col)?.value));
+      }
+      rows.push(fila);
+    });
+    this.excelData = rows;
+  }
+
+  private extraerValorCeldaExcel(value: any): string {
+    if (value === null || value === undefined) return '';
+    if (value instanceof Date) return value.toLocaleDateString();
+    if (typeof value === 'object') {
+      if (Array.isArray(value.richText)) {
+        return value.richText.map((part: any) => part?.text ?? '').join('');
+      }
+      if ('result' in value && value.result !== undefined && value.result !== null) {
+        return String(value.result);
+      }
+      if ('text' in value && value.text !== undefined && value.text !== null) {
+        return String(value.text);
+      }
+      return '';
+    }
+    return String(value);
   }
 
   cargarDocx(url: string): void {
