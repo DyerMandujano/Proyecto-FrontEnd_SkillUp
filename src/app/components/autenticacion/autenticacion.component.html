@@ -104,7 +104,7 @@
 
                 <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
-                    <label class="campo-etiqueta" for="reg-celular">Celular <span class="opcional-tag">(Opcional)</span></label>
+                    <label class="campo-etiqueta" for="reg-celular">Celular</label>
                 </div>
                 <!-- Control de entrada de formulario (Ej: 987654321) -->
                 <input id="reg-celular" class="input-formulario" type="text" placeholder="Ej: 987654321" 
@@ -113,7 +113,7 @@
                        (input)="onCelularInput()"
                        (blur)="onCelularInput()"
                        [class.input-error]="celularTouched && celularError" />
-                <span *ngIf="!celularTouched || !celularError" class="indicacion-campo">* Opcional: 9 dígitos (Perú).</span>
+                <span *ngIf="!celularTouched || !celularError" class="indicacion-campo">* 9 dígitos (Perú).</span>
 
                 <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="celularTouched && celularError" class="mensaje-error-campo">
@@ -124,12 +124,12 @@
                 </div>
             </div>
 
-            <!-- Correo personal (Opcional - para recuperación por OTP) -->
+            <!-- Correo personal (para recuperación por OTP) -->
             <div class="campo-formulario">
 
                 <!-- Contenedor visual: campo cabecera -->
                 <div class="campo-cabecera">
-                    <label class="campo-etiqueta" for="reg-correo-recuperacion">Correo personal <span class="opcional-tag">(Opcional)</span></label>
+                    <label class="campo-etiqueta" for="reg-correo-recuperacion">Correo personal</label>
                 </div>
                 <!-- Control de entrada de formulario (Ej: tu.nombre@gmail.com) -->
                 <input id="reg-correo-recuperacion" class="input-formulario" type="email" placeholder="Ej: tu.nombre@gmail.com"
@@ -137,7 +137,7 @@
                        (input)="onCorreoRecuperacionInput()"
                        (blur)="onCorreoRecuperacionInput()"
                        [class.input-error]="correoRecuperacionTouched && correoRecuperacionError" />
-                <span *ngIf="!correoRecuperacionTouched || !correoRecuperacionError" class="indicacion-campo">* Opcional: aquí recibirás el código si olvidas tu contraseña.</span>
+                <span *ngIf="!correoRecuperacionTouched || !correoRecuperacionError" class="indicacion-campo">* Aquí recibirás el código si olvidas tu contraseña.</span>
 
                 <!-- Contenedor visual: mensaje error campo -->
                 <div *ngIf="correoRecuperacionTouched && correoRecuperacionError" class="mensaje-error-campo">
