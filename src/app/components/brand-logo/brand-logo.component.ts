@@ -5,32 +5,12 @@ import { Component, Input } from '@angular/core';
   standalone: true,
   template: `
     <span class="sk-brand-logo-wrap" [style.height.px]="height">
-      <svg
-        [attr.width]="iconSize"
-        [attr.height]="iconSize"
-        viewBox="0 0 32 32"
-        fill="none"
-        aria-hidden="true"
-        class="sk-brand-logo-svg"
-      >
-        <rect x="1" y="1" width="30" height="30" rx="8" class="sk-logo-bg" />
-        <path
-          d="M10.5 22.5 L16 17 L21.5 22.5"
-          class="sk-logo-chevron-sub"
-          stroke-width="2.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          fill="none"
-        />
-        <path
-          d="M9 15.5 L16 8.5 L23 15.5"
-          class="sk-logo-chevron-main"
-          stroke-width="3.2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          fill="none"
-        />
-      </svg>
+      <img
+        src="/img/logo-skillup.png"
+        alt="SkillUp"
+        class="sk-brand-logo-icon"
+        [style.height.px]="iconHeight"
+      />
       <span class="sk-logo-wordmark" [style.fontSize.px]="fontSize">
         Skill<span class="sk-logo-up">Up</span>
       </span>
@@ -50,22 +30,11 @@ import { Component, Input } from '@angular/core';
       user-select: none;
     }
 
-    .sk-brand-logo-svg {
+    .sk-brand-logo-icon {
+      width: auto;
+      object-fit: contain;
       display: block;
       flex-shrink: 0;
-    }
-
-    .sk-logo-bg {
-      fill: var(--sk-primary, #2563eb);
-      transition: fill 0.2s ease;
-    }
-
-    .sk-logo-chevron-sub {
-      stroke: rgba(255, 255, 255, 0.72);
-    }
-
-    .sk-logo-chevron-main {
-      stroke: var(--sk-primary-contrast, #ffffff);
     }
 
     .sk-logo-wordmark {
@@ -85,8 +54,8 @@ import { Component, Input } from '@angular/core';
 export class BrandLogoComponent {
   @Input() height: number = 36;
 
-  get iconSize(): number {
-    return Math.round(this.height * 0.88);
+  get iconHeight(): number {
+    return Math.round(this.height * 0.92);
   }
 
   get fontSize(): number {
