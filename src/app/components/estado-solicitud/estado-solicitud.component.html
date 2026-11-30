@@ -174,8 +174,9 @@
             <!-- Comprobante adjunto -->
             <div *ngIf="s.imagen_comprobante" class="voucher-preview-row">
               <span class="voucher-label"><i class="bi bi-paperclip"></i> Comprobante adjunto:</span>
-              <a [href]="obtenerUrlComprobante(s.imagen_comprobante)" target="_blank" class="voucher-link">
-                <i class="bi bi-box-arrow-up-right"></i> Ver comprobante subido
+              <a href="#" (click)="verComprobante(s, $event)" class="voucher-link">
+                <i class="bi bi-box-arrow-up-right"></i>
+                {{ cargandoComprobanteId === s.id_solicitud ? 'Descargando comprobante...' : 'Ver comprobante subido' }}
               </a>
             </div>
           </div>

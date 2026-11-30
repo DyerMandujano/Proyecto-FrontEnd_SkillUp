@@ -537,8 +537,8 @@
           <div class="detalle-voucher-col">
             <div class="voucher-box-header">
               <h4>Comprobante de Pago (Voucher / Captura)</h4>
-              <a *ngIf="solicitudDetalle.imagen_comprobante"
-                [href]="obtenerUrlComprobante(solicitudDetalle.imagen_comprobante)" target="_blank"
+              <a *ngIf="solicitudDetalle.imagen_comprobante && comprobanteObjectUrl"
+                href="#" (click)="abrirComprobanteEnNuevaPestana($event)"
                 class="btn-abrir-externo" title="Abrir comprobante en tamaño completo">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -549,19 +549,27 @@
               </a>
             </div>
 
+            <!-- Estado de carga o error -->
+            <div *ngIf="solicitudDetalle.imagen_comprobante && cargandoComprobante" class="voucher-empty">
+              <p>Cargando comprobante protegido...</p>
+            </div>
+            <div *ngIf="solicitudDetalle.imagen_comprobante && !cargandoComprobante && errorComprobante" class="voucher-empty">
+              <p>{{ errorComprobante }}</p>
+            </div>
+
             <!-- Imagen -->
-            <div *ngIf="solicitudDetalle.imagen_comprobante && !esPdf(solicitudDetalle.imagen_comprobante)"
+            <div *ngIf="solicitudDetalle.imagen_comprobante && !cargandoComprobante && !errorComprobante && comprobanteSafeUrl && !esPdf(solicitudDetalle.imagen_comprobante)"
               class="voucher-img-wrapper">
-              <a [href]="obtenerUrlComprobante(solicitudDetalle.imagen_comprobante)" target="_blank"
+              <a href="#" (click)="abrirComprobanteEnNuevaPestana($event)"
                 title="Clic para ampliar imagen">
-                <img [src]="obtenerUrlComprobante(solicitudDetalle.imagen_comprobante)" alt="Comprobante de pago"
+                <img [src]="comprobanteSafeUrl" alt="Comprobante de pago"
                   class="voucher-img-preview" />
               </a>
               <span class="voucher-hint">🔍 Clic en la imagen para abrirla en tamaño original</span>
             </div>
 
             <!-- PDF -->
-            <div *ngIf="solicitudDetalle.imagen_comprobante && esPdf(solicitudDetalle.imagen_comprobante)"
+            <div *ngIf="solicitudDetalle.imagen_comprobante && !cargandoComprobante && !errorComprobante && comprobanteObjectUrl && esPdf(solicitudDetalle.imagen_comprobante)"
               class="voucher-pdf-wrapper">
               <div class="pdf-icon-card">
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#D32F2F" stroke-width="2">
@@ -572,7 +580,7 @@
                   <polyline points="10 9 9 9 8 9"></polyline>
                 </svg>
                 <p>Comprobante en formato PDF</p>
-                <a [href]="obtenerUrlComprobante(solicitudDetalle.imagen_comprobante)" target="_blank"
+                <a href="#" (click)="abrirComprobanteEnNuevaPestana($event)"
                   class="btn-primario btn-sm">
                   Abrir documento PDF
                 </a>

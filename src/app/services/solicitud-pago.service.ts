@@ -20,6 +20,11 @@ export class SolicitudPagoService {
   listarPorEstudiante(idEstudiante: number): Observable<SolicitudPagoResponse[]> {
     return this.http.get<SolicitudPagoResponse[]>(`${this.apiUrl}/estudiante/${idEstudiante}`);
   }
+
+  obtenerComprobanteBlob(ruta: string): Observable<Blob> {
+    const url = obtenerUrlComprobante(ruta);
+    return this.http.get(url, { responseType: 'blob' });
+  }
 }
 
 /**

@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { Component, OnDestroy, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 
@@ -15,13 +15,15 @@ import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
   templateUrl: './estado-solicitud.component.html',
   styleUrl: './estado-solicitud.component.css'
 })
-export class EstadoSolicitudComponent implements OnInit {
+export class EstadoSolicitudComponent implements OnInit, OnDestroy {
 
   currentUser: LoginResponse | null = null;
   idEstudiante: number = 0;
   solicitudes: SolicitudPagoResponse[] = [];
   cargando: boolean = true;
   error: string | null = null;
+  cargandoComprobanteId: number | null = null;
+  private comprobanteUrls: string[] = [];
 
   constructor(
     private authService: AuthService,
@@ -87,6 +89,37 @@ export class EstadoSolicitudComponent implements OnInit {
 
   obtenerUrlComprobante(ruta: string | undefined): string {
     return obtenerUrlComprobante(ruta);
+  }
+
+  verComprobante(s: SolicitudPagoResponse, event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+    if (!s.imagen_comprobante || !isPlatformBrowser(this.platformId)) {
+      return;
+    }
+    this.cargandoComprobanteId = s.id_solicitud;
+    this.solicitudPagoService.obtenerComprobanteBlob(s.imagen_comprobante).subscribe({
+      next: (blob) => {
+        this.cargandoComprobanteId = null;
+        const url = URL.createObjectURL(blob);
+        this.comprobanteUrls.push(url);
+        window.open(url, '_blank', 'noopener');
+      },
+      error: () => {
+        this.cargandoComprobanteId = null;
+        this.error = 'No se pudo descargar el comprobante seleccionado.';
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    if (isPlatformBrowser(this.platformId)) {
+      for (const url of this.comprobanteUrls) {
+        URL.revokeObjectURL(url);
+      }
+    }
+    this.comprobanteUrls = [];
   }
 
   volver(): void {

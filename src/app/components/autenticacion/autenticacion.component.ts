@@ -500,15 +500,22 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       },
       error: (err) => {
         this.cargandoRecuperar = false;
-        let msg = 'No se encontró ninguna cuenta asociada.';
-        if (typeof err.error === 'string') {
-          msg = err.error;
-        } else if (err.error?.message) {
-          msg = err.error.message;
-        }
-        this.errorRecuperar = msg;
+        this.errorRecuperar = this.extraerMensajeError(err, 'No se encontró ninguna cuenta asociada.');
       }
     });
+  }
+
+  private extraerMensajeError(err: any, fallback: string): string {
+    if (typeof err?.error === 'string' && err.error.trim()) {
+      return err.error;
+    }
+    if (err?.error?.mensaje) {
+      return err.error.mensaje;
+    }
+    if (err?.error?.message) {
+      return err.error.message;
+    }
+    return fallback;
   }
 
   confirmarCambioContrasenia(): void {
@@ -555,13 +562,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       },
       error: (err) => {
         this.cargandoRecuperar = false;
-        let msg = 'Error al actualizar la contraseña.';
-        if (typeof err.error === 'string') {
-          msg = err.error;
-        } else if (err.error?.message) {
-          msg = err.error.message;
-        }
-        this.errorRecuperar = msg;
+        this.errorRecuperar = this.extraerMensajeError(err, 'Error al actualizar la contraseña.');
       }
     });
   }
@@ -718,12 +719,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       error: (error: any) => {
         this.cargandoLogin = false;
         console.error('Error en el login:', error);
-        let mensaje = 'Credenciales incorrectas';
-        if (typeof error.error === 'string') {
-          mensaje = error.error;
-        } else if (error.error?.message) {
-          mensaje = error.error.message;
-        }
+        const mensaje = this.extraerMensajeError(error, 'Credenciales incorrectas');
 
         // Registrar intento fallido para ESTE usuario específico (1 usuario = 3 intentos)
         this.intentosPorUsuario[usuarioIdentificador] = (this.intentosPorUsuario[usuarioIdentificador] || 0) + 1;
@@ -894,12 +890,7 @@ export class AutenticacionComponent implements AfterViewInit, OnDestroy {
       },
       error: (error) => {
         console.error('Error en el registro:', error);
-        let mensaje = 'Error al crear la cuenta. Verifique los datos.';
-        if (typeof error.error === 'string') {
-          mensaje = error.error;
-        } else if (error.error?.message) {
-          mensaje = error.error.message;
-        }
+        const mensaje = this.extraerMensajeError(error, 'Error al crear la cuenta. Verifique los datos.');
 
         // Mostrar SIEMPRE la alerta general en el formulario para que el usuario la vea
         this.setRegistroError(mensaje);

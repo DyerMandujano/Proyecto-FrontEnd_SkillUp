@@ -1,6 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
 import { AdminService } from '../../services/admin.service';
@@ -8,7 +9,7 @@ import { AuthService } from '../../services/auth.service';
 import { UsuarioService } from '../../services/usuario.service';
 import { Persona } from '../../models/persona.model';
 import { ExportExcelService } from '../../services/export-excel.service';
-import { obtenerUrlComprobante } from '../../services/solicitud-pago.service';
+import { SolicitudPagoService, obtenerUrlComprobante } from '../../services/solicitud-pago.service';
 import { SolicitudPagoResponse, UsuarioAdmin, MatriculaSeguimiento } from '../../models/admin.models';
 import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
 
@@ -19,7 +20,7 @@ import { BrandLogoComponent } from '../brand-logo/brand-logo.component';
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.css']
 })
-export class AdminComponent implements OnInit {
+export class AdminComponent implements OnInit, OnDestroy {
 
   // Control de pestañas
   seccionActiva: 'dashboard' | 'pagos' | 'usuarios' | 'matriculas' = 'dashboard';
@@ -45,6 +46,10 @@ export class AdminComponent implements OnInit {
   // Modal detalle completo de solicitud y comprobante
   modalDetalleAbierto: boolean = false;
   solicitudDetalle: SolicitudPagoResponse | null = null;
+  comprobanteObjectUrl: string | null = null;
+  comprobanteSafeUrl: SafeUrl | null = null;
+  cargandoComprobante: boolean = false;
+  errorComprobante: string | null = null;
 
   // ==========================================
   // HU18: GESTIÓN DE USUARIOS
@@ -86,8 +91,14 @@ export class AdminComponent implements OnInit {
     private authService: AuthService,
     private usuarioService: UsuarioService,
     private exportExcelService: ExportExcelService,
+    private solicitudPagoService: SolicitudPagoService,
+    private sanitizer: DomSanitizer,
     private router: Router
   ) {}
+
+  ngOnDestroy(): void {
+    this.liberarComprobanteUrl();
+  }
 
   ngOnInit(): void {
     this.calcularMaxFechaNacimiento();
@@ -231,13 +242,56 @@ export class AdminComponent implements OnInit {
   }
 
   abrirModalDetalle(s: SolicitudPagoResponse): void {
+    this.liberarComprobanteUrl();
     this.solicitudDetalle = s;
     this.modalDetalleAbierto = true;
+    this.errorComprobante = null;
+
+    if (s.imagen_comprobante) {
+      this.cargandoComprobante = true;
+      this.solicitudPagoService.obtenerComprobanteBlob(s.imagen_comprobante).subscribe({
+        next: (blob) => {
+          this.cargandoComprobante = false;
+          if (!this.modalDetalleAbierto) {
+            return;
+          }
+          this.liberarComprobanteUrl();
+          if (typeof URL !== 'undefined') {
+            this.comprobanteObjectUrl = URL.createObjectURL(blob);
+            this.comprobanteSafeUrl = this.sanitizer.bypassSecurityTrustUrl(this.comprobanteObjectUrl);
+          }
+        },
+        error: () => {
+          this.cargandoComprobante = false;
+          this.errorComprobante = 'No se pudo cargar el comprobante de pago.';
+        }
+      });
+    }
   }
 
   cerrarModalDetalle(): void {
     this.modalDetalleAbierto = false;
     this.solicitudDetalle = null;
+    this.cargandoComprobante = false;
+    this.errorComprobante = null;
+    this.liberarComprobanteUrl();
+  }
+
+  abrirComprobanteEnNuevaPestana(event?: Event): void {
+    if (event) {
+      event.preventDefault();
+    }
+    if (this.comprobanteObjectUrl && typeof window !== 'undefined') {
+      window.open(this.comprobanteObjectUrl, '_blank', 'noopener');
+    }
+  }
+
+  private liberarComprobanteUrl(): void {
+    if (this.comprobanteObjectUrl && typeof URL !== 'undefined') {
+      URL.revokeObjectURL(this.comprobanteObjectUrl);
+    }
+    this.comprobanteObjectUrl = null;
+    this.comprobanteSafeUrl = null;
   }
 
   rechazarDesdeDetalle(): void {
