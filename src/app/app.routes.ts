@@ -1,29 +1,5 @@
 import { Routes } from '@angular/router';
-import { CursoComponent } from './components/curso/curso.component';
-import { DocenteComponent } from './components/docente/docente.component';
-import { RegistrarCursoComponent } from './components/curso/registrar-curso/registrar-curso.component';
-import { ActualizarCursoComponent } from './components/curso/actualizar-curso/actualizar-curso.component';
-import { SeccionComponent } from './components/seccion/seccion.component';
-import { RegistrarSeccionComponent } from './components/seccion/registrar-seccion/registrar-seccion.component';
-import { ActualizarSeccionComponent } from './components/seccion/actualizar-seccion/actualizar-seccion.component';
-import { LeccionComponent } from './components/leccion/leccion.component';
-import { RegistrarLeccionComponent } from './components/leccion/registrar-leccion/registrar-leccion.component';
-import { ActualizarLeccionComponent } from './components/leccion/actualizar-leccion/actualizar-leccion.component';
-
-import { AutenticacionComponent } from './components/autenticacion/autenticacion.component';
-import { EstudianteComponent } from './components/estudiante/estudiante.component';
-import { VisualizarCursosComponent } from './components/estudiante/visualizar-cursos/visualizar-cursos.component';
-import { CursoDescripcionComponent } from './components/curso-descripcion/curso-descripcion.component'; 
-import { CursoDetalleComponent } from './components/curso-detalle/curso-detalle.component';
-
 import { HomeComponent } from './components/home/home.component';
-import { EvaluacionCursoComponent } from './components/evaluacion-curso/evaluacion-curso.component';
-import { MisCertificadosComponent } from './components/mis-certificados/mis-certificados.component';
-import { AdminComponent } from './components/admin/admin.component';
-import { SolicitudActivacionComponent } from './components/solicitud-activacion/solicitud-activacion.component';
-import { EstadoSolicitudComponent } from './components/estado-solicitud/estado-solicitud.component';
-
-// Guards de Seguridad
 import { RoleGuard } from './guards/role.guard';
 
 export const routes: Routes = [
@@ -32,19 +8,28 @@ export const routes: Routes = [
   // ==========================================
   {
     path: '',
-    component: HomeComponent 
+    component: HomeComponent
   },
   {
     path: 'curso/:id',
-    component: CursoDescripcionComponent
+    loadComponent: () =>
+      import('./components/curso-descripcion/curso-descripcion.component').then(
+        (m) => m.CursoDescripcionComponent
+      )
   },
   {
     path: 'login',
-    component: AutenticacionComponent
+    loadComponent: () =>
+      import('./components/autenticacion/autenticacion.component').then(
+        (m) => m.AutenticacionComponent
+      )
   },
   {
     path: 'registro',
-    component: AutenticacionComponent
+    loadComponent: () =>
+      import('./components/autenticacion/autenticacion.component').then(
+        (m) => m.AutenticacionComponent
+      )
   },
 
   // ==========================================
@@ -57,7 +42,8 @@ export const routes: Routes = [
   },
   {
     path: 'admin/dashboard',
-    component: AdminComponent,
+    loadComponent: () =>
+      import('./components/admin/admin.component').then((m) => m.AdminComponent),
     canActivate: [RoleGuard],
     data: { roles: ['admin'] }
   },
@@ -67,43 +53,64 @@ export const routes: Routes = [
   // ==========================================
   {
     path: 'estudiante/dashboard',
-    component: EstudianteComponent,
+    loadComponent: () =>
+      import('./components/estudiante/estudiante.component').then(
+        (m) => m.EstudianteComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['estudiante'] }
   },
   {
     path: 'visualizar-cursos/:id',
-    component: VisualizarCursosComponent,
+    loadComponent: () =>
+      import('./components/estudiante/visualizar-cursos/visualizar-cursos.component').then(
+        (m) => m.VisualizarCursosComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['estudiante'], checkOwnership: true }
   },
   {
     path: 'curso/:id/lecciones',
-    component: CursoDetalleComponent,
+    loadComponent: () =>
+      import('./components/curso-detalle/curso-detalle.component').then(
+        (m) => m.CursoDetalleComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['estudiante', 'docente'] }
   },
   {
     path: 'evaluacion/seccion/:id',
-    component: EvaluacionCursoComponent,
+    loadComponent: () =>
+      import('./components/evaluacion-curso/evaluacion-curso.component').then(
+        (m) => m.EvaluacionCursoComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['estudiante'] }
   },
   {
     path: 'certificados/estudiante/:id',
-    component: MisCertificadosComponent,
+    loadComponent: () =>
+      import('./components/mis-certificados/mis-certificados.component').then(
+        (m) => m.MisCertificadosComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['estudiante'], checkOwnership: true }
   },
   {
     path: 'solicitud-activacion',
-    component: SolicitudActivacionComponent,
+    loadComponent: () =>
+      import('./components/solicitud-activacion/solicitud-activacion.component').then(
+        (m) => m.SolicitudActivacionComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['estudiante'] }
   },
   {
     path: 'mis-solicitudes',
-    component: EstadoSolicitudComponent,
+    loadComponent: () =>
+      import('./components/estado-solicitud/estado-solicitud.component').then(
+        (m) => m.EstadoSolicitudComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['estudiante'] }
   },
@@ -113,61 +120,89 @@ export const routes: Routes = [
   // ==========================================
   {
     path: 'cursos',
-    component: CursoComponent,
+    loadComponent: () =>
+      import('./components/curso/curso.component').then((m) => m.CursoComponent),
     canActivate: [RoleGuard],
     data: { roles: ['docente'] }
   },
   {
     path: 'docente/:id',
-    component: DocenteComponent,
+    loadComponent: () =>
+      import('./components/docente/docente.component').then(
+        (m) => m.DocenteComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['docente'], checkOwnership: true }
   },
   {
     path: 'docente/:id/registrar-curso',
-    component: RegistrarCursoComponent,
+    loadComponent: () =>
+      import('./components/curso/registrar-curso/registrar-curso.component').then(
+        (m) => m.RegistrarCursoComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['docente'], checkOwnership: true }
   },
   {
     path: 'actualizar-curso/:id',
-    component: ActualizarCursoComponent,
+    loadComponent: () =>
+      import('./components/curso/actualizar-curso/actualizar-curso.component').then(
+        (m) => m.ActualizarCursoComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['docente'] }
   },
   {
     path: 'seccion/curso/:id',
-    component: SeccionComponent,
+    loadComponent: () =>
+      import('./components/seccion/seccion.component').then(
+        (m) => m.SeccionComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['docente'] }
   },
   {
     path: 'curso/:id/registrar-seccion',
-    component: RegistrarSeccionComponent,
+    loadComponent: () =>
+      import('./components/seccion/registrar-seccion/registrar-seccion.component').then(
+        (m) => m.RegistrarSeccionComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['docente'] }
   },
   {
     path: 'actualizar-seccion/:id',
-    component: ActualizarSeccionComponent,
+    loadComponent: () =>
+      import('./components/seccion/actualizar-seccion/actualizar-seccion.component').then(
+        (m) => m.ActualizarSeccionComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['docente'] }
   },
   {
     path: 'leccion/seccion/:id',
-    component: LeccionComponent,
+    loadComponent: () =>
+      import('./components/leccion/leccion.component').then(
+        (m) => m.LeccionComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['docente'] }
   },
   {
     path: 'seccion/:id/registrar-leccion',
-    component: RegistrarLeccionComponent,
+    loadComponent: () =>
+      import('./components/leccion/registrar-leccion/registrar-leccion.component').then(
+        (m) => m.RegistrarLeccionComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['docente'] }
   },
-  { 
-    path: 'actualizar-leccion/:id', 
-    component: ActualizarLeccionComponent,
+  {
+    path: 'actualizar-leccion/:id',
+    loadComponent: () =>
+      import('./components/leccion/actualizar-leccion/actualizar-leccion.component').then(
+        (m) => m.ActualizarLeccionComponent
+      ),
     canActivate: [RoleGuard],
     data: { roles: ['docente'] }
   },
